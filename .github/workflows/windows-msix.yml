@@ -1,0 +1,248 @@
+name: Windows Microsoft Store MSIX Package
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_mode:
+        description: "Package from complete Windows release zip (all 23 apps) or build native Rust apps from source"
+        type: choice
+        required: true
+        default: "from-release-zip"
+        options:
+          - from-release-zip
+          - build-from-source
+      msix_version:
+        description: "4-part Microsoft Store MSIX version (Major >= 1, Revision must be 0, e.g. 1.0.7.0)"
+        required: true
+        default: "1.0.7.0"
+      release_zip_url:
+        description: "Direct Windows suite zip URL (used when source_mode is from-release-zip)"
+        required: false
+        default: "https://downloads.pupster.co.nz/windows/Pupster-Suite-0.7.0-windows-x86_64.zip"
+
+permissions:
+  contents: read
+
+jobs:
+  prepare-matrix:
+    if: ${{ github.event.inputs.source_mode == 'build-from-source' }}
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set-matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: set-matrix
+        shell: python
+        run: |
+          import json, os
+          products = json.loads(open("products.json").read())
+          matrix = {
+              "include": [
+                  {"id": p["id"], "name": p["name"], "version": p["version"], "folder": p["folder"]}
+                  for p in products
+              ]
+          }
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write("matrix=" + json.dumps(matrix) + "\n")
+
+  build-native-apps:
+    if: ${{ github.event.inputs.source_mode == 'build-from-source' }}
+    needs: prepare-matrix
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.prepare-matrix.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.95.0"
+          targets: x86_64-pc-windows-msvc
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: sources/${{ matrix.folder }} -> build-cache
+          key: msix-win-${{ matrix.id }}
+      - name: Build ${{ matrix.name }}
+        shell: pwsh
+        run: py -3 build.py --only "${{ matrix.id }}" --skip-preflight
+      - name: Stage ${{ matrix.id }} for MSIX
+        shell: pwsh
+        run: |
+          $stage = "dist/pupster-v0.7-windows/Pupster Suite"
+          New-Item -ItemType Directory -Force -Path "msix-part" | Out-Null
+          if ("${{ matrix.id }}" -eq "pupster-launcher") {
+            Copy-Item "$stage/Pupster Launcher.exe" "msix-part/Pupster Launcher.exe" -Force
+          } else {
+            New-Item -ItemType Directory -Force -Path "msix-part/Apps" | Out-Null
+            Copy-Item "$stage/Apps/${{ matrix.name }}" "msix-part/Apps/${{ matrix.name }}" -Recurse -Force
+          }
+          if (Test-Path "$stage/Licences") {
+            Copy-Item "$stage/Licences" "msix-part/Licences" -Recurse -Force
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: msix-part-${{ matrix.id }}
+          path: msix-part
+          retention-days: 3
+
+  build-runner:
+    if: ${{ github.event.inputs.source_mode == 'build-from-source' }}
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.95.0"
+          targets: x86_64-pc-windows-msvc
+      - name: Build pupster-runner.exe
+        working-directory: sources/pupster-runner
+        run: cargo +1.95.0 build --release --locked --target x86_64-pc-windows-msvc
+      - uses: actions/upload-artifact@v4
+        with:
+          name: msix-part-runner
+          path: sources/pupster-runner/target/x86_64-pc-windows-msvc/release/pupster-runner.exe
+          retention-days: 3
+
+  package-msix:
+    needs: [build-native-apps, build-runner]
+    if: ${{ always() && (github.event.inputs.source_mode == 'from-release-zip' || (needs.build-native-apps.result == 'success' && needs.build-runner.result == 'success')) }}
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download compiled parts (build-from-source mode)
+        if: ${{ github.event.inputs.source_mode == 'build-from-source' }}
+        uses: actions/download-artifact@v4
+        with:
+          path: built-parts
+
+      - name: Stage Pupster Suite payload
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $stage = Join-Path $PWD "msix-stage"
+          if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+
+          if ("${{ github.event.inputs.source_mode }}" -eq "from-release-zip") {
+            $zipPath = Join-Path $PWD "suite-windows.zip"
+            Write-Host "Downloading ${{ github.event.inputs.release_zip_url }} ..."
+            curl.exe -fL --retry 3 --retry-delay 5 "${{ github.event.inputs.release_zip_url }}" -o $zipPath
+            $extractDir = Join-Path $PWD "suite-extracted"
+            if (Test-Path $extractDir) { Remove-Item -Recurse -Force $extractDir }
+            Expand-Archive -Path $zipPath -DestinationPath $extractDir -Force
+
+            # Locate folder containing Pupster Launcher.exe
+            $launcherExe = Get-ChildItem -Path $extractDir -Recurse -Filter "Pupster Launcher.exe" | Select-Object -First 1
+            if (-not $launcherExe) {
+              throw "Pupster Launcher.exe not found inside release zip!"
+            }
+            $suiteRoot = $launcherExe.Directory.FullName
+            Write-Host "Found suite root: $suiteRoot"
+            Get-ChildItem -Path $suiteRoot -Force | ForEach-Object {
+              Copy-Item -Path $_.FullName -Destination (Join-Path $stage $_.Name) -Recurse -Force
+            }
+            Remove-Item -Force $zipPath
+            Remove-Item -Recurse -Force $extractDir
+          } else {
+            # Merge native app parts
+            Get-ChildItem -Path "built-parts" -Directory | Where-Object { $_.Name -like "msix-part-*" -and $_.Name -ne "msix-part-runner" } | ForEach-Object {
+              Copy-Item -Path (Join-Path $_.FullName "*") -Destination $stage -Recurse -Force
+            }
+            # Include Pupster POS static-web app powered by pupster-runner.exe
+            $posDir = Join-Path $stage "Apps\Pupster POS"
+            New-Item -ItemType Directory -Force -Path $posDir | Out-Null
+            Copy-Item "built-parts/msix-part-runner/pupster-runner.exe" (Join-Path $posDir "pupster-pos.exe") -Force
+            Copy-Item "sources/pupster-pos/web" (Join-Path $posDir "web") -Recurse -Force
+            '{"mode":"static-web","entry":"web"}' | Set-Content -Encoding utf8 (Join-Path $posDir "pupster-app.json")
+
+            # Generate suite.json from products.json + Pupster POS
+            $products = Get-Content "products.json" -Raw | ConvertFrom-Json
+            $appsMap = [ordered]@{}
+            foreach ($p in $products) {
+              if ($p.id -ne "pupster-launcher") {
+                $rel = "Apps/$($p.name)/$($p.id).exe"
+                if (Test-Path (Join-Path $stage $rel)) {
+                  $appsMap[$p.id] = @{ path = $rel; version = $p.version; name = $p.name }
+                }
+              }
+            }
+            $appsMap["pupster-pos"] = @{ path = "Apps/Pupster POS/pupster-pos.exe"; version = "0.7.0"; name = "Pupster POS" }
+            $suiteObj = [ordered]@{ brand = "Pupster"; suite_version = "0.7.0"; apps = $appsMap }
+            $suiteObj | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 (Join-Path $stage "suite.json")
+          }
+
+          # Remove any files that could conflict with MSIX metadata or development flags
+          Remove-Item -Path (Join-Path $stage "DEVELOPMENT-BUILD.txt") -ErrorAction SilentlyContinue
+          Remove-Item -Path (Join-Path $stage "AppxBlockMap.xml") -ErrorAction SilentlyContinue
+          Remove-Item -Path (Join-Path $stage "AppxSignature.p7x") -ErrorAction SilentlyContinue
+          Remove-Item -Path (Join-Path $stage "[Content_Types].xml") -ErrorAction SilentlyContinue
+
+          # Copy AppxManifest.xml with exact requested version and Assets
+          $ver = "${{ github.event.inputs.msix_version }}".Trim()
+          if ($ver -notmatch '^[1-9][0-9]*\.[0-9]+\.[0-9]+\.0$') {
+            throw "Invalid Microsoft Store MSIX version '$ver'. Must match Major.Minor.Build.0 with Major >= 1."
+          }
+          $manifestText = (Get-Content "packaging/msix/AppxManifest.xml" -Raw) -replace 'Version="[^"]+"', "Version=`"$ver`""
+          [System.IO.File]::WriteAllText((Join-Path $stage "AppxManifest.xml"), $manifestText, (New-Object System.Text.UTF8Encoding($false)))
+          Copy-Item -Path "packaging/msix/Assets" -Destination (Join-Path $stage "Assets") -Recurse -Force
+
+          # Verify essential root files exist
+          foreach ($req in @("Pupster Launcher.exe", "suite.json", "AppxManifest.xml", "Assets\StoreLogo.png")) {
+            if (-not (Test-Path (Join-Path $stage $req))) {
+              throw "Missing required MSIX file: $req"
+            }
+          }
+
+          $fileCount = (Get-ChildItem -Path $stage -Recurse -File).Count
+          $totalMB = [math]::Round(((Get-ChildItem -Path $stage -Recurse -File | Measure-Object -Property Length -Sum).Sum / 1MB), 1)
+          Write-Host "Staged $fileCount files ($totalMB MB) into $stage"
+
+      - name: Generate resources.pri and pack MSIX with Windows SDK
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $sdkBin = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin" -Directory |
+            Where-Object { $_.Name -match '^10\.' -and (Test-Path (Join-Path $_.FullName "x64\makeappx.exe")) } |
+            Sort-Object Name -Descending |
+            Select-Object -First 1
+
+          if (-not $sdkBin) {
+            throw "Windows 10/11 SDK (makeappx.exe / makepri.exe) not found!"
+          }
+          $makeAppx = Join-Path $sdkBin.FullName "x64\makeappx.exe"
+          $makePri = Join-Path $sdkBin.FullName "x64\makepri.exe"
+          Write-Host "Using Windows SDK tools from: $($sdkBin.FullName)"
+
+          # Build clean resources.pri indexing ONLY AppxManifest.xml and Assets\
+          $priStage = Join-Path $PWD "pri-stage"
+          if (Test-Path $priStage) { Remove-Item -Recurse -Force $priStage }
+          New-Item -ItemType Directory -Force -Path $priStage | Out-Null
+          Copy-Item "msix-stage\AppxManifest.xml" (Join-Path $priStage "AppxManifest.xml") -Force
+          Copy-Item "msix-stage\Assets" (Join-Path $priStage "Assets") -Recurse -Force
+
+          & $makePri createconfig /cf "$PWD\priconfig.xml" /dq en-US /o
+          if ($LASTEXITCODE -ne 0) { throw "makepri createconfig failed with exit code $LASTEXITCODE" }
+
+          & $makePri new /pr $priStage /cf "$PWD\priconfig.xml" /mn "$priStage\AppxManifest.xml" /of "$PWD\msix-stage\resources.pri" /o
+          if ($LASTEXITCODE -ne 0) { throw "makepri new failed with exit code $LASTEXITCODE" }
+
+          New-Item -ItemType Directory -Force -Path "msix-output" | Out-Null
+          $ver = "${{ github.event.inputs.msix_version }}".Trim()
+          $msixFile = Join-Path $PWD "msix-output\Pupster-Suite-$ver-x64.msix"
+
+          & $makeAppx pack /d "$PWD\msix-stage" /p $msixFile /o
+          if ($LASTEXITCODE -ne 0) { throw "makeappx pack failed with exit code $LASTEXITCODE" }
+
+          $sizeMB = [math]::Round(((Get-Item $msixFile).Length / 1MB), 1)
+          $sha = (Get-FileHash $msixFile -Algorithm SHA256).Hash.ToLower()
+          "$sha  Pupster-Suite-$ver-x64.msix" | Out-File -Encoding utf8 "msix-output\SHA256SUMS.txt"
+          Write-Host "Successfully built $msixFile ($sizeMB MB, SHA-256: $sha)"
+
+      - name: Upload MSIX package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pupster-suite-msix
+          path: msix-output/*
+          retention-days: 30
