@@ -184,7 +184,10 @@ jobs:
           if ($ver -notmatch '^[1-9][0-9]*\.[0-9]+\.[0-9]+\.0$') {
             throw "Invalid Microsoft Store MSIX version '$ver'. Must match Major.Minor.Build.0 with Major >= 1."
           }
-          $manifestText = (Get-Content "packaging/msix/AppxManifest.xml" -Raw) -creplace 'Version="[^"]+"', "Version=`"$ver`""
+          $manifestText = (Get-Content "packaging/msix/AppxManifest.xml" -Raw) -creplace '(?<=\s)Version="[^"]+"', "Version=`"$ver`""
+          
+          if ($manifestText -notmatch 'MinVersion="10\.0\.17763\.0"') { throw "AppxManifest.xml MinVersion check failed!" }
+
           [System.IO.File]::WriteAllText((Join-Path $stage "AppxManifest.xml"), $manifestText, (New-Object System.Text.UTF8Encoding($false)))
           Copy-Item -Path "packaging/msix/Assets" -Destination (Join-Path $stage "Assets") -Recurse -Force
 
