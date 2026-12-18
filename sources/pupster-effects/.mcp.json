@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "pupster-effects": {
+      "command": "cargo",
+      "args": ["run", "--quiet", "--release", "-p", "pupster-effects-cli", "--", "mcp", "--demo"]
+    },
+    "pupster-effects-app": {
+      "command": "cargo",
+      "args": ["run", "--quiet", "--release", "-p", "pupster-effects-cli", "--", "mcp", "--bridge", "9877"]
+    }
+  }
+}

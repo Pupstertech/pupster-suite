@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+
+<html class="" lang="en"><head><link href="./pupster-favicon.png?v=20260822" rel="icon" sizes="any" type="image/png"/><link href="./pupster-favicon.png?v=20260822" rel="shortcut icon" type="image/png"/><link href="./pupster-favicon.png?v=20260822" rel="apple-touch-icon"/>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+<title>Pupster HQ</title>
+<!--     Fonts and icons     -->
+<style data-fullcalendar=""></style><link href="./Calendar Page_files/css" rel="stylesheet" type="text/css"/>
+<!-- Nucleo Icons -->
+
+
+<!-- Font Awesome Icons -->
+
+<!-- Material Icons -->
+<link href="./Calendar Page_files/css2" rel="stylesheet"/>
+<!-- CSS Files -->
+<link href="./Calendar Page_files/dashboard-theme.min.css" id="pagestyle" rel="stylesheet"/>
+<!-- Anti-flicker snippet (recommended)  -->
+<link href="./pupster-hq-live.css" rel="stylesheet"/>
+</head>
+<body class="g-sidenav-show bg-gray-100">
+<aside id="sidenav-main" class="sidenav"><div id="sidenav-collapse-main"></div></aside>
+<main class="main-content position-relative max-height-vh-100 h-100 border-radius-lg">
+<!-- Navbar -->
+<nav class="navbar navbar-main navbar-expand-lg position-sticky mt-2 top-1 px-0 py-1 mx-3 shadow-none border-radius-lg z-index-sticky" data-scroll="true" id="navbarBlur">
+<div class="container-fluid py-1 px-2">
+<div class="sidenav-toggler sidenav-toggler-inner d-xl-block d-none">
+<a class="nav-link text-body p-0" href="#">
+<div class="sidenav-toggler-inner">
+<i class="sidenav-toggler-line"></i>
+<i class="sidenav-toggler-line"></i>
+<i class="sidenav-toggler-line"></i>
+</div>
+</a>
+</div>
+<nav aria-label="breadcrumb" class="ps-2">
+<ol class="breadcrumb bg-transparent mb-0 p-0">
+<li class="breadcrumb-item text-sm"><a class="opacity-5 text-dark" href="./Analytics%20Page.html">Pages</a></li>
+<li aria-current="page" class="breadcrumb-item text-sm text-dark active font-weight-bold">Calendar</li>
+</ol>
+</nav>
+<div class="collapse navbar-collapse mt-sm-0 mt-2 me-md-0 me-sm-4" id="navbar">
+<form action="" class="ms-md-auto pe-md-3 d-flex align-items-center" data-backend-action="global-search" id="global-search-form" method="get" role="search">
+<div class="input-group input-group-outline" style="min-width: 220px;">
+<input aria-label="Search Pupster HQ" autocomplete="off" class="form-control" id="global-search" name="query" placeholder="Search" type="search"/>
+</div>
+</form>
+<ul class="navbar-nav justify-content-end align-items-center">
+<li class="nav-item py-0 pe-2 d-flex align-items-center">
+<button aria-label="Themes" class="fixed-plugin-button-nav btn btn-outline-dark btn-sm mb-0 p-2 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;" title="Themes" type="button">
+<span aria-hidden="true" class="material-symbols-rounded" style="pointer-events:none; font-size: 28px; line-height: 1; font-weight: 600;">settings</span>
+</button>
+</li>
+<li class="nav-item dropdown py-0 pe-3">
+<button aria-expanded="false" aria-label="Notifications" class="btn btn-outline-dark btn-sm mb-0 p-2 d-flex align-items-center justify-content-center position-relative" data-bs-toggle="dropdown" id="notificationsDropdown" style="width: 48px; height: 48px;" type="button">
+<svg aria-hidden="true" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22">
+<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+<path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+</svg>
+<span aria-hidden="true" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-white small py-1 px-2 d-none" data-notification-count=""></span>
+</button>
+<ul aria-labelledby="notificationsDropdown" class="dropdown-menu dropdown-menu-end p-2 me-sm-n4" data-backend-resource="notifications" id="notifications-list">
+<li id="notifications-empty-state">
+<span class="dropdown-item-text text-center text-secondary text-sm py-2">No new notifications</span>
+</li>
+</ul>
+</li>
+<li class="nav-item d-xl-none ps-3 d-flex align-items-center">
+<a class="nav-link text-body p-0" href="#" id="iconNavbarSidenav">
+<div class="sidenav-toggler-inner">
+<i class="sidenav-toggler-line"></i>
+<i class="sidenav-toggler-line"></i>
+<i class="sidenav-toggler-line"></i>
+</div>
+</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- End Navbar -->
+<div class="container-fluid py-2" data-backend-resource="calendar-events" data-regional-resource="true" id="calendar-workspace">
+<div class="row align-items-center mb-4">
+<div class="col-lg-5">
+<h4 class="mb-1">Calendar</h4>
+<p class="text-sm text-secondary mb-0">Appointments, deadlines, meetings and reminders.</p>
+</div>
+<div class="col-lg-7 mt-3 mt-lg-0">
+<div class="d-flex flex-wrap align-items-center justify-content-lg-end gap-3">
+<div>
+<p class="text-secondary text-sm mb-2">Attendees</p>
+<div class="avatar-group" data-backend-resource="calendar-event-attendees" id="calendar-attendee-avatars">
+<span aria-label="No attendees selected" class="avatar avatar-sm rounded-circle bg-gradient-dark text-white d-flex align-items-center justify-content-center">
+<i class="material-symbols-rounded text-sm">group</i>
+</span>
+</div>
+</div>
+<button class="btn btn-outline-dark mb-0" data-bs-target="#staff-availability-modal" data-bs-toggle="modal" type="button">
+<i class="material-symbols-rounded text-sm me-1">event_busy</i>
+              Staff Availability
+            </button>
+<button class="btn bg-gradient-dark mb-0" data-bs-target="#calendar-event-modal" data-bs-toggle="modal" id="new-calendar-event-button" type="button">
+<i class="material-symbols-rounded text-sm me-1">add</i>
+              New Event
+            </button>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xl-9">
+<div class="card card-calendar h-100">
+<div class="card-body p-3">
+<div class="calendar" data-backend-resource="calendar-events" data-event-move-action="calendar-events.move" data-event-resize-action="calendar-events.resize" data-requires-approval="true" id="calendar"></div>
+</div>
+</div>
+</div>
+<div class="col-xl-3 mt-4 mt-xl-0">
+<div class="row">
+<div class="col-xl-12 col-md-6">
+<div class="card h-100">
+<div class="card-header p-3 pb-0">
+<h6 class="mb-0">Next Events</h6>
+</div>
+<div class="card-body border-radius-lg p-3" data-backend-resource="calendar-events" data-filter="upcoming" id="calendar-next-events">
+<div class="d-flex align-items-center py-3" id="calendar-next-events-empty-state">
+<div class="icon icon-shape bg-gradient-dark shadow text-center">
+<i class="material-symbols-rounded opacity-10 pt-1">event</i>
+</div>
+<p class="text-sm text-secondary mb-0 ms-3">No upcoming events to display.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="col-xl-12 col-md-6 mt-4 mt-md-0 mt-xl-4">
+<div class="card h-100">
+<div class="card-header p-3 pb-0">
+<h6 class="mb-0">Staff Availability</h6>
+</div>
+<div class="card-body p-3" data-backend-resource="staff-availability" data-global-resource="true" id="staff-availability-list">
+<div class="d-flex align-items-center py-3" id="staff-availability-empty-state">
+<div class="icon icon-shape bg-gradient-dark shadow text-center">
+<i class="material-symbols-rounded opacity-10 pt-1">person_check</i>
+</div>
+<p class="text-sm text-secondary mb-0 ms-3">No availability records to display.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row gx-4 mt-4">
+<div class="col-lg-12">
+<div class="card">
+<div class="card-header pb-0 d-flex align-items-center justify-content-between">
+<h6 class="mb-0">Timeline</h6>
+<span class="text-xs text-secondary">Calendar activity</span>
+</div>
+<div class="card-body p-3">
+<div class="timeline timeline-one-side" data-backend-resource="calendar-events-timeline" data-timeline-axis-style="dotted" id="calendar-timeline">
+<div class="timeline-block mb-0" id="calendar-timeline-empty-state">
+<span class="timeline-step bg-dark p-3">
+<i class="material-symbols-rounded text-white text-sm opacity-10">calendar_month</i>
+</span>
+<div class="timeline-content pt-1">
+<h6 class="text-dark text-sm font-weight-bold mb-0">No calendar activity to display.</h6>
+<p class="text-secondary text-xs mt-1 mb-0">New and updated events will appear here.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<template id="calendar-attendee-avatar-template">
+<span class="avatar avatar-sm rounded-circle bg-gradient-dark text-white d-flex align-items-center justify-content-center" data-bs-toggle="tooltip" data-field-title="display_name" data-user-id="{{user_id}}">
+<span class="text-xs font-weight-bold" data-field="initials"></span>
+</span>
+</template>
+<template id="calendar-next-event-template">
+<button class="btn btn-link text-start text-dark w-100 p-0 mb-3" data-backend-action="calendar-events.open" data-event-id="{{event_id}}" type="button">
+<span class="d-flex align-items-center">
+<span class="icon icon-shape bg-gradient-dark shadow text-center me-3"><i class="material-symbols-rounded opacity-10 pt-1" data-field="icon">event</i></span>
+<span>
+<strong class="d-block text-sm" data-field="title"></strong>
+<small class="text-secondary" data-field="start_at"></small>
+</span>
+</span>
+</button>
+</template>
+<template id="calendar-timeline-item-template">
+<div class="timeline-block mb-3" data-event-id="{{event_id}}">
+<span class="timeline-step bg-dark p-3">
+<i class="material-symbols-rounded text-white text-sm opacity-10" data-field="icon">event</i>
+</span>
+<div class="timeline-content pt-1">
+<h6 class="text-dark text-sm font-weight-bold mb-0" data-field="title"></h6>
+<p class="text-secondary text-xs mt-1 mb-0" data-field="start_at"></p>
+<p class="text-sm text-dark mt-3 mb-2" data-field="description"></p>
+<div class="avatar-group mt-2" data-field-container="attendees"></div>
+</div>
+</div>
+</template>
+<template id="staff-availability-item-template">
+<div class="d-flex align-items-center py-2" data-availability-id="{{availability_id}}">
+<span class="avatar avatar-sm rounded-circle bg-gradient-dark text-white d-flex align-items-center justify-content-center me-3">
+<span class="text-xs font-weight-bold" data-field="initials"></span>
+</span>
+<div>
+<h6 class="text-sm mb-0" data-field="staff_name"></h6>
+<span class="text-xs text-secondary" data-field="availability_period"></span>
+</div>
+</div>
+</template>
+<div aria-hidden="true" aria-labelledby="calendar-event-modal-title" class="modal fade" id="calendar-event-modal" tabindex="-1">
+<div class="modal-dialog modal-lg modal-dialog-scrollable">
+<div class="modal-content">
+<form action="" data-backend-action="calendar-events.store" data-regional-resource="true" data-requires-approval="true" id="calendar-event-form" method="post">
+<div class="modal-header">
+<h5 class="modal-title" id="calendar-event-modal-title">New Calendar Event</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<input name="calendar_event[created_by]" type="hidden" value="current-user"/>
+<div class="row g-4">
+<div class="col-md-8">
+<div class="input-group input-group-outline">
+<label class="form-label" for="calendar-event-title">Title</label>
+<input class="form-control" id="calendar-event-title" maxlength="255" name="calendar_event[title]" required="" type="text"/>
+</div>
+</div>
+<div class="col-md-4">
+<div class="input-group input-group-static">
+<label for="calendar-event-type">Event Type</label>
+<select class="form-control" id="calendar-event-type" name="calendar_event[event_type]" required="">
+<option value="appointment">Appointment</option>
+<option value="deadline">Deadline</option>
+<option value="meeting">Meeting</option>
+<option value="reminder">Reminder</option>
+</select>
+</div>
+</div>
+<div class="col-12">
+<label class="form-label" for="calendar-event-description">Description</label>
+<textarea class="form-control border border-light border-radius-md px-3" id="calendar-event-description" maxlength="5000" name="calendar_event[description]" rows="4"></textarea>
+</div>
+<div class="col-md-6">
+<div class="input-group input-group-static">
+<label for="calendar-event-start">Starts</label>
+<input class="form-control" id="calendar-event-start" name="calendar_event[start_at]" required="" type="datetime-local"/>
+</div>
+</div>
+<div class="col-md-6">
+<div class="input-group input-group-static">
+<label for="calendar-event-end">Ends</label>
+<input class="form-control" id="calendar-event-end" name="calendar_event[end_at]" required="" type="datetime-local"/>
+</div>
+</div>
+<div class="col-md-6">
+<div class="input-group input-group-outline">
+<label class="form-label" for="calendar-event-location">Location</label>
+<input class="form-control" id="calendar-event-location" maxlength="255" name="calendar_event[location]" type="text"/>
+</div>
+</div>
+<div class="col-md-6">
+<div class="input-group input-group-static">
+<label for="calendar-event-assignee">Assigned To</label>
+<select class="form-control" data-options-source="users" id="calendar-event-assignee" name="calendar_event[assigned_to]">
+<option value="">Unassigned</option>
+</select>
+</div>
+</div>
+<div class="col-12">
+<div class="input-group input-group-static">
+<label for="calendar-event-attendees">Attendees</label>
+<select class="form-control" data-options-source="users-and-contacts" id="calendar-event-attendees" multiple="" name="calendar_event[attendee_ids][]"></select>
+</div>
+</div>
+<div class="col-md-5">
+<div class="input-group input-group-static">
+<label for="calendar-event-link-type">Link To</label>
+<select class="form-control" id="calendar-event-link-type" name="calendar_event[link_type]">
+<option value="">Nothing</option>
+<option value="job">Job Sheet</option>
+<option value="organization">Organization</option>
+<option value="contact">Contact</option>
+<option value="task">Task</option>
+</select>
+</div>
+</div>
+<div class="col-md-7">
+<div class="input-group input-group-static">
+<label for="calendar-event-link-id">Linked Record</label>
+<select class="form-control" data-options-source="calendar-link-targets" disabled="" id="calendar-event-link-id" name="calendar_event[link_id]">
+<option value="">Select a link type first</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+<div class="modal-footer">
+<button class="btn btn-light mb-0" data-bs-dismiss="modal" type="button">Cancel</button>
+<button class="btn bg-gradient-dark mb-0" type="submit">Submit for Approval</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+<div aria-hidden="true" aria-labelledby="staff-availability-modal-title" class="modal fade" id="staff-availability-modal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered">
+<div class="modal-content">
+<form action="" data-backend-action="staff-availability.store" data-global-resource="true" id="staff-availability-form" method="post">
+<div class="modal-header">
+<h5 class="modal-title" id="staff-availability-modal-title">Staff Availability</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<div class="input-group input-group-static mb-4">
+<label for="availability-user">Staff Member</label>
+<select class="form-control" data-options-source="users" id="availability-user" name="staff_availability[user_id]" required=""></select>
+</div>
+<div class="input-group input-group-static mb-4">
+<label for="availability-type">Type</label>
+<select class="form-control" id="availability-type" name="staff_availability[type]" required="">
+<option value="leave">Leave</option>
+<option value="sick">Sick</option>
+<option value="unavailable">Unavailable</option>
+</select>
+</div>
+<div class="row g-3">
+<div class="col-md-6">
+<div class="input-group input-group-static">
+<label for="availability-start">Starts</label>
+<input class="form-control" id="availability-start" name="staff_availability[start_at]" required="" type="datetime-local"/>
+</div>
+</div>
+<div class="col-md-6">
+<div class="input-group input-group-static">
+<label for="availability-end">Ends</label>
+<input class="form-control" id="availability-end" name="staff_availability[end_at]" required="" type="datetime-local"/>
+</div>
+</div>
+</div>
+<div class="mt-4">
+<label class="form-label" for="availability-notes">Notes</label>
+<textarea class="form-control border border-light border-radius-md px-3" id="availability-notes" maxlength="2000" name="staff_availability[notes]" rows="3"></textarea>
+</div>
+</div>
+<div class="modal-footer">
+<button class="btn btn-light mb-0" data-bs-dismiss="modal" type="button">Cancel</button>
+<button class="btn bg-gradient-dark mb-0" type="submit">Save Availability</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+<footer class="footer py-4">
+<div class="container-fluid">
+<div class="row align-items-center justify-content-lg-between">
+<div class="col-lg-6 mb-lg-0 mb-4">
+<div class="copyright text-center text-sm text-muted text-lg-start">© <span data-hq-year=""></span> Pupster HQ</div></div>
+</div>
+</div>
+</footer>
+</div>
+</main>
+<div class="fixed-plugin">
+<div class="card shadow-lg">
+<div class="card-header pb-0 pt-3">
+<div class="float-start">
+<h5 class="mt-3 mb-0">Themes</h5>
+<p>Choose the Pupster HQ appearance.</p>
+</div>
+<div class="float-end mt-4">
+<button class="btn btn-link text-dark p-0 fixed-plugin-close-button">
+<i class="material-symbols-rounded">clear</i>
+</button>
+</div>
+<!-- End Toggle Button -->
+</div>
+<hr class="horizontal dark my-1"/>
+<div class="card-body pt-sm-3 pt-0">
+<!-- Sidebar Backgrounds -->
+<div>
+<h6 class="mb-0">Menu Colours</h6>
+</div>
+<a class="switch-trigger background-color" href="javascript:void(0)">
+<div class="badge-colors my-2 text-start">
+<span class="badge filter bg-gradient-primary" data-color="primary" onclick="sidebarColor(this)"></span>
+<span class="badge filter bg-gradient-dark active" data-color="dark" onclick="sidebarColor(this)"></span>
+<span class="badge filter bg-gradient-info" data-color="info" onclick="sidebarColor(this)"></span>
+<span class="badge filter bg-gradient-success" data-color="success" onclick="sidebarColor(this)"></span>
+<span class="badge filter bg-gradient-warning" data-color="warning" onclick="sidebarColor(this)"></span>
+<span class="badge filter bg-gradient-danger" data-color="danger" onclick="sidebarColor(this)"></span>
+</div>
+</a>
+<!-- Sidenav Type -->
+<div class="mt-3">
+<h6 class="mb-0">Menu Style</h6>
+<p class="text-sm">Choose how the side menu appears.</p>
+</div>
+<div class="d-flex">
+<button class="btn bg-gradient-dark px-3 mb-2" data-class="bg-gradient-dark" onclick="sidebarType(this)">Dark</button>
+<button class="btn bg-gradient-dark px-3 mb-2 ms-2" data-class="bg-transparent" onclick="sidebarType(this)">Transparent</button>
+<button class="btn bg-gradient-dark px-3 mb-2 active ms-2" data-class="bg-white" onclick="sidebarType(this)">White</button>
+</div>
+<p class="text-sm d-xl-none d-block mt-2">Menu style changes are available on larger screens.</p>
+<!-- Navbar Fixed -->
+<div class="mt-3 d-flex">
+<h6 class="mb-0">Keep Top Bar Visible</h6>
+<div class="form-check form-switch ps-0 ms-auto my-auto">
+<input checked="true" class="form-check-input mt-1 ms-auto" id="navbarFixed" onclick="navbarFixed(this)" type="checkbox"/>
+</div>
+</div>
+<hr class="horizontal dark my-3"/>
+<div class="mt-2 d-flex">
+<h6 class="mb-0">Compact Side Menu</h6>
+<div class="form-check form-switch ps-0 ms-auto my-auto">
+<input class="form-check-input mt-1 ms-auto" id="navbarMinimize" onclick="navbarMinimize(this)" type="checkbox"/>
+</div>
+</div>
+<hr class="horizontal dark my-3"/>
+<div class="mt-2 d-flex">
+<h6 class="mb-0">Light / Dark Mode</h6>
+<div class="form-check form-switch ps-0 ms-auto my-auto">
+<input class="form-check-input mt-1 ms-auto" id="dark-version" onclick="darkMode(this)" type="checkbox"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!--   Core JS Files   -->
+<script src="./Calendar Page_files/popper.min.js"></script>
+<script src="./Calendar Page_files/bootstrap.min.js"></script>
+<script src="./Calendar Page_files/perfect-scrollbar.min.js"></script>
+<script src="./Calendar Page_files/smooth-scrollbar.min.js"></script>
+<script src="./Calendar Page_files/fullcalendar.min.js"></script>
+<script>
+    (function () {
+      var calendarElement = document.getElementById('calendar');
+      var eventModalElement = document.getElementById('calendar-event-modal');
+      var eventForm = document.getElementById('calendar-event-form');
+      var startField = document.getElementById('calendar-event-start');
+      var endField = document.getElementById('calendar-event-end');
+      var linkType = document.getElementById('calendar-event-link-type');
+      var linkId = document.getElementById('calendar-event-link-id');
+
+      function localDateTimeValue(date) {
+        var pad = function (value) { return String(value).padStart(2, '0'); };
+        return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate()) + 'T' + pad(date.getHours()) + ':' + pad(date.getMinutes());
+      }
+
+      function openEventModal(start, end) {
+        eventForm.reset();
+        if (start) startField.value = localDateTimeValue(start);
+        if (end) endField.value = localDateTimeValue(end);
+        linkId.disabled = true;
+        linkId.innerHTML = '<option value="">Select a link type first</option>';
+        if (window.bootstrap && window.bootstrap.Modal) {
+          window.bootstrap.Modal.getOrCreateInstance(eventModalElement).show();
+        }
+      }
+
+      function requestCalendarChange(info, action) {
+        var request = {
+          action: action,
+          eventId: info.event.id,
+          startAt: info.event.start ? info.event.start.toISOString() : null,
+          endAt: info.event.end ? info.event.end.toISOString() : null,
+          requiresApproval: true,
+          handled: false
+        };
+        document.dispatchEvent(new CustomEvent('pupster:calendar-change-requested', { detail: request }));
+        if (!request.handled && typeof info.revert === 'function') info.revert();
+      }
+
+      var calendar = new FullCalendar.Calendar(calendarElement, {
+        contentHeight: 'auto',
+        initialView: 'dayGridMonth',
+        headerToolbar: { start: 'title', center: '', end: 'today prev,next' },
+        selectable: true,
+        editable: true,
+        events: [],
+        select: function (selection) { openEventModal(selection.start, selection.end); },
+        eventDrop: function (info) { requestCalendarChange(info, 'move'); },
+        eventResize: function (info) { requestCalendarChange(info, 'resize'); }
+      });
+      calendar.render();
+      window.pupsterCalendar = calendar;
+
+      linkType.addEventListener('change', function () {
+        linkId.disabled = !linkType.value;
+        linkId.innerHTML = linkType.value ? '<option value="">Select record</option>' : '<option value="">Select a link type first</option>';
+        linkId.setAttribute('data-link-type', linkType.value);
+        document.dispatchEvent(new CustomEvent('pupster:calendar-link-type-changed', { detail: { type: linkType.value, target: linkId } }));
+      });
+    }());
+  </script>
+<script>
+    var win = navigator.platform.indexOf('Win') > -1;
+    if (win && document.querySelector('#sidenav-scrollbar')) {
+      var options = {
+        damping: '0.5'
+      }
+      Scrollbar.init(document.querySelector('#sidenav-scrollbar'), options);
+    }
+  </script>
+<!-- Github buttons -->
+<script src="./Calendar Page_files/dashboard-theme.min.js"></script>
+<script src="./pupster-hq-data.js"></script>
+  
+<script src="./pupster-hq-front-end.js"></script>
+<script src="/hq-legacy.js"></script></body></html>

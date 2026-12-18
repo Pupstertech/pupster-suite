@@ -1,0 +1,9 @@
+Pupster Photo portable mode
+
+While this file sits next to pupster-photo.exe, Pupster Photo keeps its preferences, brush presets,
+crash-recovery autosaves and startup state in the Pupster PhotoData folder beside it, and writes
+nothing to %APPDATA%. Copy the whole folder to move Pupster Photo with its settings.
+
+Delete this file to use the normal per-user settings folder (%APPDATA%\Pupster Photo) instead.
+If Pupster PhotoData can't be written (for example on a read-only drive), Pupster Photo says so and
+uses %APPDATA%\Pupster Photo instead.

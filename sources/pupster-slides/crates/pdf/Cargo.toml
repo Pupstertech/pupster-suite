@@ -1,0 +1,20 @@
+[package]
+name = "pupster-slides-pdf"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Slides PDF export (krilla): slides, notes pages and handouts with a selectable text layer, links and bookmarks"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-slides-model = { workspace = true }
+pupster-slides-fonts = { workspace = true }
+pupster-slides-text = { workspace = true }
+pupster-slides-render = { workspace = true }
+krilla = { workspace = true }
+kurbo = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+log = { workspace = true }

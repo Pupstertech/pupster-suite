@@ -1,0 +1,11 @@
+*~
+plan/
+/target
+/dist
+/corpus
+/log
+.DS_Store
+/fuzz-out
+/assets/models
+# A pupster-fonts checkout used as the optional PUPSTER_FONTS_DIR build input (CI and releases put it here).
+/pupster-fonts

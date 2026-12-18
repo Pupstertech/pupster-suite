@@ -1,0 +1,25 @@
+[package]
+name = "pupster-sound-playback"
+description = "Pupster Sound audio device I/O: realtime playback and recording through the mix engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+pupster-sound-time.workspace = true
+pupster-sound-audio-io.workspace = true
+pupster-sound-model.workspace = true
+pupster-sound-mix.workspace = true
+pupster-sound-dsp.workspace = true
+log.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+cpal.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+cpal = { workspace = true, features = ["wasm-bindgen"] }
+
+[lints]
+workspace = true

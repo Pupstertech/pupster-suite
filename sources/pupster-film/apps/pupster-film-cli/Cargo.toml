@@ -1,0 +1,38 @@
+[package]
+name = "pupster-film-cli"
+description = "Pupster Film headless CLI and MCP server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "pupster-film-cli"
+path = "src/main.rs"
+
+[features]
+default = []
+# Speech-to-text (Text panel ▸ Transcribe) with Whisper on the CPU, and model downloads.
+whisper = ["pupster-film-engine/whisper", "pupster-film-engine/speech-download"]
+
+[dependencies]
+pupster-film-engine = { workspace = true }
+pupster-film-export = { workspace = true }
+pupster-film-project = { workspace = true }
+pupster-film-render = { workspace = true }
+pupster-film-time = { workspace = true }
+pupster-film-gpu = { workspace = true }
+pupster-film-media = { workspace = true }
+pupster-film-codecs = { workspace = true }
+pupster-film-platform = { workspace = true }
+pupster-film-mxf = { workspace = true }
+pupster-film-mpegts = { workspace = true }
+pupster-film-ogg = { workspace = true }
+pupster-film-automation = { workspace = true }
+serde_json = { workspace = true }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+
+[dev-dependencies]
+pupster-film-testkit = { workspace = true }

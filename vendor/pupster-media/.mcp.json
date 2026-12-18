@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "pupster-film": {
+      "command": "target/release/pupster-film-cli",
+      "args": ["mcp", "--bridge", "127.0.0.1:9876"]
+    },
+    "pupster-film-headless": {
+      "command": "target/release/pupster-film-cli",
+      "args": ["mcp", "--demo"]
+    }
+  }
+}

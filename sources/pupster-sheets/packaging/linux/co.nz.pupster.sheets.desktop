@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Pupster Sheets
+GenericName=Spreadsheet
+Comment=Calculate, analyse and chart data in workbooks
+Exec=pupster-sheets %F
+TryExec=pupster-sheets
+Icon=co.nz.pupster.sheets
+Terminal=false
+StartupNotify=true
+StartupWMClass=co.nz.pupster.sheets
+Categories=Office;Spreadsheet;
+MimeType=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;application/vnd.ms-excel.sheet.macroEnabled.12;application/vnd.ms-excel.sheet.binary.macroEnabled.12;application/vnd.oasis.opendocument.spreadsheet;text/csv;text/tab-separated-values;
+Keywords=spreadsheet;workbook;sheet;table;formula;chart;pivot;xlsx;xlsb;ods;csv;tsv;excel;

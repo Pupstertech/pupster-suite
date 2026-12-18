@@ -1,0 +1,44 @@
+PUPSTER OCR STUDIO — VERSION 1.0.4 RELEASE TEST CHECKLIST
+========================================================
+
+INSTALLATION
+[ ] Upgrade keeps the existing OCR runtime, prior results and saved preferences.
+[ ] The app opens from Applications without a visible Terminal window.
+[ ] The header shows Version 1.0.4.
+
+DOCUMENT TOOLBAR
+[ ] At the normal 40/60 split, every document control is visible.
+[ ] Moving the divider narrower wraps the controls cleanly onto two rows.
+[ ] Moving the divider wider returns the controls to one row.
+[ ] No button is partially cut off at either supported window size.
+[ ] Fit page, Fit width, 100%, minus, plus and Show/Hide grid all work.
+[ ] Page back, page count and page forward remain visible.
+
+LAYOUT AND ZOOM
+[ ] The initial split is approximately 40% Document / 60% Extraction results.
+[ ] Moving the divider is remembered after closing and reopening the app.
+[ ] Double-clicking the divider resets it to the 40/60 default.
+[ ] Plain mouse-wheel or trackpad scrolling zooms around the pointer.
+[ ] Double-clicking the page toggles between 100% and Fit page.
+[ ] Middle-button pan and Space + drag pan work without selecting grid cells.
+
+DOCUMENT OPENING
+[ ] Choose document immediately displays a lightweight first-page preview.
+[ ] Finder Open With loads a supported PDF or image without starting OCR.
+[ ] Opening another document asks before replacing the current document.
+[ ] Drag-and-drop is not shown or required.
+
+OCR OPTIONS
+[ ] Remember these options persists the chosen settings after restart.
+[ ] Turning table detection off disables and unticks CSV output.
+[ ] Turning table detection back on restores the prior CSV choice.
+[ ] Tooltips appear without blocking normal use.
+
+CORE WORKFLOW
+[ ] Processing starts only after Process document is clicked.
+[ ] Each selected page is rendered once.
+[ ] All outputs remain in one document-named folder.
+[ ] Searchable PDF supports Find and copy in Preview.
+[ ] The known 69-page document completes.
+[ ] Cancellation returns control without corrupting completed files.
+[ ] No processing queue, live-log screen, folder browser or session history appears.

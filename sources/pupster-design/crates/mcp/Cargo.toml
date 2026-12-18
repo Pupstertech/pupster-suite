@@ -1,0 +1,20 @@
+[package]
+name = "pupster-design-mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Design MCP server: JSON-RPC 2.0 over stdio, driving a running app or a headless session"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-design-engine = { workspace = true }
+pupster-design-render = { workspace = true }
+pupster-design-tools = { workspace = true }
+pupster-design-geom = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }
+
+[dev-dependencies]
+image = { workspace = true }

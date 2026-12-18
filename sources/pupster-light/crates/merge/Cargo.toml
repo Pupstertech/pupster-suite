@@ -1,0 +1,21 @@
+[package]
+name = "pupster-light-merge"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Light Photo Merge: HDR merge (align, deghost) and panorama stitching (L3)"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-light-geom = { workspace = true }
+pupster-light-color = { workspace = true }
+pupster-light-raster = { workspace = true }
+pupster-light-raw = { workspace = true }
+pupster-light-codecs = { workspace = true }
+pupster-light-meta = { workspace = true }
+pupster-light-scenes = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+rayon = { workspace = true }

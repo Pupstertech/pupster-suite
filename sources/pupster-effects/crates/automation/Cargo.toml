@@ -1,0 +1,20 @@
+[package]
+name = "pupster-effects-automation"
+description = "Pupster Effects MCP server (JSON-RPC 2.0 over stdio) over a headless session or bridged to the running app's control channel"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-effects-engine = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+image = { workspace = true }
+
+[dev-dependencies]
+pupster-effects-script = { workspace = true }
+pupster-effects-host = { workspace = true }

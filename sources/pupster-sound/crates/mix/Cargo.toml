@@ -1,0 +1,25 @@
+[package]
+name = "pupster-sound-mix"
+description = "Pupster Sound mix engine: renders a session's tracks, plugins, sends, busses and automation to audio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+pupster-sound-time.workspace = true
+pupster-sound-audio-io.workspace = true
+pupster-sound-midi.workspace = true
+pupster-sound-dsp.workspace = true
+pupster-sound-clap-host.workspace = true
+pupster-sound-vst3-host.workspace = true
+pupster-sound-au-host.workspace = true
+pupster-sound-model.workspace = true
+log.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+rayon.workspace = true
+
+[lints]
+workspace = true

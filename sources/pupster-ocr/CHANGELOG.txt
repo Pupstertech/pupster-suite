@@ -1,0 +1,15 @@
+Pupster OCR Studio changelog
+
+Version 1.0.4 — Responsive document controls
+- Moved page and zoom controls onto a dedicated toolbar row.
+- Added automatic toolbar wrapping when the Document box is narrow.
+- Keeps Fit page, Fit width, 100%, zoom out, zoom in and Show/Hide grid visible.
+- Returns the toolbar to one row automatically when more width is available.
+- Preserved the approved 40% Document / 60% Extraction results layout.
+- Preserved instant first-page preview, plain-scroll zoom and Finder Open With.
+
+Version 1.0.3 — Interface correction
+- Removed drag-and-drop and its native Tk extension dependency.
+- Added an immediate lightweight first-page preview after choosing or opening a file.
+- Changed document zoom to plain wheel/trackpad scrolling without a modifier key.
+- Reset the default workspace to 40% Document and 60% Extraction results.

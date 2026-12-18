@@ -1,0 +1,62 @@
+[package]
+name = "pupster-film-ui-egui"
+description = "The Pupster Film egui frontend (swappable): panels, docking, timeline, monitors, control channel"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-compat = { path = "../../../../compatibility" }
+
+pupster-ui = { workspace = true }
+pupster-film-time = { workspace = true }
+pupster-film-geom = { workspace = true }
+pupster-film-color = { workspace = true }
+pupster-film-frame = { workspace = true }
+pupster-film-media = { workspace = true }
+pupster-film-project = { workspace = true }
+pupster-film-tts = { workspace = true }
+pupster-film-edit = { workspace = true }
+pupster-film-render = { workspace = true }
+pupster-film-text = { workspace = true }
+pupster-film-audio-dsp = { workspace = true }
+pupster-film-engine = { workspace = true }
+pupster-film-export = { workspace = true }
+pupster-film-gpu = { workspace = true }
+pupster-film-scopes = { workspace = true }
+egui = { workspace = true }
+eframe = { workspace = true, features = ["default_fonts", "wgpu", "accesskit"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }
+rayon = { workspace = true }
+web-time = "1"
+# Unicode Bidirectional Algorithm for Arabic and Hebrew captions in reading order (MIT OR Apache-2.0).
+unicode-bidi = "0.3.18"
+# Pupster wordmark (PNG) for the About dialog and Home screen.
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+# Thread/process CPU clocks for frame-job profiling (safe wrappers; see frames.rs).
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", default-features = false, features = ["std", "time"] }
+# the same clocks on Windows (GetThreadTimes / GetProcessTimes behind a safe API; MIT OR Apache-2.0)
+[target.'cfg(windows)'.dependencies]
+cpu-time = "1"
+
+[dev-dependencies]
+pollster = "0.4"
+pupster-film-codecs = { workspace = true }
+# the bench registers OS hardware decoders as the desktop app does (dev-dependency only: ui-egui
+# itself stays OS-independent and web-portable)
+pupster-film-platform = { workspace = true }
+pupster-film-interchange = { workspace = true }
+egui_kittest = { workspace = true, features = ["eframe", "wgpu"] }
+
+# build.rs bakes contributors/contributors.json into the binary (About ▸ Contributors).
+[build-dependencies]
+serde_json = { workspace = true }
+toml = "1"

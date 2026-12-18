@@ -1,0 +1,145 @@
+[
+  {
+    "id": "artcraft-launcher",
+    "folder": "craft-launcher",
+    "name": "Pupster Launcher",
+    "upstream_name": "ArtCraft Launcher",
+    "version": "0.6.0",
+    "revision": "6e7a122866591c067344687c45c92f735a1d189b",
+    "source": "https://github.com/storytold/craft-launcher",
+    "tag": "v0.3.2",
+    "color": "#FFCF24"
+  },
+  {
+    "id": "photocraft",
+    "folder": "photocraft",
+    "name": "Pupster Photo",
+    "upstream_name": "PhotoCraft",
+    "version": "0.8.2",
+    "revision": "d43db3e153c76aefce9b32cef9099e458eaf17a8",
+    "source": "https://github.com/storytold/photocraft",
+    "tag": "v0.8.2",
+    "color": "#169FD6"
+  },
+  {
+    "id": "vectorcraft",
+    "folder": "vectorcraft",
+    "name": "Pupster Vector",
+    "upstream_name": "VectorCraft",
+    "version": "0.10.0",
+    "revision": "71174477cc056020fe712ae59901d76b870ca9d9",
+    "source": "https://github.com/storytold/vectorcraft",
+    "tag": "v0.10.0",
+    "color": "#F59B23"
+  },
+  {
+    "id": "filmcraft",
+    "folder": "filmcraft",
+    "name": "Pupster Film",
+    "upstream_name": "FilmCraft",
+    "version": "0.7.2",
+    "revision": "71438c627b5cbcfb550526c3971f4d0037733c5c",
+    "source": "https://github.com/storytold/filmcraft",
+    "tag": "v0.7.2",
+    "color": "#7652D9"
+  },
+  {
+    "id": "lightcraft",
+    "folder": "lightcraft",
+    "name": "Pupster Light",
+    "upstream_name": "LightCraft",
+    "version": "0.7.1",
+    "revision": "701f78ea2e586d4748705f10fdf5c4181dc1fd49",
+    "source": "https://github.com/storytold/lightcraft",
+    "tag": "v0.7.1",
+    "color": "#23B5A3"
+  },
+  {
+    "id": "pdfcraft",
+    "folder": "pdfcraft",
+    "name": "Pupster PDF",
+    "upstream_name": "PdfCraft",
+    "version": "0.7.1",
+    "revision": "7163ba3dee8becfff6871c9a65d0d8314314742b",
+    "source": "https://github.com/storytold/pdfcraft",
+    "tag": "v0.7.1",
+    "color": "#E44747"
+  },
+  {
+    "id": "effectcraft",
+    "folder": "effectcraft",
+    "name": "Pupster Effects",
+    "upstream_name": "EffectCraft",
+    "version": "0.9.2",
+    "revision": "470ea7a3af82ee1dd1d2f86c777fe6891bd0c37b",
+    "source": "https://github.com/storytold/effectcraft",
+    "tag": "v0.9.2",
+    "color": "#BB65DC"
+  },
+  {
+    "id": "designcraft",
+    "folder": "designcraft",
+    "name": "Pupster Design",
+    "upstream_name": "DesignCraft",
+    "version": "0.7.1",
+    "revision": "3624f488192a8eeade11bd27609c9e5056214e75",
+    "source": "https://github.com/storytold/designcraft",
+    "tag": "v0.7.1",
+    "color": "#DC4D94"
+  },
+  {
+    "id": "wordcraft",
+    "folder": "wordcraft",
+    "name": "Pupster Writer",
+    "upstream_name": "WordCraft",
+    "version": "0.6.1",
+    "revision": "7dfa6b0ee2aeeafec004c51fdd2ab9a697da3cc4",
+    "source": "https://github.com/storytold/wordcraft",
+    "tag": "v0.6.1",
+    "color": "#2875D5"
+  },
+  {
+    "id": "deckcraft",
+    "folder": "deckcraft",
+    "name": "Pupster Slides",
+    "upstream_name": "DeckCraft",
+    "version": "0.6.1",
+    "revision": "688c7ef592c901ca4541c25e210c1b302e4dc066",
+    "source": "https://github.com/storytold/deckcraft",
+    "tag": "v0.6.1",
+    "color": "#E77C32"
+  },
+  {
+    "id": "gridcraft",
+    "folder": "gridcraft",
+    "name": "Pupster Sheets",
+    "upstream_name": "GridCraft",
+    "version": "0.6.1",
+    "revision": "fc45b7f6d8ab79ef20f74e3c8347a2fd731e6af5",
+    "source": "https://github.com/storytold/gridcraft",
+    "tag": "v0.6.1",
+    "color": "#26965B"
+  },
+  {
+    "id": "cadcraft",
+    "folder": "cadcraft",
+    "name": "Pupster CAD",
+    "upstream_name": "CADCraft",
+    "version": "0.6.2",
+    "revision": "00c7613f1af3c73f7157fa91d9fe2635c6f23c06",
+    "source": "https://github.com/storytold/cadcraft",
+    "tag": "v0.6.2",
+    "color": "#537A99"
+  },
+  {
+    "id": "soundcraft",
+    "folder": "soundcraft",
+    "name": "Pupster Sound",
+    "upstream_name": "SoundCraft",
+    "version": "0.6.1",
+    "revision": "6cf896e76c0ec82a11bf2494f209cfe7c8507f74",
+    "source": "https://github.com/storytold/soundcraft",
+    "tag": "v0.6.1",
+    "color": "#24B8C9"
+  }
+]

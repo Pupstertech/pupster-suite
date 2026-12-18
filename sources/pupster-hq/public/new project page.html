@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+
+<html class="" lang="en"><head><link href="./pupster-favicon.png?v=20260822" rel="icon" sizes="any" type="image/png"/><link href="./pupster-favicon.png?v=20260822" rel="shortcut icon" type="image/png"/><link href="./pupster-favicon.png?v=20260822" rel="apple-touch-icon"/>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+<title>Pupster HQ</title>
+<!--     Fonts and icons     -->
+<link href="./new project page_files/css" rel="stylesheet" type="text/css"/>
+<!-- Nucleo Icons -->
+
+
+<!-- Font Awesome Icons -->
+
+<!-- Material Icons -->
+<link href="./new project page_files/css2" rel="stylesheet"/>
+<!-- CSS Files -->
+<link href="./new project page_files/dashboard-theme.min.css" id="pagestyle" rel="stylesheet"/>
+<!-- Anti-flicker snippet (recommended)  -->
+<link href="./pupster-hq-live.css" rel="stylesheet"/>
+</head>
+<body class="g-sidenav-show bg-gray-100">
+<aside id="sidenav-main" class="sidenav"><div id="sidenav-collapse-main"></div></aside>
+<main class="main-content position-relative max-height-vh-100 h-100 border-radius-lg">
+<!-- Navbar -->
+<nav class="navbar navbar-main navbar-expand-lg position-sticky mt-2 top-1 px-0 py-1 mx-3 shadow-none border-radius-lg z-index-sticky" data-scroll="true" id="navbarBlur">
+<div class="container-fluid py-1 px-2">
+<div class="sidenav-toggler sidenav-toggler-inner d-xl-block d-none">
+<a class="nav-link text-body p-0" href="#">
+<div class="sidenav-toggler-inner">
+<i class="sidenav-toggler-line"></i>
+<i class="sidenav-toggler-line"></i>
+<i class="sidenav-toggler-line"></i>
+</div>
+</a>
+</div>
+<nav aria-label="breadcrumb" class="ps-2">
+<ol class="breadcrumb bg-transparent mb-0 p-0">
+<li class="breadcrumb-item text-sm"><a class="opacity-5 text-dark" href="./Analytics%20Page.html">Pages</a></li>
+<li aria-current="page" class="breadcrumb-item text-sm text-dark active font-weight-bold">Job Sheets</li>
+</ol>
+</nav>
+<div class="collapse navbar-collapse mt-sm-0 mt-2 me-md-0 me-sm-4" id="navbar">
+<form action="" class="ms-md-auto pe-md-3 d-flex align-items-center" data-backend-action="global-search" id="global-search-form" method="get" role="search">
+<div class="input-group input-group-outline" style="min-width: 220px;">
+<input aria-label="Search Pupster HQ" autocomplete="off" class="form-control" id="global-search" name="query" placeholder="Search" type="search"/>
+</div>
+</form>
+<ul class="navbar-nav justify-content-end align-items-center">
+<li class="nav-item py-0 pe-2 d-flex align-items-center">
+<button aria-label="Themes" class="fixed-plugin-button-nav btn btn-outline-dark btn-sm mb-0 p-2 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;" title="Themes" type="button">
+<span aria-hidden="true" class="material-symbols-rounded" style="pointer-events:none; font-size: 28px; line-height: 1; font-weight: 600;">settings</span>
+</button>
+</li>
+<li class="nav-item dropdown py-0 pe-3">
+<button aria-expanded="false" aria-label="Notifications" class="btn btn-outline-dark btn-sm mb-0 p-2 d-flex align-items-center justify-content-center position-relative" data-bs-toggle="dropdown" id="notificationsDropdown" style="width: 48px; height: 48px;" type="button">
+<svg aria-hidden="true" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22">
+<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+<path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+</svg>
+<span aria-hidden="true" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-white small py-1 px-2 d-none" data-notification-count=""></span>
+</button>
+<ul aria-labelledby="notificationsDropdown" class="dropdown-menu dropdown-menu-end p-2 me-sm-n4" data-backend-resource="notifications" id="notifications-list">
+<li id="notifications-empty-state">
+<span class="dropdown-item-text text-center text-secondary text-sm py-2">No new notifications</span>
+</li>
+</ul>
+</li>
+<li class="nav-item d-xl-none ps-3 d-flex align-items-center">
+<a class="nav-link text-body p-0" href="#" id="iconNavbarSidenav">
+<div class="sidenav-toggler-inner">
+<i class="sidenav-toggler-line"></i>
+<i class="sidenav-toggler-line"></i>
+<i class="sidenav-toggler-line"></i>
+</div>
+</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- End Navbar -->
+<div class="container-fluid py-2">
+<div class="row mt-4">
+<div class="col-lg-9 col-12 mx-auto position-relative">
+<form action="" data-backend-action="job-sheets.store" data-requires-approval="true" id="job-sheet-form" method="post">
+<div class="card">
+<div class="card-header p-3 pt-2">
+<div class="icon icon-lg icon-shape bg-gradient-dark shadow text-center border-radius-xl mt-n4 me-3 float-start">
+<i class="material-symbols-rounded opacity-10">assignment</i>
+</div>
+<h6 class="mb-0">New Job Sheet</h6>
+</div>
+<div class="card-body pt-3">
+<div class="row g-4">
+<div class="col-md-6">
+<div class="input-group input-group-static">
+<label for="job-contact">Confirmed Contact</label>
+<select class="form-control" data-options-source="contacts" id="job-contact" name="job_sheet[contact_id]" required="">
+<option disabled="" selected="" value="">Select contact</option>
+</select>
+</div>
+</div>
+<div class="col-md-3">
+<div class="input-group input-group-static">
+<label for="job-category">Service Category</label>
+<select class="form-control" id="job-category" name="job_sheet[category]" required="">
+<option disabled="" selected="" value="">Select service</option>
+<option value="ai-implementation">AI Implementation</option>
+<option value="cybersecurity">Cybersecurity</option>
+<option value="managed-it-support">Managed IT Support</option>
+<option value="network-deployment">Network Deployment</option>
+<option value="cloud-systems">Cloud Systems</option>
+<option value="automation">Automation</option>
+<option value="communications-infrastructure">Communications Infrastructure</option>
+<option value="software-development">Software Development</option>
+<option value="web-development">Web Development</option>
+<option value="digital-branding">Digital Branding</option>
+<option value="technology-consulting">Technology Consulting</option>
+<option value="general-support">General Support</option>
+<option value="other">Other</option>
+</select>
+</div>
+</div>
+<div class="col-md-3">
+<div class="input-group input-group-static">
+<label for="job-stage">Stage</label>
+<select class="form-control" data-options-source="pipeline-stages" data-stage-change-access="any-user" data-stage-change-requires-approval="true" id="job-stage" name="job_sheet[pipeline_stage_id]" required="">
+<option disabled="" selected="" value="">Select stage</option>
+</select>
+</div>
+</div>
+<div class="col-md-8">
+<div class="input-group input-group-dynamic">
+<label class="form-label" for="job-subject">Request Summary</label>
+<input class="form-control" id="job-subject" maxlength="255" name="job_sheet[subject]" onfocus="focused(this)" onfocusout="defocused(this)" required="" type="text"/>
+</div>
+</div>
+<div class="col-md-4">
+<div class="input-group input-group-static">
+<label for="job-assigned-user">Assigned Staff</label>
+<select class="form-control" data-options-source="users" id="job-assigned-user" name="job_sheet[assigned_user_id]">
+<option value="">Unassigned</option>
+</select>
+</div>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="job-description">Request Details</label>
+<textarea class="form-control border border-light border-radius-md px-3" id="job-description" maxlength="5000" name="job_sheet[description]" required="" rows="5"></textarea>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="job-technician-notes">Internal Notes</label>
+<textarea class="form-control border border-light border-radius-md px-3" id="job-technician-notes" maxlength="5000" name="job_sheet[technician_notes]" rows="5"></textarea>
+</div>
+<div class="col-12">
+<div class="input-group input-group-static">
+<label for="job-apps">Related Applications</label>
+<select class="form-control" data-options-source="applications" id="job-apps" multiple="" name="job_sheet[app_ids][]" required="">
+<option disabled="" value="">Select one or more apps</option>
+</select>
+</div>
+</div>
+</div>
+<hr class="horizontal dark my-4"/>
+<div class="d-flex align-items-center justify-content-between">
+<h6 class="mb-0">Equipment / Device <span class="text-secondary">(Optional)</span></h6>
+<div class="form-check form-switch mb-0">
+<input aria-controls="job-device-fields" aria-expanded="false" class="form-check-input" id="job-has-device" role="switch" type="checkbox"/>
+<label class="form-check-label" for="job-has-device">Add equipment or device</label>
+</div>
+</div>
+<fieldset class="row g-3 mt-1" data-storage="separate-table" hidden="" id="job-device-fields">
+<div class="col-md-3">
+<div class="input-group input-group-static">
+<label for="device-type">Equipment Type</label>
+<input class="form-control" disabled="" id="device-type" maxlength="100" name="device[type]" type="text"/>
+</div>
+</div>
+<div class="col-md-3">
+<div class="input-group input-group-static">
+<label for="device-brand">Provider / Brand</label>
+<input class="form-control" disabled="" id="device-brand" maxlength="100" name="device[brand]" type="text"/>
+</div>
+</div>
+<div class="col-md-3">
+<div class="input-group input-group-static">
+<label for="device-model">Model / Reference</label>
+<input class="form-control" disabled="" id="device-model" maxlength="150" name="device[model]" type="text"/>
+</div>
+</div>
+<div class="col-md-3">
+<div class="input-group input-group-static">
+<label for="device-serial">Serial / Asset Number</label>
+<input class="form-control" disabled="" id="device-serial" maxlength="150" name="device[serial_number]" type="text"/>
+</div>
+</div>
+</fieldset>
+<hr class="horizontal dark my-4"/>
+<div class="row g-4">
+<div class="col-lg-6">
+<div class="d-flex align-items-center justify-content-between mb-3">
+<h6 class="mb-0">Inventory / Resources</h6>
+<button class="btn btn-outline-dark btn-sm mb-0" id="add-job-part" type="button">Add Item</button>
+</div>
+<div class="table-responsive">
+<table class="table table-flush mb-0" data-options-source="inventory" data-stock-movement="deduct" id="job-parts-table">
+<thead class="thead-light">
+<tr>
+<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Item</th>
+<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Qty</th>
+<th></th>
+</tr>
+</thead>
+<tbody id="job-parts-body">
+<tr class="job-parts-empty"><td class="text-center text-secondary text-sm py-4" colspan="3">No inventory items added</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="col-lg-6">
+<div class="d-flex align-items-center justify-content-between mb-3">
+<h6 class="mb-0">Work Time</h6>
+<button class="btn btn-outline-dark btn-sm mb-0" id="add-time-entry" type="button">Add Time</button>
+</div>
+<div class="table-responsive">
+<table class="table table-flush mb-0" id="job-time-table">
+<thead class="thead-light">
+<tr>
+<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">User</th>
+<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Date</th>
+<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Minutes</th>
+<th></th>
+</tr>
+</thead>
+<tbody id="job-time-body">
+<tr class="job-time-empty"><td class="text-center text-secondary text-sm py-4" colspan="4">No time entries added</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div data-resource="ledger-entries" data-source-pointer="source_type,source_id" hidden="" id="job-invoice-link"></div>
+<div class="d-flex justify-content-end mt-4">
+<button class="btn btn-light m-0" type="reset">Cancel</button>
+<button class="btn bg-gradient-dark m-0 ms-2" type="submit">Save job sheet</button>
+</div>
+</div>
+</div>
+</form>
+</div>
+</div>
+<template id="job-part-row-template">
+<tr>
+<td>
+<input class="form-control" name="parts[__INDEX__][inventory_item_id]" required type="text" placeholder="Part name or reference" maxlength="160"/>
+</td>
+<td><input class="form-control" min="1" name="parts[__INDEX__][quantity]" required="" step="1" type="number" value="1"/></td>
+<td><button aria-label="Remove inventory item" class="btn btn-link text-danger mb-0 remove-job-row" type="button">×</button></td>
+</tr>
+</template>
+<template id="job-time-row-template">
+<tr>
+<td>
+<select class="form-control" data-options-source="users" name="time_entries[__INDEX__][user_id]" required="">
+<option disabled="" selected="" value="">Select user</option>
+</select>
+</td>
+<td><input class="form-control" name="time_entries[__INDEX__][worked_at]" required="" type="datetime-local"/></td>
+<td><input class="form-control" min="1" name="time_entries[__INDEX__][minutes]" required="" step="1" type="number"/></td>
+<td><button aria-label="Remove time entry" class="btn btn-link text-danger mb-0 remove-job-row" type="button">×</button></td>
+</tr>
+</template>
+<footer class="footer py-4">
+<div class="container-fluid">
+<div class="row align-items-center justify-content-lg-between">
+<div class="col-lg-6 mb-lg-0 mb-4">
+<div class="copyright text-center text-sm text-muted text-lg-start">© <span data-hq-year=""></span> Pupster HQ</div></div>
+</div>
+</div>
+</footer>
+</div>
+</main>
+<div class="fixed-plugin">
+<div class="card shadow-lg">
+<div class="card-header pb-0 pt-3">
+<div class="float-start">
+<h5 class="mt-3 mb-0">Themes</h5>
+<p>Choose the Pupster HQ appearance.</p>
+</div>
+<div class="float-end mt-4">
+<button class="btn btn-link text-dark p-0 fixed-plugin-close-button">
+<i class="material-symbols-rounded">clear</i>
+</button>
+</div>
+<!-- End Toggle Button -->
+</div>
+<hr class="horizontal dark my-1"/>
+<div class="card-body pt-sm-3 pt-0">
+<!-- Sidebar Backgrounds -->
+<div>
+<h6 class="mb-0">Menu Colours</h6>
+</div>
+<a class="switch-trigger background-color" href="javascript:void(0)">
+<div class="badge-colors my-2 text-start">
+<span class="badge filter bg-gradient-primary" data-color="primary" onclick="sidebarColor(this)"></span>
+<span class="badge filter bg-gradient-dark active" data-color="dark" onclick="sidebarColor(this)"></span>
+<span class="badge filter bg-gradient-info" data-color="info" onclick="sidebarColor(this)"></span>
+<span class="badge filter bg-gradient-success" data-color="success" onclick="sidebarColor(this)"></span>
+<span class="badge filter bg-gradient-warning" data-color="warning" onclick="sidebarColor(this)"></span>
+<span class="badge filter bg-gradient-danger" data-color="danger" onclick="sidebarColor(this)"></span>
+</div>
+</a>
+<!-- Sidenav Type -->
+<div class="mt-3">
+<h6 class="mb-0">Menu Style</h6>
+<p class="text-sm">Choose how the side menu appears.</p>
+</div>
+<div class="d-flex">
+<button class="btn bg-gradient-dark px-3 mb-2" data-class="bg-gradient-dark" onclick="sidebarType(this)">Dark</button>
+<button class="btn bg-gradient-dark px-3 mb-2 ms-2" data-class="bg-transparent" onclick="sidebarType(this)">Transparent</button>
+<button class="btn bg-gradient-dark px-3 mb-2 active ms-2" data-class="bg-white" onclick="sidebarType(this)">White</button>
+</div>
+<p class="text-sm d-xl-none d-block mt-2">Menu style changes are available on larger screens.</p>
+<!-- Navbar Fixed -->
+<div class="mt-3 d-flex">
+<h6 class="mb-0">Keep Top Bar Visible</h6>
+<div class="form-check form-switch ps-0 ms-auto my-auto">
+<input checked="true" class="form-check-input mt-1 ms-auto" id="navbarFixed" onclick="navbarFixed(this)" type="checkbox"/>
+</div>
+</div>
+<hr class="horizontal dark my-3"/>
+<div class="mt-2 d-flex">
+<h6 class="mb-0">Compact Side Menu</h6>
+<div class="form-check form-switch ps-0 ms-auto my-auto">
+<input class="form-check-input mt-1 ms-auto" id="navbarMinimize" onclick="navbarMinimize(this)" type="checkbox"/>
+</div>
+</div>
+<hr class="horizontal dark my-3"/>
+<div class="mt-2 d-flex">
+<h6 class="mb-0">Light / Dark Mode</h6>
+<div class="form-check form-switch ps-0 ms-auto my-auto">
+<input class="form-check-input mt-1 ms-auto" id="dark-version" onclick="darkMode(this)" type="checkbox"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!--   Core JS Files   -->
+<script src="./new project page_files/popper.min.js"></script>
+<script src="./new project page_files/bootstrap.min.js"></script>
+<script src="./new project page_files/perfect-scrollbar.min.js"></script>
+<script src="./new project page_files/smooth-scrollbar.min.js"></script>
+<script>
+    (function () {
+      var form = document.getElementById('job-sheet-form');
+      var deviceToggle = document.getElementById('job-has-device');
+      var deviceFields = document.getElementById('job-device-fields');
+
+      function updateDeviceFields() {
+        var enabled = deviceToggle.checked;
+        deviceFields.hidden = !enabled;
+        deviceToggle.setAttribute('aria-expanded', String(enabled));
+        deviceFields.querySelectorAll('input, select, textarea').forEach(function (field) {
+          field.disabled = !enabled;
+        });
+      }
+
+      function setupRows(buttonId, bodyId, templateId, emptyClass, emptyText, columns) {
+        var button = document.getElementById(buttonId);
+        var body = document.getElementById(bodyId);
+        var template = document.getElementById(templateId);
+        var index = 0;
+
+        button.addEventListener('click', function () {
+          var empty = body.querySelector('.' + emptyClass);
+          if (empty) empty.remove();
+          var row = template.content.cloneNode(true);
+          row.querySelectorAll('[name]').forEach(function (field) {
+            field.name = field.name.replace('__INDEX__', String(index));
+          });
+          row.querySelectorAll('select[name$="[user_id]"]').forEach(function(select){PupsterHQData.users().forEach(function(user){var option=document.createElement('option');option.value=user.id;option.textContent=user.name;select.appendChild(option);});});
+          body.appendChild(row);
+          index += 1;
+        });
+
+        form.addEventListener('reset',function(){body.innerHTML='<tr class="'+emptyClass+'"><td colspan="'+columns+'" class="text-center text-secondary text-sm py-4">'+emptyText+'</td></tr>';index=0;});
+        body.addEventListener('click', function (event) {
+          var removeButton = event.target.closest('.remove-job-row');
+          if (!removeButton) return;
+          removeButton.closest('tr').remove();
+          if (!body.querySelector('tr')) {
+            body.innerHTML = '<tr class="' + emptyClass + '"><td colspan="' + columns + '" class="text-center text-secondary text-sm py-4">' + emptyText + '</td></tr>';
+          }
+        });
+      }
+
+      deviceToggle.addEventListener('change', updateDeviceFields);
+      updateDeviceFields();
+      setupRows('add-job-part', 'job-parts-body', 'job-part-row-template', 'job-parts-empty', 'No inventory items added', 3);
+      setupRows('add-time-entry', 'job-time-body', 'job-time-row-template', 'job-time-empty', 'No time entries added', 4);
+
+      form.addEventListener('reset', function () {
+        window.setTimeout(updateDeviceFields, 0);
+      });
+    })();
+  </script>
+<script>
+    var win = navigator.platform.indexOf('Win') > -1;
+    if (win && document.querySelector('#sidenav-scrollbar')) {
+      var options = {
+        damping: '0.5'
+      }
+      Scrollbar.init(document.querySelector('#sidenav-scrollbar'), options);
+    }
+  </script>
+<!-- Github buttons -->
+<script src="./new project page_files/dashboard-theme.min.js"></script>
+<script src="./pupster-hq-data.js"></script>
+  
+<script src="./pupster-hq-front-end.js"></script>
+<script src="/hq-legacy.js"></script></body></html>

@@ -1,0 +1,9 @@
+Pupster PDF portable mode
+
+While this file sits next to pupster-pdf.exe, Pupster PDF keeps its settings, log files, crash-recovery
+autosaves and new digital IDs in the Pupster PDFData folder beside it, and writes nothing to
+%APPDATA% or %LOCALAPPDATA%. Copy the whole folder to move Pupster PDF with its settings.
+
+Delete this file to use the normal per-user folders (%APPDATA%\Pupster PDF and
+%LOCALAPPDATA%\Pupster PDF) instead. If Pupster PDFData can't be written (for example on a read-only
+drive), Pupster PDF says so and uses the per-user folders instead.

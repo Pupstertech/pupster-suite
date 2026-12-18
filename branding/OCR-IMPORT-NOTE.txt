@@ -1,0 +1,2 @@
+Supplied archive: Pupster OCR.zip
+App entry is a symbolic link to /Users/macbookpro/Applications/Pupster OCR Studio.app. Local builder resolves the equivalent current-user Applications path and imports the actual app. OCR document outputs are not distributed.

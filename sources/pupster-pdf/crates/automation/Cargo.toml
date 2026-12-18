@@ -1,0 +1,33 @@
+[package]
+name = "pupster-pdf-automation"
+description = "Agent control for Pupster PDF: a headless tool set over the engine and an MCP server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-pdf-engine = { workspace = true }
+pupster-pdf-cos = { workspace = true }
+pupster-pdf-render = { workspace = true }
+pupster-pdf-organize = { workspace = true }
+pupster-pdf-platform = { workspace = true }
+serde_json = { workspace = true }
+sha2 = "0.11"
+png = "0.18"
+base64 = { version = "0.22", optional = true }
+
+
+[features]
+default = ["mcp"]
+# The MCP server module. Opt-in at run time either way; disable to leave it out of the build.
+mcp = ["dep:base64"]
+
+[dev-dependencies]
+pupster-pdf-fonts = { workspace = true }
+flate2.workspace = true
+pupster-pdf-model = { workspace = true }
+pupster-pdf-xfa = { workspace = true }
+image = { version = "0.25", default-features = false, features = ["jpeg"] }

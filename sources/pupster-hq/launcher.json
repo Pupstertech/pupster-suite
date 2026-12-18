@@ -1,0 +1,32 @@
+{
+  "id": "pupster-hq",
+  "name": "Pupster HQ",
+  "description": "Teams, projects, contacts and daily operations.",
+  "version": "1.3.0",
+  "icon": "public/pupster-favicon.png",
+  "runtime": {
+    "type": "node",
+    "minimumVersion": "22.13.0",
+    "bundledPath": "runtime/bin/node"
+  },
+  "launch": {
+    "command": "node",
+    "args": [
+      "server/local.mjs"
+    ],
+    "cwd": ".",
+    "healthUrl": "http://127.0.0.1:4387/api/health",
+    "url": "http://127.0.0.1:4387/",
+    "port": 4387
+  },
+  "firstLogin": {
+    "username": "admin",
+    "password": "admin",
+    "mustChangePassword": true
+  },
+  "data": {
+    "environmentVariable": "PUPSTER_HQ_DATA_DIR",
+    "separateFromApplication": true
+  },
+  "localOnly": true
+}

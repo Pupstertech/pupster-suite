@@ -1,0 +1,18 @@
+CONTRIBUTING TO PUPSTER OCR STUDIO
+=================================
+
+Thank you for helping improve free offline OCR.
+
+Please keep contributions within the application's focused purpose:
+- OCR and document extraction
+- scan cleanup and page handling
+- table recognition and export
+- searchable PDF creation
+- reliability, accessibility, performance and platform packaging
+
+Please do not add cloud processing, advertising, user tracking, AI summaries,
+CRM/accounting features, processing queues, session history or document-library
+management without prior project approval.
+
+Contributions must be compatible with AGPL-3.0-or-later and must not introduce
+closed or incompatible dependencies.

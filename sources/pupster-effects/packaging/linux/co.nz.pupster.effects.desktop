@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Pupster Effects
+GenericName=Motion Graphics Editor
+Comment=Motion graphics and visual effects compositor
+Exec=pupster-effects %F
+TryExec=pupster-effects
+Icon=co.nz.pupster.effects
+Terminal=false
+StartupNotify=true
+StartupWMClass=co.nz.pupster.effects
+Categories=AudioVideo;Video;Graphics;2DGraphics;
+Keywords=motion;graphics;animation;compositor;effects;keyframe;vfx;

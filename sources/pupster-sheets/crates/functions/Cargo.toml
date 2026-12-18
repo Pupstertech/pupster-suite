@@ -1,0 +1,13 @@
+[package]
+name = "pupster-sheets-functions"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Sheets worksheet function library: math, statistics, text, dates, lookup, financial, engineering"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-sheets-core = { workspace = true }
+regex = { workspace = true }

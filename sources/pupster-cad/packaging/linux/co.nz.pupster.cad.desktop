@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Pupster CAD
+GenericName=Computer-Aided Design
+Comment=Draft, dimension and plot 2D drawings; open DXF and DWG files
+Exec=pupster-cad %F
+TryExec=pupster-cad
+Icon=co.nz.pupster.cad
+Terminal=false
+StartupNotify=true
+StartupWMClass=co.nz.pupster.cad
+Categories=Graphics;Engineering;VectorGraphics;
+MimeType=image/vnd.dxf;image/vnd.dwg;application/x-dxf;application/acad;
+Keywords=cad;drafting;dxf;dwg;drawing;engineering;architecture;mechanical;

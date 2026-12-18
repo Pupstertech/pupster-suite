@@ -1,0 +1,425 @@
+# Russian (ru) catalog for Pupster Launcher.
+# Format: context<TAB>source<TAB>translation
+# Empty context = plain UI string (tl!, t).
+# @id = command-id keyed (tr_id).
+# @plural = plural forms: one|other (English) or one|few|many (Russian).
+# @msg = status/error message template (message, msg).
+# Other context = disambiguation for tr_ctx.
+#
+# Clean-room: written from the meaning of Pupster Launcher's English labels in neutral,
+# international Russian, using terms Russian-speaking users of creative software know.
+#
+# Coverage: the whole interface — every menu string and tl! literal (complete_menus = true).
+# Left in English on purpose: product name "Pupster Launcher" (and its "Launcher" tag), suite
+# name "Pupster Suite",
+# app names (Pupster Photo, Pupster Light, Pupster Film, Pupster Design, Pupster Vector, Pupster PDF, Pupster Effects,
+# Pupster Writer, Pupster Slides, Pupster Sheets, Pupster CAD, Pupster Sound), "GitHub", "Support", "Website".
+# Shortcut keys keep their key-cap names (Shift, Alt, Ctrl, Cmd, Esc).
+# Trailing "…" (U+2026) must be preserved. Placeholders {name}, {n}, {version}, {count}, {v},
+# {what}, {unit}, {real}, {e} must appear in translation.
+
+	Launcher	Launcher
+	Pupster Suite	Pupster Suite
+	Open Source Tools for Creatives, Makers, and Builders	Инструменты с открытым кодом для творцов, мастеров и создателей
+	Settings	Настройки
+	Refresh apps	Проверить обновления
+	Grid	Сетка
+	Table	Таблица
+	Show apps as cards	Показывать приложения карточками
+	Show apps as a table	Показывать приложения таблицей
+	All	Все
+	Updates	Обновления
+	Not installed	Не установлены
+	Search apps	Поиск приложений
+	Sort	Сортировка
+	Suite order	По классу приложений
+	Name	Имя
+	Inspired by	Вдохновлено
+	Status	Статус
+	Installed version	Установленная версия
+	Latest version	Последняя версия
+	Newest release	Новый релиз
+	Support	Support
+	GitHub	GitHub
+	Website	Веб-сайт
+	Classic apps	Классические приложения
+	New apps	Новые приложения
+	NEW	НОВОЕ
+	Install	Установить
+	Update to {v}	Обновить до {v}
+	Open	Открыть
+	Download for {os}	Скачать для {os}
+	Download	Скачать
+	Coming soon	Скоро
+	Checking…	Проверка…
+	Not available	Недоступно
+	Offline	Офлайн
+	Downloading {done} of {total}	Скачивание {done} из {total}
+	Downloading…	Скачивание…
+	Reconnecting…	Переподключение…
+	Verifying…	Проверка целостности…
+	Installing, then restarting…	Установка, затем перезапуск…
+	Installing…	Установка…
+	Removing…	Удаление…
+	Pause download	Приостановить скачивание
+	Cancel download	Отменить скачивание
+	Resume download	Продолжить скачивание
+	Discard download	Удалить скачанное
+	Release notes	Заметки к релизу
+	Show in Finder	Показать в Finder
+	Show in Explorer	Показать в Проводнике
+	Show in Files	Показать в файловом менеджере
+	Reinstall	Переустановить
+	Uninstall…	Удалить…
+	All releases	Все релизы
+	Pupster Launcher {version} is available.	Доступен Pupster Launcher {version}.
+	Dismiss	Закрыть
+	Update and restart	Обновить и перезапустить
+	A new version is available. Would you like to relaunch with the updated version?	Доступна новая версия. Перезапустить с обновленной версией?
+	Later	Позже
+	What's new	Что нового
+	No notes were published with this release.	Заметки к этому релизу не публиковались.
+	Released {date}	Релиз {date}
+	Open on GitHub	Открыть на GitHub
+	Close	Закрыть
+	Pupster Launcher {version}	Pupster Launcher {version}
+	Only when I ask	Только по запросу
+	Automatically download and install updates	Автоматически скачивать и устанавливать обновления
+	Notify me when an installed app has an update	Уведомлять, когда у установленного приложения есть обновление
+	Include pre-releases (betas and release candidates)	Включать предварительные релизы (бета и RC)
+	Installing on Linux	Установка в Linux
+	Install new apps as	Устанавливать новые приложения как
+	System package (recommended)	Системный пакет (рек.)
+	Updates always use the format an app was installed with.	Обновления всегда используют формат, с которым приложение было установлено.
+	Running in the background	Работа в фоне
+	Keep running in the tray when the window is closed	Оставаться в трее при закрытии окна
+	Show the window on the current desktop	Показывать окно на текущем рабочем столе
+	Start Pupster Launcher when I log in	Запускать Pupster Launcher при входе в систему
+	Community	Сообщество
+	Questions, ideas and news from the Pupster team	Вопросы, идеи и новости от команды Pupster
+	Appearance	Внешний вид
+	Quit Pupster Launcher	Выйти из Pupster Launcher
+	Done	Готово
+	Uninstall {name}?	Удалить {name}?
+	The app will be moved to the Trash. Your documents and settings stay.	Приложение будет перемещено в Корзину. Ваши документы и настройки сохранятся.
+	Windows will remove it like any installed program. Your documents and settings stay.	Windows удалит его как любую установленную программу. Ваши документы и настройки сохранятся.
+	Your system's package manager will remove it, and may ask for your password. Your documents and settings stay.	Ваш системный менеджер пакетов удалит его и может запросить пароль. Ваши документы и настройки сохранятся.
+	The app will be removed. Your documents and settings stay.	Приложение будет удалено. Ваши документы и настройки сохранятся.
+	Uninstall	Удалить
+	Cancel	Отмена
+	Checked {ago}	Проверено {ago}
+	just now	только что
+	yesterday	вчера
+	{month} {day}, {year}	{day} {month} {year}
+
+	Automatically	Автоматически
+	Every Pupster app	Все приложения Pupster
+	Apps on this computer	Приложения на этом компьютере
+	Installed apps with a newer version	Установленные приложения, у которых есть новая версия
+	Apps you can install	Приложения, которые можно установить
+	Checked {ago} · using {sources}	Проверено {ago} · через {sources}
+	{a} and {b}	{a} и {b}
+	Contact Pupster	Присоединиться к Support
+	Learn more	Подробнее
+	Minimize	Свернуть
+	Maximize	Развернуть
+	Restore	Восстановить
+	New	Новое
+	OK	ОК
+	Open link	Открыть ссылку
+	Update	Обновить
+	{name} icon	Значок {name}
+	Loading Pupster Launcher…	Загрузка Pupster Launcher…
+	Cancel update	Отменить обновление
+	Stop waiting; the update can be started again later	Не ждать; обновление можно будет запустить позже
+	Download again	Скачать заново
+	Install cancelled	Установка отменена
+	Install cancelled. The download is kept for the next try.	Установка отменена. Скачанный файл сохранён для следующей попытки.
+	Update cancelled	Обновление отменено
+	Uninstall cancelled	Удаление отменено
+	Retry install	Повторить установку
+	Retry update to {version}	Повторить обновление до {version}
+	The download is still here. It's checked again, then installed.	Скачанный файл сохранён. Он будет проверен ещё раз, затем установлен.
+	Waiting for another app…	Ожидание другого приложения…
+	Waiting for other installs…	Ожидание других установок…
+
+# Package formats offered for download (PackageKind::label)
+	Installer (.msi)	Установщик (.msi)
+	Portable (.zip)	Портативная версия (.zip)
+	Disk image (.dmg)	Образ диска (.dmg)
+	Debian package (.deb)	Пакет Debian (.deb)
+	RPM package (.rpm)	Пакет RPM (.rpm)
+	Flatpak bundle	Пакет Flatpak
+	Tarball (.tar.gz)	Архив (.tar.gz)
+
+# Contextual: each app's tagline, keyed by app id
+pupster-photo	Image editing	Редактирование изображений
+pupster-vector	Vector illustration	Векторная иллюстрация
+pupster-film	Video editing, color and sound	Монтаж видео, цветокоррекция и звук
+pupster-light	Photo library and raw development	Фотобиблиотека и проявка RAW
+pupster-pdf	Reading, organizing and protecting PDFs	Чтение, упорядочивание и защита PDF
+pupster-effects	Motion graphics and visual effects	Моушн-графика и визуальные эффекты
+pupster-design	Page layout and publishing	Вёрстка и издательское дело
+pupster-writer	Writing and document design	Тексты и оформление документов
+pupster-slides	Presentations and slide shows	Презентации и слайд-шоу
+pupster-sheets	Spreadsheets and data	Электронные таблицы и данные
+pupster-cad	Computer-aided design and drafting	Автоматизированное проектирование и черчение
+pupster-sound	Recording, editing and mixing audio	Запись, редактирование и сведение звука
+
+# Contextual: month abbreviations for date rendering
+month	Jan	янв.
+month	Feb	февр.
+month	Mar	март
+month	Apr	апр.
+month	May	май
+month	Jun	июнь
+month	Jul	июль
+month	Aug	авг.
+month	Sep	сент.
+month	Oct	окт.
+month	Nov	нояб.
+month	Dec	дек.
+	Not checked yet	Ещё не проверялось
+	GitHub's hourly limit was reached; full details return in {min} min	Достигнут часовой лимит GitHub; полные детали вернутся через {min} мин
+	GitHub limit hit; back in {min} min	Лимит GitHub исчерпан; вернётся через {min} мин
+	Installing for {platform}	Установка для {platform}
+	Downloads for {platform}	Скачивание для {platform}
+	No downloads for this system	Нет загрузок для этой системы
+	Pupster on {name}	Pupster в {name}
+	Couldn't open {name}: {e}	Не удалось открыть {name}: {e}
+	Download cancelled	Скачивание отменено
+	Available to install	Доступно для установки
+	Available	Доступно
+	Installed · up to date	Установлено · актуально
+	Update available	Доступно обновление
+	Installed	Установлено
+	installed	установлено
+	Not available here	Недоступно здесь
+	Updating…	Обновление…
+	Update paused	Обновление приостановлено
+	Download paused	Скачивание приостановлено
+	{version} installed → {latest} released	{version} установлено → {latest} выпущено
+	Version {version}	Версия {version}
+	{installed} installed · latest {latest}	{installed} установлено · последняя {latest}
+	Version {version} installed	Версия {version} установлена
+	Version {latest}	Версия {latest}
+	No release published yet	Релиз ещё не опубликован
+	Pupster Launcher	Pupster Launcher
+	App	Приложение
+	Latest	Последняя
+	Released	Релиз
+	Auto	Авто
+	Language	Язык
+	Ascending	По возрастанию
+	Descending	По убыванию
+	Click to reverse the order	Нажмите, чтобы изменить порядок
+	Click to sort by this column	Нажмите, чтобы сортировать по этому столбцу
+	Like {name}	Аналог {name}
+	{done} of {total}	{done} из {total}
+	Downloading	Скачивание
+	Verifying checksum…	Проверка контрольной суммы…
+	Resume	Продолжить
+	{done} of {total} downloaded	{done} из {total} скачано
+	{done} downloaded	Скачано {done}
+	Refreshing apps…	Проверка обновлений…
+	Downloads the new version, replaces this one and opens it again	Скачивает новую версию, заменяет текущую и открывает её заново
+	Couldn't check for updates: {f}	Не удалось проверить обновления: {f}
+	Website (coming soon)	Веб-сайт (скоро)
+	GitHub repository	Репозиторий GitHub
+	Pupster	Pupster
+	Update 1 app	Обновить 1 приложение
+	Update all ({count})	Обновить все ({count})
+	⊞  Grid	⊞  Сетка
+	☰  Table	☰  Таблица
+	🔍  Search apps	🔍  Поиск приложений
+	{name} {version}	{name} {version}
+	Match system	Как в системе
+	Dark	Тёмная
+	Light	Светлая
+	Full changelog	Полный список изменений
+	link	ссылка
+	No apps match	Нет подходящих приложений
+	Open Pupster Launcher to update.	Откройте Pupster Launcher, чтобы обновить.
+	{name} {v} is available	Доступно обновление {name} {v}
+	{count} updates are available	Доступны обновления ({count})
+	These notes weren't fetched (GitHub's request limit was reached). They're on the release page.	Заметки не были загружены (достигнут лимит запросов GitHub). Они есть на странице релиза.
+	When on, opening the launcher from the menu bar brings its window to the desktop you're on. When off, macOS switches you to the desktop the window was on.	Когда включено, открытие лаунчера из строки меню переносит его окно на текущий рабочий стол. Когда выключено, macOS переключает вас на рабочий стол, где находилось окно.
+	Couldn't change the login item: {e}	Не удалось изменить пункт автозагрузки: {e}
+
+# Contextual: table column headers
+column	App	Приложение
+column	Installed	Текущая
+column	Latest	Последняя
+column	Released	Дата релиза
+
+# Contextual: the filter tab names a group (the status pill says "Installed")
+filter	Installed	Установлены
+
+# Plural forms for Russian (one|few|many)
+@plural	{n} app|{n} apps	{n} приложение|{n} приложения|{n} приложений
+@plural	{n} min ago|{n} min ago	{n} минуту назад|{n} минуты назад|{n} минут назад
+@plural	{n} h ago|{n} h ago	{n} час назад|{n} часа назад|{n} часов назад
+@plural	{n} day ago|{n} days ago	{n} день назад|{n} дня назад|{n} дней назад
+
+# Message templates (@msg): toasts from the backend. {placeholders} match any text.
+@msg	Couldn't open {name}: {e}	Не удалось открыть {name}: {e}
+@msg	Download cancelled	Скачивание отменено
+@msg	{name} updated to {version}	Приложение {name} обновлено до {version}
+@msg	{name} installed: {version}	Приложение {name} установлено: {version}
+@msg	{name} updated to {version} (this release publishes no checksum, so only its size was checked)	Приложение {name} обновлено до {version} (в этом релизе нет контрольных сумм, поэтому проверен только размер)
+@msg	{name} installed: {version} (this release publishes no checksum, so only its size was checked)	Приложение {name} установлено: {version} (в этом релизе нет контрольных сумм, поэтому проверен только размер)
+@msg	{name} was removed	Приложение {name} удалено
+@msg	{name} is running. Quit it, then try again.	Приложение {name} запущено. Закройте его и попробуйте снова.
+
+# Command IDs for menu items (@id)
+# Format: @id<TAB>command_id<TAB>translation
+@id	app.install	Установить
+@id	app.update	Обновить до {v}
+@id	app.open	Открыть
+@id	app.download	Скачать для {os}
+@id	app.reveal	Показать в Finder
+@id	app.reinstall	Переустановить
+@id	app.uninstall	Удалить…
+@id	app.notes	Заметки к релизу
+@id	app.website	Веб-сайт
+@id	app.github	Репозиторий на GitHub
+@id	app.releases	Все релизы
+@id	launcher.update	Обновить и перезапустить
+@id	launcher.download	Скачать
+@id	launcher.notes	Что нового
+@id	launcher.dismiss	Закрыть
+@id	settings.open	Настройки
+@id	settings.quit	Выйти из Pupster Launcher
+@id	view.grid	Сетка
+@id	view.table	Таблица
+@id	filter.all	Все
+@id	filter.installed	Установленные
+@id	filter.updates	Обновления
+@id	filter.notinstalled	Не установленные
+@id	sort.suite	По классу приложений
+@id	sort.name	Имя
+@id	sort.inspired	Вдохновлено
+@id	sort.status	Статус
+@id	sort.installed	Установленная версия
+@id	sort.latest	Последняя версия
+@id	sort.released	Новый релиз
+@id	help.discord	Support
+@id	help.github	GitHub
+@id	help.website	Веб-сайт
+@id	update.check	Проверить обновления
+@id	update.check_auto	Проверять обновления автоматически
+@id	update.notify	Уведомлять, когда у установленного приложения есть обновление
+@id	update.prereleases	Включать предварительные релизы (бета и RC)
+@id	linux.preferred_kind	Устанавливать новые приложения как
+@id	tray.close_to_tray	Оставаться в трее при закрытии окна
+@id	tray.show_on_current_desktop	Показывать окно на текущем рабочем столе
+@id	tray.login_item	Запускать Pupster Launcher при входе в систему
+@id	appearance.theme	Внешний вид
+
+# Tray (menu bar) menu and tooltip
+	Show Pupster Launcher	Показать Pupster Launcher
+	Check for Updates	Проверить обновления
+	Visit pupster.co.nz	Открыть pupster.co.nz
+	Pupster on GitHub	Pupster на GitHub
+@plural	Pupster Launcher · {n} update available|Pupster Launcher · {n} updates available	Pupster Launcher · {n} обновление|Pupster Launcher · {n} обновления|Pupster Launcher · {n} обновлений
+
+
+pupster-ocr	Extract text from scans, images and PDFs	Извлечение текста из сканов, изображений и PDF
+
+	All apps	All apps
+	Choose a tool and get started.	Choose a tool and get started.
+	Creative	Creative
+	Documents	Documents
+	Everything in one place	Everything in one place
+	Included with Pupster Suite	Included with Pupster Suite
+	Media	Media
+	Not included	Not included
+	Rebuild the complete Pupster Suite package	Rebuild the complete Pupster Suite package
+	Utilities	Utilities
+	WORKSPACE	WORKSPACE
+	Your apps	Your apps
+	Your apps. Your files.	Your apps. Your files.
+
+pupster-pos	Products, tickets and sales	Товары, заказы и продажи
+
+pupster-hq	Teams, projects, approvals and accounting	Команды, проекты, согласования и бухгалтерия
+pupster-stream	Screen recording and live streaming	Запись экрана и прямые трансляции
+
+pupster-video	Videos, music, subtitles and network streams	Видео, музыка, субтитры и сетевые потоки
+
+pupster-assistant	Sprocket, your local help companion	Sprocket, ваш локальный помощник
+	A support request does not start billing. Pupster will confirm the work and charges before paid work begins.	A support request does not start billing. Pupster will confirm the work and charges before paid work begins.
+	Allow support session	Allow support session
+	App licences	App licences
+	Back to apps	Back to apps
+	Close private documents first. Screen recording and accessibility permissions may be requested by your computer.	Close private documents first. Screen recording and accessibility permissions may be requested by your computer.
+	Copy session code	Copy session code
+	Each included app keeps its supplied software licence and notices. Pupster branding does not replace those licence obligations. Installing an app does not authorise remote access.	Each included app keeps its supplied software licence and notices. Pupster branding does not replace those licence obligations. Installing an app does not authorise remote access.
+	Ending a session	Ending a session
+	I allow a Pupster technician to view and control my computer for this support session.	I allow a Pupster technician to view and control my computer for this support session.
+	I understand the NZ$200 hourly rate and accept the Terms and conditions.	I understand the NZ$200 hourly rate and accept the Terms and conditions.
+	IT Support	IT Support
+	Individual app installation is coming later. Install the complete Pupster Suite package for now, then choose Refresh apps. This app will stay in its place and show Open when it is installed.	Individual app installation is coming later. Install the complete Pupster Suite package for now, then choose Refresh apps. This app will stay in its place and show Open when it is installed.
+	Install app	Install app
+	Install this app	Install this app
+	Keep this window open. Stop access cancels the request or disconnects the technician. A new session needs your permission again.	Keep this window open. Stop access cancels the request or disconnects the technician. A new session needs your permission again.
+	NZ$200 per hour	NZ$200 per hour
+	Permission and access	Permission and access
+	Privacy	Privacy
+	Pupster IT support is NZ$200 per hour. Before paid work begins, Pupster and the customer must agree on the scope, any minimum charge, billing increments, tax treatment and any extra costs. Opening this page or creating a support request does not start billing.	Pupster IT support is NZ$200 per hour. Before paid work begins, Pupster and the customer must agree on the scope, any minimum charge, billing increments, tax treatment and any extra costs. Opening this page or creating a support request does not start billing.
+	Pupster is connected to your computer	Pupster is connected to your computer
+	Questions about these terms, privacy or a support invoice: contact Pupster through the Contact Pupster button.	Questions about these terms, privacy or a support invoice: contact Pupster through the Contact Pupster button.
+	Ready to request support. Access is off.	Ready to request support. Access is off.
+	Remote support is not configured	Remote support is not configured
+	Remote support is not configured on this computer. Contact Pupster to arrange support.	Remote support is not configured on this computer. Contact Pupster to arrange support.
+	Remote support requires your permission for each session. A technician may see your screen and operate your computer, including Pupster Launcher. Close private material first. Do not share passwords or banking codes in the launcher. File copying, extra software and work beyond the agreed task require your agreement.	Remote support requires your permission for each session. A technician may see your screen and operate your computer, including Pupster Launcher. Close private material first. Do not share passwords or banking codes in the launcher. File copying, extra software and work beyond the agreed task require your agreement.
+	Share this session code only with your Pupster technician:	Share this session code only with your Pupster technician:
+	Stop access	Stop access
+	Support access has ended.	Support access has ended.
+	Support charges	Support charges
+	Terms and conditions	Terms and conditions
+	The launcher does not send a support request or enable remote access until you allow a configured session. A support connection shares the information needed to connect your computer to Pupster. Pupster may retain agreed job and invoice records. No session recording or file collection is authorised by this consent. Ask Pupster about access to, or correction of, your personal information.	The launcher does not send a support request or enable remote access until you allow a configured session. A support connection shares the information needed to connect your computer to Pupster. Pupster may retain agreed job and invoice records. No session recording or file collection is authorised by this consent. Ask Pupster about access to, or correction of, your personal information.
+	The support connection failed. Contact Pupster before trying again.	The support connection failed. Contact Pupster before trying again.
+	These terms do not remove rights under the Consumer Guarantees Act 1993, Fair Trading Act 1986 or Privacy Act 2020. Services must meet applicable legal guarantees. Contact Pupster about a fault, privacy concern or disputed charge so it can be addressed. New Zealand law applies.	These terms do not remove rights under the Consumer Guarantees Act 1993, Fair Trading Act 1986 or Privacy Act 2020. Services must meet applicable legal guarantees. Contact Pupster about a fault, privacy concern or disputed charge so it can be addressed. New Zealand law applies.
+	Use Stop access at any time to cancel a pending request or disconnect a technician. Closing or quitting the launcher also ends this launcher-managed session. You must give fresh permission to reconnect. Agreed work already completed may still be payable. If disconnection fails, disconnect your computer from the network and contact Pupster.	Use Stop access at any time to cancel a pending request or disconnect a technician. Closing or quitting the launcher also ends this launcher-managed session. You must give fresh permission to reconnect. Agreed work already completed may still be payable. If disconnection fails, disconnect your computer from the network and contact Pupster.
+	Use the launcher and its apps only on computers you own or are authorised to manage. Your documents belong to you. Keep appropriate backups before repairs or significant changes.	Use the launcher and its apps only on computers you own or are authorised to manage. Your documents belong to you. Keep appropriate backups before repairs or significant changes.
+	Using Pupster Launcher	Using Pupster Launcher
+	Version	Version
+	Waiting for Pupster. Cancel at any time.	Waiting for Pupster. Cancel at any time.
+	Your New Zealand rights	Your New Zealand rights
+	Access could not be stopped. Disconnect from the network and contact Pupster.	Access could not be stopped. Disconnect from the network and contact Pupster.
+	An existing remote support installation was found. Pupster must link it to temporary launcher sessions.	Найдена существующая установка удалённой поддержки. Pupster должен связать её с временными сеансами лаунчера.
+	Ask my permission for every session	Спрашивать моё разрешение перед каждым сеансом
+	Check setup	Проверить настройку
+	Checking remote support setup…	Проверка настройки удалённой поддержки…
+	Enable Pupster Mesh Agent in both Mac privacy panels, then check setup again. macOS requires you to approve these switches.	Включите Pupster Mesh Agent в обоих разделах конфиденциальности Mac, затем повторите проверку. macOS требует вашего подтверждения этих переключателей.
+	End the current support session before changing setup.	Завершите текущий сеанс поддержки перед изменением настройки.
+	Finish the items below before requesting remote support.	Выполните следующие пункты перед запросом удалённой поддержки.
+	Keyboard and mouse permission	Разрешение на клавиатуру и мышь
+	Needs setup	Требуется настройка
+	Not checked	Не проверено
+	Open Accessibility settings	Открыть настройки универсального доступа
+	Open Screen Recording settings	Открыть настройки записи экрана
+	Prepare this computer now. You still approve each support session.	Подготовьте этот компьютер сейчас. Каждый сеанс поддержки всё равно требует вашего разрешения.
+	Preparing this computer does not approve remote access or start billing.	Подготовка компьютера не разрешает удалённый доступ и не начинает начисление оплаты.
+	Pupster needs to finish installing or linking its support app on this computer.	Pupster должен завершить установку или подключение приложения поддержки на этом компьютере.
+	Pupster needs to update the support app so it can verify setup and temporary access.	Pupster должен обновить приложение поддержки для проверки настройки и временного доступа.
+	Pupster support app installed and verified	Приложение поддержки Pupster установлено и проверено
+	Ready	Готово
+	Remote servicing available	Доступна удалённая поддержка
+	Remote servicing is available from Pupster at NZ$200 per hour.	Удалённая поддержка Pupster доступна по цене 200 NZ$ в час.
+	Remote support	Удалённая поддержка
+	Remote support setup	Настройка удалённой поддержки
+	Request support	Запросить поддержку
+	Screen Recording permission	Разрешение на запись экрана
+	Secure connection to Pupster	Защищённое соединение с Pupster
+	Set up remote support	Настроить удалённую поддержку
+	Show support app in Finder	Показать приложение поддержки в Finder
+	Temporary access and Stop access	Временный доступ и его остановка
+	The support app has not confirmed a secure connection. Check your internet connection or contact Pupster.	Приложение поддержки не подтвердило защищённое соединение. Проверьте интернет или свяжитесь с Pupster.
+	This computer is ready. Access stays off until you approve a session.	Этот компьютер готов. Доступ остаётся выключенным, пока вы не разрешите сеанс.
+	IT service	ИТ-сервис
+pupster-paint	Draw, paint and resize shapes	Рисование и изменение размеров фигур
+pupster-file-organiser	Sort files and keep original folder paths	Сортировка файлов с сохранением исходных путей папок
+pupster-recovery	Recover and organise personal files	Восстановление и сортировка личных файлов
+pupster-calculator	Everyday calculations made simple	Простые повседневные вычисления

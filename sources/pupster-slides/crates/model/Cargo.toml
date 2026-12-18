@@ -1,0 +1,16 @@
+[package]
+name = "pupster-slides-model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Slides document model: presentations, masters, layouts, slides, shapes, text, themes, transitions, animations"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-slides-geom = { workspace = true }
+pupster-slides-color = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }

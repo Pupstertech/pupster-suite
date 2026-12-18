@@ -1,0 +1,23 @@
+[package]
+name = "pupster-sound-cli"
+description = "Pupster Sound command line: headless editing, conversion, bounce, MCP server, app control"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "pupster-sound-cli"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-compat = { path = "../../../../compatibility" }
+
+pupster-sound-engine.workspace = true
+pupster-sound-automation.workspace = true
+pupster-sound-audio-io.workspace = true
+pupster-sound-dsp.workspace = true
+serde_json.workspace = true

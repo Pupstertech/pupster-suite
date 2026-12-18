@@ -1,0 +1,17 @@
+[package]
+name = "pupster-pdf-measure"
+description = "Calibrated 2D PDF measurements, viewports and snapping"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-pdf-cos = { workspace = true }
+pupster-pdf-model = { workspace = true }
+pupster-pdf-content = { workspace = true }
+pupster-pdf-annot = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }

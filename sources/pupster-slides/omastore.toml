@@ -1,0 +1,11 @@
+kind = "app"
+categories = ["Office"]
+icon = "assets/app-icon/hicolor/256x256/apps/co.nz.pupster.slides.png"
+
+[linux.x86_64]
+asset = "pupster-slides-{version}-linux-x86_64.tar.gz"
+exec = "pupster-slides-{version}-linux-x86_64/bin/pupster-slides"
+
+[linux.aarch64]
+asset = "pupster-slides-{version}-linux-aarch64.tar.gz"
+exec = "pupster-slides-{version}-linux-aarch64/bin/pupster-slides"

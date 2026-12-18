@@ -1,0 +1,23 @@
+import {createServer} from 'node:http';
+import {DatabaseSync} from 'node:sqlite';
+import {readFile, mkdir, chmod} from 'node:fs/promises';
+import {resolve,dirname,extname,basename,sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {homedir,platform} from 'node:os';
+import {createApplication} from './app.mjs';
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+const defaultData=platform()==='darwin'?resolve(homedir(),'Library/Application Support/Pupster/HQ'):platform()==='win32'?resolve(process.env.LOCALAPPDATA||homedir(),'Pupster/HQ'):resolve(process.env.XDG_DATA_HOME||resolve(homedir(),'.local/share'),'pupster/hq');
+const dataDir=resolve(process.env.PUPSTER_HQ_DATA_DIR||defaultData);await mkdir(dataDir,{recursive:true,mode:0o700});
+const file=resolve(dataDir,'workspace.sqlite');const connection=new DatabaseSync(file);connection.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;');connection.exec(await readFile(resolve(root,'server/schema.sql'),'utf8'));await chmod(file,0o600).catch(()=>{});
+export const db={get:async(sql,args=[])=>connection.prepare(sql).get(...args),all:async(sql,args=[])=>connection.prepare(sql).all(...args),run:async(sql,args=[])=>{const r=connection.prepare(sql).run(...args);return {changes:Number(r.changes)};},batch:async statements=>{connection.exec('BEGIN IMMEDIATE');try{for(const [sql,args]of statements)connection.prepare(sql).run(...args);connection.exec('COMMIT');}catch(e){connection.exec('ROLLBACK');throw e;}}};
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.svg':'image/svg+xml','.jpg':'image/jpeg','.jpeg':'image/jpeg','.woff2':'font/woff2','.woff':'font/woff','.json':'application/json'};
+let mailSecret=process.env.PUPSTER_MAIL_SECRET;
+if(!mailSecret){const keyPath=resolve(dataDir,'mail.key');try{mailSecret=await readFile(keyPath,'utf8');}catch{const generated=Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString('hex');try{await (await import('node:fs/promises')).writeFile(keyPath,generated,{flag:'wx',mode:0o600});mailSecret=generated;}catch{mailSecret=await readFile(keyPath,'utf8');}}}
+if(!process.env.PUPSTER_MAIL_SECRET)await chmod(resolve(dataDir,'mail.key'),0o600);
+const app=createApplication(db,async path=>{const target=resolve(root,'public',path);if(!target.startsWith(resolve(root,'public')+sep))return null;try{return new Response(await readFile(target),{headers:{'Content-Type':mime[extname(target)]||(['css','css2'].includes(basename(target))?'text/css; charset=utf-8':'application/octet-stream')}});}catch{return null;}},{mailSecret,publicOrigin:process.env.PUPSTER_PUBLIC_ORIGIN});
+const port=Number(process.env.PORT||4387),host=process.env.HOST||'127.0.0.1';
+if(host!=='127.0.0.1'&&host!=='localhost'&&host!=='::1')throw new Error('Launcher mode binds only to loopback. Use the hosted build for remote access.');
+const server=createServer(async(req,res)=>{try{const address=`http://${req.headers.host||'127.0.0.1:'+port}`;const url=new URL(address);if(!['127.0.0.1','localhost','[::1]'].includes(url.hostname)){res.writeHead(403);res.end('Host not allowed');return;}const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>9*1024*1024){res.writeHead(413);res.end('Request too large');return;}chunks.push(chunk);}const headers=new Headers();for(const [key,v]of Object.entries(req.headers))if(v!==undefined)headers.set(key,Array.isArray(v)?v.join(','):v);headers.set('X-Local-IP',req.socket.remoteAddress||'local');const request=new Request(address+req.url,{method:req.method,headers,...(!['GET','HEAD'].includes(req.method)?{body:Buffer.concat(chunks)}:{})});const response=await app(request);res.writeHead(response.status,Object.fromEntries(response.headers));res.end(Buffer.from(await response.arrayBuffer()));}catch(error){console.error(error.message);res.writeHead(500);res.end('Request failed.');}});
+server.listen(port,host,()=>console.log(`Pupster HQ ready at http://${host}:${port}`));
+server.on('error',error=>{console.error(error.code==='EADDRINUSE'?`Port ${port} is already in use. Pupster HQ may already be running.`:error.message);process.exitCode=1;});
+for(const signal of ['SIGTERM','SIGINT'])process.on(signal,()=>server.close(()=>{connection.close();process.exit(0);}));

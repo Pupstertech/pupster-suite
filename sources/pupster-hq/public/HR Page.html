@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+
+<html class="" lang="en"><head><link href="./pupster-favicon.png?v=20260822" rel="icon" sizes="any" type="image/png"/><link href="./pupster-favicon.png?v=20260822" rel="shortcut icon" type="image/png"/><link href="./pupster-favicon.png?v=20260822" rel="apple-touch-icon"/>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+<title>Pupster HQ</title>
+<!--     Fonts and icons     -->
+<link href="./Data Tables Page_files/css" rel="stylesheet" type="text/css"/>
+<!-- Nucleo Icons -->
+
+
+<!-- Font Awesome Icons -->
+
+<!-- Material Icons -->
+<link href="./Data Tables Page_files/css2" rel="stylesheet"/>
+<!-- CSS Files -->
+<link href="./Data Tables Page_files/dashboard-theme.min.css" id="pagestyle" rel="stylesheet"/>
+<!-- Anti-flicker snippet (recommended)  -->
+<style id="pupster-hr-integrated-style">
+#pupster-hr { --hr-page:#f4f4f2; --hr-ink:#171717; --hr-muted:#6f706f; --hr-line:#deded9; --hr-panel:#fff; --hr-header:#111; color:var(--hr-ink); }
+#pupster-hr *, #pupster-hr *::before, #pupster-hr *::after { box-sizing:border-box; }
+#pupster-hr button, #pupster-hr input, #pupster-hr select, #pupster-hr textarea { font:inherit; }
+#pupster-hr button { cursor:pointer; }
+#pupster-hr .hr-hero { min-height:238px; display:flex; align-items:flex-end; justify-content:space-between; gap:30px; padding:34px; overflow:hidden; border-radius:17px; background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.28)),url('./pupster-cover.svg') center 48%/cover; color:#fff; box-shadow:0 8px 28px rgba(0,0,0,.11); }
+#pupster-hr .hr-hero h1 { margin:5px 0 7px; color:#fff; font-size:clamp(36px,5vw,59px); letter-spacing:-.045em; line-height:1; }
+#pupster-hr .hr-hero p { max-width:680px; margin:0; color:rgba(255,255,255,.88); font-size:16px; }
+#pupster-hr .hr-eyebrow { font-size:11px; font-weight:900; letter-spacing:.18em; text-transform:uppercase; }
+#pupster-hr .hr-hero-actions { display:flex; gap:10px; }
+#pupster-hr .hr-button { min-height:41px; display:inline-flex; align-items:center; justify-content:center; padding:10px 16px; border:1px solid transparent; border-radius:9px; font-weight:800; font-size:13px; text-decoration:none; }
+#pupster-hr .hr-button-light { border-color:rgba(255,255,255,.5); background:rgba(255,255,255,.12); color:#fff; }
+#pupster-hr .hr-button-white { background:#fff; color:#000; }
+#pupster-hr .hr-button-dark { background:var(--hr-header); color:#fff; }
+#pupster-hr .hr-button-secondary { border-color:#d6d6d0; background:#fff; color:#222; }
+#pupster-hr .hr-full-button { width:100%; margin-top:15px; }
+#pupster-hr .hr-module-tabs { display:flex; flex-wrap:wrap; gap:7px; margin:20px 0; padding:2px; }
+#pupster-hr .hr-module-tabs button { min-width:max-content; display:flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid #d9d9d4; border-radius:999px; background:#fff; color:#454545; font-size:12px; font-weight:750; }
+#pupster-hr .hr-module-tabs button span { width:25px; height:25px; display:grid; place-items:center; border-radius:50%; background:#eeeeea; color:#333; font-size:8px; font-weight:900; }
+#pupster-hr .hr-module-tabs button.active { border-color:var(--hr-header); background:var(--hr-header); color:#fff; }
+#pupster-hr .hr-module-tabs button.active span { background:#fff; color:#000; }
+#pupster-hr .hr-notice { margin-bottom:16px; padding:10px 14px; border:1px solid #deded8; border-radius:10px; background:#fff; color:#676767; font-size:12px; }
+#pupster-hr .hr-view { display:none; }
+#pupster-hr .hr-view.active { display:block; }
+#pupster-hr .hr-summary-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:18px; }
+#pupster-hr .hr-summary-grid article { min-height:135px; display:flex; flex-direction:column; padding:18px; border:1px solid var(--hr-line); border-radius:13px; background:#fff; }
+#pupster-hr .hr-summary-grid span { color:#5f5f5c; font-size:12px; font-weight:750; }
+#pupster-hr .hr-summary-grid strong { margin:auto 0 2px; font-size:34px; letter-spacing:-.04em; }
+#pupster-hr .hr-summary-grid small { color:#7d7d78; font-size:11px; }
+#pupster-hr .hr-overview-grid { display:grid; grid-template-columns:2fr 1fr; gap:18px; margin-bottom:18px; }
+#pupster-hr .hr-panel { overflow:hidden; border:1px solid var(--hr-line); border-radius:14px; background:var(--hr-panel); box-shadow:0 3px 13px rgba(0,0,0,.03); }
+#pupster-hr .hr-panel-header { min-height:52px; display:flex; align-items:center; justify-content:space-between; gap:14px; padding:11px 17px; background:var(--hr-header); color:#fff; }
+#pupster-hr .hr-panel-header h2 { margin:0; color:#fff; font-size:14px; font-weight:850; }
+#pupster-hr .hr-panel-body { padding:17px; }
+#pupster-hr .hr-text-button, #pupster-hr .hr-header-button { border:0; background:transparent; color:#fff; font-size:11px; font-weight:800; text-decoration:underline; text-underline-offset:3px; }
+#pupster-hr a.hr-text-button { text-decoration:underline; }
+#pupster-hr .hr-header-button { padding:7px 10px; border:1px solid rgba(255,255,255,.42); border-radius:7px; text-decoration:none; }
+#pupster-hr .hr-empty-state { min-height:160px; display:grid; place-items:center; align-content:center; padding:20px; border:1px dashed #cfcfca; border-radius:11px; background:#fafaf8; text-align:center; }
+#pupster-hr .hr-empty-state > span { width:34px; height:34px; display:grid; place-items:center; margin-bottom:9px; border-radius:50%; background:#ecece7; font-size:20px; }
+#pupster-hr .hr-empty-state strong { font-size:13px; }
+#pupster-hr .hr-empty-state p { max-width:460px; margin:5px 0 0; color:#777; font-size:11px; line-height:1.5; }
+#pupster-hr .hr-compact-list { display:grid; gap:8px; }
+#pupster-hr .hr-compact-list > button { display:grid; grid-template-columns:36px 1fr auto; align-items:center; gap:10px; width:100%; padding:10px; border:1px solid #e3e3df; border-radius:10px; background:#fff; text-align:left; }
+#pupster-hr .hr-compact-list span strong, #pupster-hr .hr-compact-list span small { display:block; }
+#pupster-hr .hr-compact-list span small { margin-top:2px; color:#777; }
+#pupster-hr .hr-mini-avatar { width:32px; height:32px; display:inline-grid; place-items:center; border-radius:50%; background:#ffd42a; font-size:9px; font-weight:900; }
+#pupster-hr .hr-status { width:max-content; display:inline-flex; align-items:center; padding:5px 9px; border-radius:999px; font-size:10px; font-weight:850; }
+#pupster-hr .hr-status-pending { background:#fff1bd; color:#6a4c00; }
+#pupster-hr .hr-status-accepted { background:#d9f4df; color:#17632b; }
+#pupster-hr .hr-status-declined { background:#ffe0dc; color:#8f291f; }
+#pupster-hr .hr-attention-list { display:grid; gap:8px; }
+#pupster-hr .hr-attention-list button { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:13px; border:1px solid #e2e2de; border-radius:9px; background:#fff; text-align:left; }
+#pupster-hr .hr-attention-list span { font-size:12px; font-weight:750; }
+#pupster-hr .hr-attention-list strong { color:#777; font-size:10px; }
+#pupster-hr .hr-module-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+#pupster-hr .hr-module-cards button { min-height:112px; display:grid; grid-template-columns:38px 1fr; grid-template-rows:auto auto; align-items:center; gap:5px 11px; padding:14px; border:1px solid #dfdfda; border-radius:11px; background:#fff; text-align:left; transition:.15s ease; }
+#pupster-hr .hr-module-cards button:hover { border-color:#999; transform:translateY(-1px); }
+#pupster-hr .hr-module-cards button > span { grid-row:1/3; width:38px; height:38px; display:grid; place-items:center; border-radius:10px; background:#ededE8; font-size:9px; font-weight:900; }
+#pupster-hr .hr-module-cards strong { align-self:end; font-size:12px; }
+#pupster-hr .hr-module-cards small { align-self:start; color:#777; font-size:10px; }
+#pupster-hr .hr-staff-layout { display:grid; grid-template-columns:minmax(260px,.75fr) minmax(0,2fr); gap:18px; }
+#pupster-hr .hr-staff-list-item { width:100%; display:grid; grid-template-columns:50px 1fr auto; align-items:center; gap:11px; padding:12px; border:1px solid #ddd; border-radius:10px; background:#fff; text-align:left; }
+#pupster-hr .hr-staff-list-item.active { border-color:#999; background:#f7f7f4; }
+#pupster-hr .hr-large-avatar { width:50px; height:50px; display:grid; place-items:center; border-radius:50%; background:#ffd42a; font-weight:900; }
+#pupster-hr .hr-staff-list-item strong, #pupster-hr .hr-staff-list-item small { display:block; }
+#pupster-hr .hr-staff-list-item small { margin-top:3px; color:#777; }
+#pupster-hr .hr-staff-cover { min-height:220px; display:flex; align-items:flex-end; gap:19px; margin:-17px -17px 17px; padding:25px; background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.25)),url('./pupster-cover.svg') center/cover; color:#fff; }
+#pupster-hr .hr-profile-avatar { width:90px; height:90px; display:grid; place-items:center; flex:0 0 auto; border:4px solid #fff; border-radius:16px; background:#000; color:#fff; font-size:20px; font-weight:900; }
+#pupster-hr .hr-staff-cover h3 { margin:0; color:#fff; font-size:27px; }
+#pupster-hr .hr-staff-cover p { margin:4px 0 8px; color:rgba(255,255,255,.88); }
+#pupster-hr .hr-staff-cover div > span { display:inline-block; margin-right:6px; padding:4px 8px; border:1px solid rgba(255,255,255,.4); border-radius:999px; font-size:10px; }
+#pupster-hr .hr-record-tabs { display:flex; gap:5px; margin-bottom:15px; overflow-x:auto; }
+#pupster-hr .hr-record-tabs button { min-width:max-content; padding:7px 10px; border:0; border-radius:7px; background:#f0f0ec; font-size:10px; }
+#pupster-hr .hr-record-tabs button.active { background:#000; color:#fff; }
+#pupster-hr .hr-staff-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:15px; }
+#pupster-hr .hr-staff-stats article { padding:13px; border:1px solid #ddd; border-radius:9px; }
+#pupster-hr .hr-staff-stats span, #pupster-hr .hr-staff-stats strong { display:block; }
+#pupster-hr .hr-staff-stats span { color:#777; font-size:10px; }
+#pupster-hr .hr-staff-stats strong { margin-top:5px; font-size:22px; }
+#pupster-hr .hr-toolbar { display:flex; justify-content:flex-end; gap:11px; margin-bottom:14px; }
+#pupster-hr .hr-toolbar label { color:#666; font-size:10px; font-weight:750; }
+#pupster-hr .hr-toolbar select, #pupster-hr .hr-toolbar input { min-width:160px; display:block; margin-top:4px; padding:8px 9px; border:1px solid #d6d6d0; border-radius:8px; background:#fff; font-size:11px; }
+#pupster-hr .hr-table-wrap { width:100%; overflow-x:auto; }
+#pupster-hr table { width:100%; min-width:820px; border-collapse:collapse; }
+#pupster-hr th, #pupster-hr td { padding:12px 10px; border-bottom:1px solid #e7e7e2; font-size:11px; text-align:left; vertical-align:middle; }
+#pupster-hr th { color:#6c6c68; font-size:9px; letter-spacing:.04em; text-transform:uppercase; }
+#pupster-hr td strong { font-size:11px; }
+#pupster-hr .hr-person-cell { display:flex; align-items:center; gap:8px; font-weight:750; }
+#pupster-hr .hr-row-actions { display:flex; gap:6px; }
+#pupster-hr .hr-row-actions button { padding:6px 8px; border:1px solid #ccc; border-radius:6px; background:#fff; font-size:9px; font-weight:750; }
+#pupster-hr .hr-row-actions .hr-delete-action { color:#a22b22; }
+#pupster-hr table + .hr-empty-state { margin-top:4px; }
+#pupster-hr .hr-two-column { display:grid; grid-template-columns:minmax(0,2fr) minmax(280px,1fr); gap:18px; }
+#pupster-hr .hr-span-two { grid-column:1/-1; }
+#pupster-hr .hr-checklist { display:grid; gap:9px; margin:0; padding:0; list-style:none; }
+#pupster-hr .hr-checklist li { display:flex; align-items:center; gap:9px; padding:10px; border:1px solid #e2e2dd; border-radius:8px; font-size:11px; }
+#pupster-hr .hr-checklist span { width:21px; height:21px; display:grid; place-items:center; border-radius:50%; background:#ededE8; font-size:10px; }
+#pupster-hr .hr-compliance-key { display:grid; gap:12px; }
+#pupster-hr .hr-compliance-key span { display:flex; align-items:center; gap:9px; font-size:11px; }
+#pupster-hr .hr-compliance-key i { width:11px; height:11px; border-radius:50%; }
+#pupster-hr .hr-key-clear { background:#49a65d; } #pupster-hr .hr-key-warning { background:#dfa70d; } #pupster-hr .hr-key-danger { background:#cf4a3c; } #pupster-hr .hr-key-muted { background:#aaa; }
+#pupster-hr .hr-pipeline { min-width:1050px; display:grid; grid-template-columns:repeat(7,minmax(140px,1fr)); gap:10px; overflow-x:auto; }
+#pupster-hr .hr-pipeline section { min-height:310px; border:1px solid #dfdfda; border-radius:10px; background:#f7f7f4; }
+#pupster-hr .hr-pipeline section header { display:flex; justify-content:space-between; padding:11px; border-bottom:1px solid #ddd; font-size:11px; }
+#pupster-hr .hr-pipeline section header span { color:#777; }
+#pupster-hr .hr-pipeline section div { padding:20px 10px; color:#999; font-size:11px; text-align:center; }
+#pupster-hr .hr-privacy-copy { display:grid; gap:8px; margin:0; color:#686864; font-size:12px; line-height:1.6; }
+#pupster-hr .hr-privacy-copy strong { color:#191919; font-size:14px; }
+#pupster-hr .hr-workflow { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+#pupster-hr .hr-workflow span { padding:8px 11px; border:1px solid #ddd; border-radius:999px; background:#f7f7f4; font-size:10px; font-weight:800; }
+#pupster-hr .hr-workflow b { color:#999; }
+#pupster-hr .hr-modal-backdrop { position:fixed; inset:0; z-index:2000; display:grid; place-items:center; padding:18px; background:rgba(0,0,0,.63); }
+#pupster-hr .hr-modal-backdrop[hidden] { display:none !important; }
+#pupster-hr .hr-modal { width:min(560px,100%); overflow:hidden; border-radius:14px; background:#fff; box-shadow:0 24px 80px rgba(0,0,0,.3); }
+#pupster-hr .hr-modal > header { min-height:56px; display:flex; align-items:center; justify-content:space-between; padding:12px 17px; background:var(--hr-header); color:#fff; }
+#pupster-hr .hr-modal > header h2 { margin:0; color:#fff; font-size:15px; }
+#pupster-hr .hr-modal > header button { border:0; background:transparent; color:#fff; font-size:27px; }
+#pupster-hr .hr-modal form { display:grid; gap:15px; padding:20px; }
+#pupster-hr .hr-modal label, #pupster-hr .hr-modal legend { color:#494946; font-size:11px; font-weight:800; }
+#pupster-hr .hr-modal input, #pupster-hr .hr-modal select, #pupster-hr .hr-modal textarea { width:100%; display:block; margin-top:6px; padding:11px; border:1px solid #ccccC7; border-radius:8px; background:#fff; color:#111; }
+#pupster-hr .hr-modal textarea { min-height:95px; resize:vertical; }
+#pupster-hr .hr-modal fieldset { margin:0; padding:0; border:0; }
+#pupster-hr .hr-radio-row { display:flex; gap:10px; margin-top:7px; }
+#pupster-hr .hr-radio-row label { flex:1; display:flex; align-items:center; gap:8px; padding:11px; border:1px solid #ddd; border-radius:8px; }
+#pupster-hr .hr-radio-row input { width:auto; margin:0; }
+#pupster-hr .hr-form-help { margin:-3px 0 0; color:#777; font-size:11px; }
+#pupster-hr .hr-modal-actions { display:flex; justify-content:flex-end; gap:8px; }
+#pupster-hr .hr-record-summary { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+#pupster-hr .hr-record-summary span { padding:11px; border:1px solid #ddd; border-radius:8px; color:#777; font-size:10px; }
+#pupster-hr .hr-record-summary strong { display:block; margin-top:4px; color:#111; font-size:12px; }
+@media (max-width:1100px){ #pupster-hr .hr-summary-grid{grid-template-columns:repeat(2,1fr)} #pupster-hr .hr-module-cards{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:760px){ #pupster-hr .hr-hero{min-height:300px;align-items:flex-end;flex-direction:column;justify-content:flex-end;padding:24px} #pupster-hr .hr-hero-actions{width:100%} #pupster-hr .hr-hero-actions .hr-button{flex:1} #pupster-hr .hr-module-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:7px;scrollbar-width:thin} #pupster-hr .hr-overview-grid,#pupster-hr .hr-two-column,#pupster-hr .hr-staff-layout{grid-template-columns:1fr} #pupster-hr .hr-span-two{grid-column:auto} #pupster-hr .hr-module-cards{grid-template-columns:1fr} #pupster-hr .hr-toolbar{align-items:stretch;flex-direction:column} #pupster-hr .hr-toolbar select,#pupster-hr .hr-toolbar input{width:100%} }
+@media (max-width:480px){ #pupster-hr .hr-summary-grid{grid-template-columns:1fr} #pupster-hr .hr-summary-grid article{min-height:105px} #pupster-hr .hr-hero h1{font-size:39px} #pupster-hr .hr-hero p{font-size:13px} #pupster-hr .hr-staff-cover{align-items:flex-start;flex-direction:column} #pupster-hr .hr-record-summary{grid-template-columns:1fr} #pupster-hr .hr-radio-row{flex-direction:column} }
+</style> <link href="./pupster-hq-live.css" rel="stylesheet"/>
+</head>
+<body class="g-sidenav-show bg-gray-100">
+<aside id="sidenav-main" class="sidenav"><div id="sidenav-collapse-main"></div></aside>
+<main class="main-content position-relative max-height-vh-100 h-100 border-radius-lg">
+<!-- Navbar -->
+<nav class="navbar navbar-main navbar-expand-lg position-sticky mt-2 top-1 px-0 py-1 mx-3 border-radius-lg z-index-sticky shadow-none" data-scroll="true" id="navbarBlur">
+<div class="container-fluid py-1 px-2">
+<div class="sidenav-toggler sidenav-toggler-inner d-xl-block d-none">
+<a class="nav-link p-0 text-body" href="#">
+<div class="sidenav-toggler-inner">
+<i class="sidenav-toggler-line"></i>
+<i class="sidenav-toggler-line"></i>
+<i class="sidenav-toggler-line"></i>
+</div>
+</a>
+</div>
+<nav aria-label="breadcrumb" class="ps-2">
+<ol class="breadcrumb bg-transparent mb-0 p-0">
+<li class="breadcrumb-item text-sm"><a class="opacity-5 text-dark" href="./Analytics%20Page.html">Pages</a></li>
+<li aria-current="page" class="breadcrumb-item text-sm text-dark active font-weight-bold">HR</li>
+</ol>
+</nav>
+<div class="collapse navbar-collapse mt-sm-0 mt-2 me-md-0 me-sm-4" id="navbar">
+<form action="" class="ms-md-auto pe-md-3 d-flex align-items-center" data-backend-action="global-search" id="global-search-form" method="get" role="search">
+<div class="input-group input-group-outline" style="min-width: 220px;">
+<input aria-label="Search Pupster HQ" autocomplete="off" class="form-control" id="global-search" name="query" placeholder="Search" type="search"/>
+</div>
+</form>
+<ul class="navbar-nav justify-content-end align-items-center">
+<li class="nav-item py-0 pe-2 d-flex align-items-center">
+<button aria-label="Themes" class="fixed-plugin-button-nav btn btn-outline-dark btn-sm mb-0 p-2 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;" title="Themes" type="button">
+<span aria-hidden="true" class="material-symbols-rounded" style="pointer-events:none; font-size: 28px; line-height: 1; font-weight: 600;">settings</span>
+</button>
+</li>
+<li class="nav-item dropdown py-0 pe-3">
+<button aria-expanded="false" aria-label="Notifications" class="btn btn-outline-dark btn-sm mb-0 p-2 d-flex align-items-center justify-content-center position-relative" data-bs-toggle="dropdown" id="notificationsDropdown" style="width: 48px; height: 48px;" type="button">
+<svg aria-hidden="true" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22">
+<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+<path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+</svg>
+<span aria-hidden="true" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-white small py-1 px-2 d-none" data-notification-count=""></span>
+</button>
+<ul aria-labelledby="notificationsDropdown" class="dropdown-menu dropdown-menu-end p-2 me-sm-n4" data-backend-resource="notifications" id="notifications-list">
+<li id="notifications-empty-state">
+<span class="dropdown-item-text text-center text-secondary text-sm py-2">No new notifications</span>
+</li>
+</ul>
+</li>
+<li class="nav-item d-xl-none ps-3 d-flex align-items-center">
+<a class="nav-link text-body p-0" href="#" id="iconNavbarSidenav">
+<div class="sidenav-toggler-inner">
+<i class="sidenav-toggler-line"></i>
+<i class="sidenav-toggler-line"></i>
+<i class="sidenav-toggler-line"></i>
+</div>
+</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- End Navbar -->
+<div class="container-fluid py-3">
+<div data-active-module="overview" id="pupster-hr">
+<section class="hr-hero">
+<div>
+<span class="hr-eyebrow">Pupster HQ</span>
+<h1>Human Resources</h1>
+<p>People, project responses, payroll and workplace administration in one place.</p>
+</div>
+<div class="hr-hero-actions">
+<a class="hr-button hr-button-light" href="./build%20a%20profile%203%20page.html">New user</a>
+<button class="hr-button hr-button-white" data-hr-action="offer-project" type="button">Offer project</button>
+</div>
+</section>
+<nav aria-label="HR modules" class="hr-module-tabs">
+<button class="active" data-hr-module="overview" type="button"><span>OV</span>Overview</button>
+<button data-hr-module="staff" type="button"><span>ST</span>Staff</button>
+<button data-hr-module="projects" type="button"><span>PR</span>Project responses</button>
+<button data-hr-module="payroll" type="button"><span>PY</span>Payroll</button>
+<button data-hr-module="compliance" type="button"><span>CO</span>Compliance</button>
+<button data-hr-module="benefits" type="button"><span>BE</span>Benefits</button>
+<button data-hr-module="recruitment" type="button"><span>RE</span>Recruitment</button>
+<button data-hr-module="development" type="button"><span>DE</span>Development</button>
+<button data-hr-module="relations" type="button"><span>ER</span>Employee relations</button>
+<button data-hr-module="policies" type="button"><span>PO</span>Policies</button>
+</nav>
+<div class="hr-notice" id="hrNotice" role="status">Project responses remain available in HR and HR Reports.</div>
+<section class="hr-view active" data-hr-view="overview">
+<div class="hr-summary-grid">
+<article><span>Staff records</span><strong>1</strong><small>One current profile</small></article>
+<article><span>Pending responses</span><strong id="hrPendingSummary">0</strong><small>Projects awaiting a decision</small></article>
+<article><span>Payroll</span><strong>—</strong><small>No pay period configured</small></article>
+<article><span>Compliance</span><strong>—</strong><small>No requirements configured</small></article>
+</div>
+<div class="hr-overview-grid">
+<section class="hr-panel">
+<header class="hr-panel-header"><h2>Project responses</h2><button class="hr-text-button" data-hr-module-link="projects" type="button">View all</button></header>
+<div class="hr-panel-body">
+<div id="hrOverviewResponses"></div>
+<button class="hr-button hr-button-dark hr-full-button" data-hr-action="offer-project" type="button">Offer a project</button>
+</div>
+</section>
+<section class="hr-panel">
+<header class="hr-panel-header"><h2>Attention required</h2></header>
+<div class="hr-panel-body">
+<div class="hr-attention-list">
+<button data-hr-module-link="payroll" type="button"><span>Payroll</span><strong>Not configured</strong></button>
+<button data-hr-module-link="compliance" type="button"><span>Compliance</span><strong>No requirements</strong></button>
+<button data-hr-module-link="policies" type="button"><span>Policies</span><strong>No acknowledgements</strong></button>
+</div>
+</div>
+</section>
+</div>
+<section class="hr-panel hr-modules-panel">
+<header class="hr-panel-header"><h2>HR modules</h2></header>
+<div class="hr-panel-body">
+<div class="hr-module-cards">
+<button data-hr-module-link="staff" type="button"><span>ST</span><strong>Staff</strong><small>Open module →</small></button>
+<button data-hr-module-link="projects" type="button"><span>PR</span><strong>Project responses</strong><small>Open module →</small></button>
+<button data-hr-module-link="payroll" type="button"><span>PY</span><strong>Payroll</strong><small>Open module →</small></button>
+<button data-hr-module-link="compliance" type="button"><span>CO</span><strong>Compliance</strong><small>Open module →</small></button>
+<button data-hr-module-link="benefits" type="button"><span>BE</span><strong>Benefits</strong><small>Open module →</small></button>
+<button data-hr-module-link="recruitment" type="button"><span>RE</span><strong>Recruitment</strong><small>Open module →</small></button>
+<button data-hr-module-link="development" type="button"><span>DE</span><strong>Development</strong><small>Open module →</small></button>
+<button data-hr-module-link="relations" type="button"><span>ER</span><strong>Employee relations</strong><small>Open module →</small></button>
+<button data-hr-module-link="policies" type="button"><span>PO</span><strong>Policies</strong><small>Open module →</small></button>
+</div>
+</div>
+</section>
+</section>
+<section class="hr-view" data-hr-view="staff">
+<div class="hr-staff-layout">
+<section class="hr-panel">
+<header class="hr-panel-header"><h2>Staff directory</h2><a class="hr-text-button" href="./build%20a%20profile%203%20page.html">Add staff</a></header>
+<div class="hr-panel-body">
+<button class="hr-staff-list-item active" type="button">
+<span class="hr-large-avatar">JA</span>
+<span><strong>Team member</strong><small>Senior Admin · Region</small></span>
+<span class="hr-status hr-status-accepted">Active</span>
+</button>
+</div>
+</section>
+<section class="hr-panel">
+<header class="hr-panel-header"><h2>Staff record</h2></header>
+<div class="hr-panel-body">
+<div class="hr-staff-cover">
+<span class="hr-profile-avatar">JA</span>
+<div><h3>Team member</h3><p>Your profile, your workspace.</p><span>Senior Admin</span><span>Region</span></div>
+</div>
+<div class="hr-record-tabs">
+<button class="active" data-hr-module-link="staff" type="button">Overview</button>
+<button data-hr-module-link="projects" type="button">Projects</button>
+<button data-hr-module-link="payroll" type="button">Payroll</button>
+<button data-hr-module-link="benefits" type="button">Benefits</button>
+<button data-hr-module-link="compliance" type="button">Compliance</button>
+<button data-hr-module-link="development" type="button">Development</button>
+</div>
+<div class="hr-staff-stats">
+<article><span>Accepted</span><strong id="hrAcceptedStaff">0</strong></article>
+<article><span>Declined</span><strong id="hrDeclinedStaff">0</strong></article>
+<article><span>Pending</span><strong id="hrPendingStaff">0</strong></article>
+</div>
+<button class="hr-button hr-button-dark" data-hr-action="offer-project" type="button">Offer project</button>
+</div>
+</section>
+</div>
+</section>
+<section class="hr-view" data-hr-view="projects">
+<section class="hr-panel">
+<header class="hr-panel-header"><h2>Projects accepted or declined</h2><button class="hr-header-button" data-hr-action="offer-project" type="button">Offer project</button></header>
+<div class="hr-panel-body">
+<div class="hr-toolbar">
+<label>Status<select id="hrProjectStatusFilter"><option>All</option><option>Pending</option><option>Accepted</option><option>Declined</option></select></label>
+<label>Search<input id="hrProjectSearch" placeholder="Staff member or project" type="search"/></label>
+</div>
+<div id="hrProjectTable"></div>
+</div>
+</section>
+</section>
+<section class="hr-view" data-hr-view="payroll">
+<div class="hr-two-column">
+<section class="hr-panel"><header class="hr-panel-header"><h2>Payroll periods</h2><button class="hr-header-button hr-placeholder-action" data-message="Payroll period creation is ready to connect to the payroll backend." type="button">New pay period</button></header><div class="hr-panel-body"><div class="hr-empty-state"><span>+</span><strong>No payroll period configured</strong><p>Create a pay period to record approved hours, wages, deductions and payment status.</p></div></div></section>
+<section class="hr-panel"><header class="hr-panel-header"><h2>Payroll checklist</h2></header><div class="hr-panel-body"><ul class="hr-checklist"><li><span>✓</span>Import or enter staff hours</li><li><span>✓</span>Approve hours and leave</li><li><span>✓</span>Calculate gross pay and deductions</li><li><span>✓</span>Confirm employer contributions</li><li><span>✓</span>Record payment and issue payslips</li></ul></div></section>
+<section class="hr-panel hr-span-two"><header class="hr-panel-header"><h2>Staff pay records</h2></header><div class="hr-panel-body"><div class="hr-table-wrap"><table><thead><tr><th>Staff member</th><th>Hours</th><th>Gross pay</th><th>Deductions</th><th>Net pay</th><th>Status</th></tr></thead></table><div class="hr-empty-state"><span>+</span><strong>Nothing to display</strong><p>Staff payroll records will appear here.</p></div></div></div></section>
+</div>
+</section>
+<section class="hr-view" data-hr-view="compliance">
+<div class="hr-two-column">
+<section class="hr-panel"><header class="hr-panel-header"><h2>Compliance register</h2><button class="hr-header-button hr-placeholder-action" data-message="Compliance requirements can be connected to staff records here." type="button">Add requirement</button></header><div class="hr-panel-body"><div class="hr-table-wrap"><table><thead><tr><th>Staff member</th><th>Requirement</th><th>Status</th><th>Expiry</th><th>Owner</th></tr></thead></table><div class="hr-empty-state"><span>+</span><strong>Nothing to display</strong><p>No compliance requirements have been added.</p></div></div></div></section>
+<section class="hr-panel"><header class="hr-panel-header"><h2>Compliance status</h2></header><div class="hr-panel-body"><div class="hr-compliance-key"><span><i class="hr-key-clear"></i>Compliant</span><span><i class="hr-key-warning"></i>Expiring soon</span><span><i class="hr-key-danger"></i>Action required</span><span><i class="hr-key-muted"></i>Not configured</span></div></div></section>
+<section class="hr-panel hr-span-two"><header class="hr-panel-header"><h2>Required records</h2></header><div class="hr-panel-body"><ul class="hr-checklist"><li><span>✓</span>Employment documentation</li><li><span>✓</span>Identity and work eligibility</li><li><span>✓</span>Health and safety requirements</li><li><span>✓</span>Licences and qualifications</li><li><span>✓</span>Training certificates</li><li><span>✓</span>Policy acknowledgements</li></ul></div></section>
+</div>
+</section>
+<section class="hr-view" data-hr-view="benefits">
+<div class="hr-two-column">
+<section class="hr-panel"><header class="hr-panel-header"><h2>Benefits administration</h2><button class="hr-header-button hr-placeholder-action" data-message="Benefit creation is ready to connect to staff records." type="button">Add benefit</button></header><div class="hr-panel-body"><div class="hr-table-wrap"><table><thead><tr><th>Staff member</th><th>Benefit</th><th>Eligibility</th><th>Start date</th><th>Status</th></tr></thead></table><div class="hr-empty-state"><span>+</span><strong>Nothing to display</strong><p>No staff benefits have been configured.</p></div></div></div></section>
+<section class="hr-panel"><header class="hr-panel-header"><h2>Benefit categories</h2></header><div class="hr-panel-body"><ul class="hr-checklist"><li><span>✓</span>Leave balances</li><li><span>✓</span>Retirement scheme</li><li><span>✓</span>Allowances</li><li><span>✓</span>Equipment supplied</li><li><span>✓</span>Travel and vehicle benefits</li><li><span>✓</span>Wellbeing support</li></ul></div></section>
+</div>
+</section>
+<section class="hr-view" data-hr-view="recruitment">
+<section class="hr-panel"><header class="hr-panel-header"><h2>Recruitment</h2><button class="hr-header-button hr-placeholder-action" data-message="Candidate creation is ready to connect to recruitment records." type="button">Add candidate</button></header><div class="hr-panel-body"><div class="hr-pipeline"><section><header><strong>Applicants</strong><span>0</span></header><div>No candidates</div></section><section><header><strong>Review</strong><span>0</span></header><div>No candidates</div></section><section><header><strong>Interview</strong><span>0</span></header><div>No candidates</div></section><section><header><strong>Checks</strong><span>0</span></header><div>No candidates</div></section><section><header><strong>Offer</strong><span>0</span></header><div>No candidates</div></section><section><header><strong>Onboarding</strong><span>0</span></header><div>No candidates</div></section><section><header><strong>Hired</strong><span>0</span></header><div>No candidates</div></section></div></div></section>
+</section>
+<section class="hr-view" data-hr-view="development">
+<div class="hr-two-column">
+<section class="hr-panel"><header class="hr-panel-header"><h2>Staff development plans</h2><button class="hr-header-button hr-placeholder-action" data-message="Development plan creation is ready to connect to staff records." type="button">New plan</button></header><div class="hr-panel-body"><div class="hr-table-wrap"><table><thead><tr><th>Staff member</th><th>Goal</th><th>Progress</th><th>Review date</th><th>Owner</th></tr></thead></table><div class="hr-empty-state"><span>+</span><strong>Nothing to display</strong><p>No development plans have been created.</p></div></div></div></section>
+<section class="hr-panel"><header class="hr-panel-header"><h2>Development records</h2></header><div class="hr-panel-body"><ul class="hr-checklist"><li><span>✓</span>Goals and agreed actions</li><li><span>✓</span>Training courses</li><li><span>✓</span>Qualifications</li><li><span>✓</span>Certifications</li><li><span>✓</span>Performance discussions</li><li><span>✓</span>Employee and manager feedback</li></ul></div></section>
+</div>
+</section>
+<section class="hr-view" data-hr-view="relations">
+<div class="hr-two-column">
+<section class="hr-panel"><header class="hr-panel-header"><h2>Employee relations</h2><button class="hr-header-button hr-placeholder-action" data-message="Employee-relations cases can be connected to restricted HR storage here." type="button">Open case</button></header><div class="hr-panel-body"><div class="hr-empty-state"><span>+</span><strong>No employee-relations cases</strong><p>Authorised HR users can record concerns, meetings, actions, documents and outcomes here.</p></div></div></section>
+<section class="hr-panel"><header class="hr-panel-header"><h2>Restricted access</h2></header><div class="hr-panel-body"><p class="hr-privacy-copy"><strong>Confidential module</strong>Only specifically authorised people can open or update employee-relations records. Every change should be recorded in the audit history.</p></div></section>
+<section class="hr-panel hr-span-two"><header class="hr-panel-header"><h2>Case register</h2></header><div class="hr-panel-body"><div class="hr-table-wrap"><table><thead><tr><th>Case</th><th>Staff member</th><th>Type</th><th>Owner</th><th>Next action</th><th>Status</th></tr></thead></table><div class="hr-empty-state"><span>+</span><strong>Nothing to display</strong><p>No cases have been recorded.</p></div></div></div></section>
+</div>
+</section>
+<section class="hr-view" data-hr-view="policies">
+<div class="hr-two-column">
+<section class="hr-panel"><header class="hr-panel-header"><h2>Workplace policies</h2><button class="hr-header-button hr-placeholder-action" data-message="Policy creation is ready to connect to document storage and approvals." type="button">Create policy</button></header><div class="hr-panel-body"><div class="hr-table-wrap"><table><thead><tr><th>Policy</th><th>Version</th><th>Owner</th><th>Effective date</th><th>Status</th></tr></thead></table><div class="hr-empty-state"><span>+</span><strong>Nothing to display</strong><p>No workplace policies have been added.</p></div></div></div></section>
+<section class="hr-panel"><header class="hr-panel-header"><h2>Policy workflow</h2></header><div class="hr-panel-body"><div class="hr-workflow"><span>Draft</span><b>→</b><span>Review</span><b>→</b><span>Approved</span><b>→</b><span>Published</span></div></div></section>
+<section class="hr-panel hr-span-two"><header class="hr-panel-header"><h2>Staff acknowledgements</h2></header><div class="hr-panel-body"><div class="hr-table-wrap"><table><thead><tr><th>Policy</th><th>Required staff</th><th>Acknowledged</th><th>Outstanding</th><th>Review date</th></tr></thead></table><div class="hr-empty-state"><span>+</span><strong>Nothing to display</strong><p>Published policies and staff acknowledgements will appear here.</p></div></div></div></section>
+</div>
+</section>
+<div class="hr-modal-backdrop" hidden="" id="hrOfferModal">
+<section aria-labelledby="hrOfferHeading" aria-modal="true" class="hr-modal" role="dialog">
+<header><h2 id="hrOfferHeading">Offer a project</h2><button aria-label="Close" data-hr-close="offer" type="button">×</button></header>
+<form id="hrOfferForm">
+<label>Staff member<select name="staffName" required=""><option value="Team member">Team member</option></select></label>
+<label>Project title<input maxlength="120" name="projectTitle" placeholder="Enter the actual project title" required=""/></label>
+<p class="hr-form-help">The project remains pending until the staff member accepts or declines it.</p>
+<div class="hr-modal-actions"><button class="hr-button hr-button-secondary" data-hr-close="offer" type="button">Cancel</button><button class="hr-button hr-button-dark" type="submit">Send offer</button></div>
+</form>
+</section>
+</div>
+<div class="hr-modal-backdrop" hidden="" id="hrResponseModal">
+<section aria-labelledby="hrResponseHeading" aria-modal="true" class="hr-modal" role="dialog">
+<header><h2 id="hrResponseHeading">Record project response</h2><button aria-label="Close" data-hr-close="response" type="button">×</button></header>
+<form id="hrResponseForm">
+<input name="recordId" type="hidden"/>
+<div class="hr-record-summary"><span>Staff member<strong id="hrResponseStaff"></strong></span><span>Project<strong id="hrResponseProject"></strong></span></div>
+<fieldset><legend>Response</legend><div class="hr-radio-row"><label><input checked="" name="responseChoice" type="radio" value="Accepted"/>Accepted</label><label><input name="responseChoice" type="radio" value="Declined"/>Declined</label></div></fieldset>
+<label>Reason <span id="hrReasonRequirement">(optional)</span><textarea maxlength="500" name="reason" placeholder="Record the staff member's response"></textarea></label>
+<div class="hr-modal-actions"><button class="hr-button hr-button-secondary" data-hr-close="response" type="button">Cancel</button><button class="hr-button hr-button-dark" type="submit">Save response</button></div>
+</form>
+</section>
+</div>
+</div>
+</div>
+</main>
+<div class="fixed-plugin">
+<div class="card shadow-lg">
+<div class="card-header pb-0 pt-3">
+<div class="float-start">
+<h5 class="mt-3 mb-0">Themes</h5>
+<p>Choose the Pupster HQ appearance.</p>
+</div>
+<div class="float-end mt-4">
+<button class="btn btn-link text-dark p-0 fixed-plugin-close-button">
+<i class="material-symbols-rounded">clear</i>
+</button>
+</div>
+<!-- End Toggle Button -->
+</div>
+<hr class="horizontal dark my-1"/>
+<div class="card-body pt-sm-3 pt-0">
+<!-- Sidebar Backgrounds -->
+<div>
+<h6 class="mb-0">Menu Colours</h6>
+</div>
+<a class="switch-trigger background-color" href="javascript:void(0)">
+<div class="badge-colors my-2 text-start">
+<span class="badge filter bg-gradient-primary" data-color="primary" onclick="sidebarColor(this)"></span>
+<span class="badge filter bg-gradient-dark active" data-color="dark" onclick="sidebarColor(this)"></span>
+<span class="badge filter bg-gradient-info" data-color="info" onclick="sidebarColor(this)"></span>
+<span class="badge filter bg-gradient-success" data-color="success" onclick="sidebarColor(this)"></span>
+<span class="badge filter bg-gradient-warning" data-color="warning" onclick="sidebarColor(this)"></span>
+<span class="badge filter bg-gradient-danger" data-color="danger" onclick="sidebarColor(this)"></span>
+</div>
+</a>
+<!-- Sidenav Type -->
+<div class="mt-3">
+<h6 class="mb-0">Menu Style</h6>
+<p class="text-sm">Choose how the side menu appears.</p>
+</div>
+<div class="d-flex">
+<button class="btn bg-gradient-dark px-3 mb-2" data-class="bg-gradient-dark" onclick="sidebarType(this)">Dark</button>
+<button class="btn bg-gradient-dark px-3 mb-2 ms-2" data-class="bg-transparent" onclick="sidebarType(this)">Transparent</button>
+<button class="btn bg-gradient-dark px-3 mb-2 active ms-2" data-class="bg-white" onclick="sidebarType(this)">White</button>
+</div>
+<p class="text-sm d-xl-none d-block mt-2">Menu style changes are available on larger screens.</p>
+<!-- Navbar Fixed -->
+<div class="mt-3 d-flex">
+<h6 class="mb-0">Keep Top Bar Visible</h6>
+<div class="form-check form-switch ps-0 ms-auto my-auto">
+<input checked="true" class="form-check-input mt-1 ms-auto" id="navbarFixed" onclick="navbarFixed(this)" type="checkbox"/>
+</div>
+</div>
+<hr class="horizontal dark my-3"/>
+<div class="mt-2 d-flex">
+<h6 class="mb-0">Compact Side Menu</h6>
+<div class="form-check form-switch ps-0 ms-auto my-auto">
+<input class="form-check-input mt-1 ms-auto" id="navbarMinimize" onclick="navbarMinimize(this)" type="checkbox"/>
+</div>
+</div>
+<hr class="horizontal dark my-3"/>
+<div class="mt-2 d-flex">
+<h6 class="mb-0">Light / Dark Mode</h6>
+<div class="form-check form-switch ps-0 ms-auto my-auto">
+<input class="form-check-input mt-1 ms-auto" id="dark-version" onclick="darkMode(this)" type="checkbox"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!--   Core JS Files   -->
+<script src="./Data Tables Page_files/popper.min.js"></script>
+<script src="./Data Tables Page_files/bootstrap.min.js"></script>
+<script src="./Data Tables Page_files/perfect-scrollbar.min.js"></script>
+<script src="./Data Tables Page_files/smooth-scrollbar.min.js"></script>
+<script src="./Data Tables Page_files/datatables.js"></script>
+<!-- Kanban scripts -->
+<script src="./Data Tables Page_files/dragula.min.js"></script>
+<script src="./Data Tables Page_files/jkanban.min.js"></script>
+<script>
+    var win = navigator.platform.indexOf('Win') > -1;
+    if (win && document.querySelector('#sidenav-scrollbar')) {
+      var options = {
+        damping: '0.5'
+      }
+      Scrollbar.init(document.querySelector('#sidenav-scrollbar'), options);
+    }
+  </script>
+<!-- Github buttons -->
+<script src="./Data Tables Page_files/dashboard-theme.min.js"></script>
+<script id="pupster-hr-integrated-script">
+(function () {
+  'use strict';
+  var STORAGE_KEY = 'pupsterHrProjectResponsesV1';
+  var root = document.getElementById('pupster-hr');
+  if (!root) return;
+
+  var notice = document.getElementById('hrNotice');
+  var offerModal = document.getElementById('hrOfferModal');
+  var responseModal = document.getElementById('hrResponseModal');
+  var offerForm = document.getElementById('hrOfferForm');
+  var responseForm = document.getElementById('hrResponseForm');
+  var filter = document.getElementById('hrProjectStatusFilter');
+  var search = document.getElementById('hrProjectSearch');
+  var responses = loadResponses();
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>'"]/g, function (char) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char];
+    });
+  }
+
+  function loadResponses() {
+    try {
+      var parsed = JSON.parse(HQStore.getItem(STORAGE_KEY) || '[]');
+      return Array.isArray(parsed) ? parsed.filter(function (item) { return item && item.id && item.staffName && item.projectTitle; }) : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function saveResponses() {
+    try {
+      HQStore.setItem(STORAGE_KEY, JSON.stringify(responses));
+    } catch (error) {
+      setNotice('Project responses could not be saved in this browser.');
+    }
+  }
+
+  function setNotice(message) {
+    notice.textContent = message;
+  }
+
+  function formatDate(value) {
+    if (!value) return '—';
+    var date = new Date(value);
+    if (isNaN(date.getTime())) return '—';
+    try { return new Intl.DateTimeFormat('en-NZ', { day:'numeric', month:'short', year:'numeric' }).format(date); }
+    catch (error) { return date.toLocaleDateString(); }
+  }
+
+  function counts() {
+    return responses.reduce(function (out, item) {
+      if (out[item.status] !== undefined) out[item.status] += 1;
+      return out;
+    }, {Pending:0, Accepted:0, Declined:0});
+  }
+
+  function statusHtml(status) {
+    var safe = ['Pending','Accepted','Declined'].indexOf(status) >= 0 ? status : 'Pending';
+    return '<span class="hr-status hr-status-' + safe.toLowerCase() + '">' + safe + '</span>';
+  }
+
+  function emptyState(title, detail) {
+    return '<div class="hr-empty-state"><span>+</span><strong>' + esc(title) + '</strong><p>' + esc(detail) + '</p></div>';
+  }
+
+  function renderSummary() {
+    var c = counts();
+    document.getElementById('hrPendingSummary').textContent = c.Pending;
+    document.getElementById('hrAcceptedStaff').textContent = c.Accepted;
+    document.getElementById('hrDeclinedStaff').textContent = c.Declined;
+    document.getElementById('hrPendingStaff').textContent = c.Pending;
+  }
+
+  function renderOverview() {
+    var holder = document.getElementById('hrOverviewResponses');
+    var pending = responses.filter(function (item) { return item.status === 'Pending'; }).slice(0, 4);
+    if (!pending.length) {
+      holder.innerHTML = emptyState('No project responses are waiting', 'Offer a project to a staff member to begin the response process.');
+      return;
+    }
+    holder.innerHTML = '<div class="hr-compact-list">' + pending.map(function (item) {
+      return '<button type="button" data-response-id="' + esc(item.id) + '"><span class="hr-mini-avatar">ST</span><span><strong>' + esc(item.staffName) + '</strong><small>' + esc(item.projectTitle) + '</small></span>' + statusHtml(item.status) + '</button>';
+    }).join('') + '</div>';
+  }
+
+  function renderProjects() {
+    var holder = document.getElementById('hrProjectTable');
+    var statusFilter = filter ? filter.value : 'All';
+    var term = search ? search.value.trim().toLowerCase() : '';
+    var visible = responses.filter(function (item) {
+      var statusMatch = statusFilter === 'All' || item.status === statusFilter;
+      var searchMatch = !term || (item.staffName + ' ' + item.projectTitle).toLowerCase().indexOf(term) >= 0;
+      return statusMatch && searchMatch;
+    });
+    if (!visible.length) {
+      holder.innerHTML = emptyState('No project-response records', 'Offer a project, then record whether the staff member accepted or declined it.');
+      return;
+    }
+    holder.innerHTML = '<div class="hr-table-wrap"><table><thead><tr><th>Staff member</th><th>Project</th><th>Response</th><th>Offered</th><th>Responded</th><th>Reason</th><th>Action</th></tr></thead><tbody>' + visible.map(function (item) {
+      return '<tr><td><span class="hr-person-cell"><span class="hr-mini-avatar">ST</span>' + esc(item.staffName) + '</span></td><td><strong>' + esc(item.projectTitle) + '</strong></td><td>' + statusHtml(item.status) + '</td><td>' + esc(formatDate(item.offeredAt)) + '</td><td>' + esc(formatDate(item.respondedAt)) + '</td><td>' + esc(item.reason || '—') + '</td><td><div class="hr-row-actions"><button type="button" data-response-id="' + esc(item.id) + '">Record response</button><button type="button" class="hr-delete-action" data-remove-id="' + esc(item.id) + '">Remove</button></div></td></tr>';
+    }).join('') + '</tbody></table></div>';
+  }
+
+  function renderAll() {
+    renderSummary();
+    renderOverview();
+    renderProjects();
+  }
+
+  function selectModule(moduleName, updateHash) {
+    var valid = ['overview','staff','projects','payroll','compliance','benefits','recruitment','development','relations','policies'];
+    if (valid.indexOf(moduleName) < 0) moduleName = 'overview';
+    root.setAttribute('data-active-module', moduleName);
+    root.querySelectorAll('[data-hr-module]').forEach(function (button) {
+      button.classList.toggle('active', button.getAttribute('data-hr-module') === moduleName);
+    });
+    root.querySelectorAll('[data-hr-view]').forEach(function (view) {
+      view.classList.toggle('active', view.getAttribute('data-hr-view') === moduleName);
+    });
+    if (updateHash !== false) {
+      try { history.replaceState(null, '', '#' + moduleName); } catch (error) { location.hash = moduleName; }
+    }
+    window.scrollTo({ top:0, behavior:'smooth' });
+  }
+
+  function openOffer() {
+    offerForm.reset();
+    offerModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { var input = offerForm.querySelector('input[name="projectTitle"]'); if (input) input.focus(); }, 0);
+  }
+
+  function closeOffer() {
+    offerModal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function openResponse(id) {
+    var record = responses.find(function (item) { return item.id === id; });
+    if (!record) return;
+    responseForm.elements.recordId.value = record.id;
+    document.getElementById('hrResponseStaff').textContent = record.staffName;
+    document.getElementById('hrResponseProject').textContent = record.projectTitle;
+    var choice = record.status === 'Declined' ? 'Declined' : 'Accepted';
+    responseForm.querySelectorAll('input[name="responseChoice"]').forEach(function (radio) { radio.checked = radio.value === choice; });
+    responseForm.elements.reason.value = record.reason || '';
+    updateReasonRequirement();
+    responseModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeResponse() {
+    responseModal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function updateReasonRequirement() {
+    var chosen = responseForm.querySelector('input[name="responseChoice"]:checked');
+    var declined = chosen && chosen.value === 'Declined';
+    document.getElementById('hrReasonRequirement').textContent = declined ? '(required)' : '(optional)';
+    responseForm.elements.reason.required = !!declined;
+  }
+
+  root.addEventListener('click', function (event) {
+    var moduleButton = event.target.closest('[data-hr-module], [data-hr-module-link]');
+    if (moduleButton && root.contains(moduleButton)) {
+      selectModule(moduleButton.getAttribute('data-hr-module') || moduleButton.getAttribute('data-hr-module-link'));
+      return;
+    }
+    var offerButton = event.target.closest('[data-hr-action="offer-project"]');
+    if (offerButton && root.contains(offerButton)) { openOffer(); return; }
+    var responseButton = event.target.closest('[data-response-id]');
+    if (responseButton && root.contains(responseButton)) { openResponse(responseButton.getAttribute('data-response-id')); return; }
+    var removeButton = event.target.closest('[data-remove-id]');
+    if (removeButton && root.contains(removeButton)) {
+      var id = removeButton.getAttribute('data-remove-id');
+      var record = responses.find(function (item) { return item.id === id; });
+      if (record && window.confirm('Remove the project-response record for "' + record.projectTitle + '"?')) {
+        responses = responses.filter(function (item) { return item.id !== id; });
+        saveResponses(); renderAll(); setNotice('The project response record was removed.');
+      }
+      return;
+    }
+    var placeholder = event.target.closest('.hr-placeholder-action');
+    if (placeholder && root.contains(placeholder)) setNotice(placeholder.getAttribute('data-message') || 'This HR action is ready for backend integration.');
+  });
+
+  root.querySelectorAll('[data-hr-close="offer"]').forEach(function (button) { button.addEventListener('click', closeOffer); });
+  root.querySelectorAll('[data-hr-close="response"]').forEach(function (button) { button.addEventListener('click', closeResponse); });
+  offerModal.addEventListener('mousedown', function (event) { if (event.target === offerModal) closeOffer(); });
+  responseModal.addEventListener('mousedown', function (event) { if (event.target === responseModal) closeResponse(); });
+  document.addEventListener('keydown', function (event) { if (event.key === 'Escape') { if (!offerModal.hidden) closeOffer(); if (!responseModal.hidden) closeResponse(); } });
+
+  offerForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var staffId=String(offerForm.elements.staffName.value||''),person=PupsterHQData.users().find(function(user){return user.id===staffId;});var staffName=person?person.name:'';
+    var projectTitle = String(offerForm.elements.projectTitle.value || '').trim();
+    if (!staffName || !projectTitle) { setNotice('Choose a staff member and enter a project title.'); return; }
+    responses.unshift({ id:'project-response-' + Date.now(), staffId:staffId, staffName:staffName, projectTitle:projectTitle, status:'Pending', offeredAt:new Date().toISOString(), respondedAt:'', reason:'' });
+    saveResponses(); renderAll(); closeOffer(); selectModule('projects'); setNotice(projectTitle + ' was offered to ' + staffName + '.');
+  });
+
+  responseForm.querySelectorAll('input[name="responseChoice"]').forEach(function (radio) { radio.addEventListener('change', updateReasonRequirement); });
+  responseForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var id = responseForm.elements.recordId.value;
+    var chosen = responseForm.querySelector('input[name="responseChoice"]:checked');
+    var status = chosen ? chosen.value : 'Accepted';
+    var reason = String(responseForm.elements.reason.value || '').trim();
+    if (status === 'Declined' && !reason) { setNotice('Add a reason when a project is declined.'); responseForm.elements.reason.focus(); return; }
+    var record = responses.find(function (item) { return item.id === id; });
+    if (!record) { closeResponse(); return; }
+    record.status = status;
+    record.respondedAt = new Date().toISOString();
+    record.reason = status === 'Declined' ? reason : reason;
+    saveResponses(); renderAll(); closeResponse(); setNotice(record.projectTitle + ' was marked ' + status.toLowerCase() + '.');
+  });
+
+  if (filter) filter.addEventListener('change', renderProjects);
+  if (search) search.addEventListener('input', renderProjects);
+  window.addEventListener('pupsterhq:datachange',function(event){if(event.detail?.key===STORAGE_KEY&&event.detail.phase!=='optimistic'){responses=loadResponses();renderAll();}});
+  window.addEventListener('hashchange', function () { selectModule(location.hash.replace('#','') || 'overview', false); });
+
+  renderAll();
+  selectModule(location.hash.replace('#','') || 'overview', false);
+})();
+</script><script src="./pupster-hq-data.js"></script>
+  
+<script src="./pupster-hq-front-end.js"></script>
+<script src="/hq-legacy.js"></script></body></html>

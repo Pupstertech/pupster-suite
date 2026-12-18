@@ -1,0 +1,35 @@
+[package]
+name = "pupster-effects-media"
+description = "Footage import: probing, stills, image sequences, video and audio via Pupster Film's pure-Rust codecs, memory-budgeted frame cache"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-compat = { path = "../../../../compatibility" }
+
+pupster-effects-time = { workspace = true }
+pupster-effects-project = { workspace = true }
+pupster-effects-raster = { workspace = true }
+pupster-effects-render = { workspace = true }
+pupster-effects-psd = { workspace = true }
+pupster-effects-svg = { workspace = true }
+pupster-effects-pdf = { workspace = true }
+pupster-effects-model = { workspace = true }
+pupster-film-codecs = { workspace = true }
+pupster-film-media = { workspace = true }
+pupster-film-isobmff = { workspace = true }
+pupster-film-frame = { workspace = true }
+pupster-film-color = { workspace = true }
+pupster-film-time = { workspace = true }
+exr = { workspace = true }
+gif = { workspace = true }
+image = { workspace = true, features = ["gif", "webp", "tiff", "bmp", "exr", "tga", "hdr"] }
+rayon = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+log = { workspace = true }

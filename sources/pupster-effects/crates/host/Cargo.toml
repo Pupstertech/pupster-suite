@@ -1,0 +1,36 @@
+[package]
+name = "pupster-effects-host"
+description = "Builds a fully wired Pupster Effects session: media decoding (Pupster Film codecs), importer, the expression engine and scripting"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-effects-engine = { workspace = true }
+pupster-effects-project = { workspace = true }
+pupster-effects-media = { workspace = true }
+pupster-effects-expr = { workspace = true }
+pupster-effects-script = { workspace = true }
+pupster-effects-export = { workspace = true }
+pupster-effects-plugin = { workspace = true }
+
+# WebAssembly effect plug-ins run in wasmi on native builds.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+pupster-effects-plugin = { workspace = true, features = ["wasm"] }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+pupster-effects-psd = { workspace = true }
+pupster-effects-svg = { workspace = true }
+pupster-effects-pdf = { workspace = true }
+pupster-effects-raster = { workspace = true }
+pupster-effects-time = { workspace = true }
+pupster-effects-interchange = { workspace = true }
+image = { workspace = true }
+gif = { workspace = true }
+exr = { workspace = true }
+rayon = { workspace = true }

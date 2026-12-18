@@ -1,0 +1,23 @@
+[package]
+name = "pupster-vector-cad"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Vector CAD interchange: a hand-written ASCII DXF writer (R12 to 2018)"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-vector-geom = { workspace = true }
+pupster-vector-color = { workspace = true }
+pupster-vector-doc = { workspace = true }
+pupster-vector-effects = { workspace = true }
+pupster-vector-brush = { workspace = true }
+pupster-vector-pathops = { workspace = true }
+pupster-vector-text = { workspace = true }
+kurbo = { workspace = true }
+image = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }

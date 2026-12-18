@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Pupster Design
+GenericName=Page Layout
+Comment=Lay out magazines, books and print documents
+Exec=pupster-design %F
+TryExec=pupster-design
+Icon=co.nz.pupster.design
+Terminal=false
+StartupNotify=true
+StartupWMClass=co.nz.pupster.design
+Categories=Graphics;Publishing;
+Keywords=layout;page;desktop publishing;dtp;magazine;book;indesign;idml;typesetting;

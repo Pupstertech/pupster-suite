@@ -1,0 +1,4 @@
+# actionlint: runner labels that exist in the pupster-nz org but not on GitHub-hosted runners.
+self-hosted-runner:
+  labels:
+    - macos-release

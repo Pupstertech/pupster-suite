@@ -1,0 +1,23 @@
+[package]
+name = "pupster-design-fonts"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Design fonts: font database (bundled OFL + system), metrics, glyph outlines, shaping"
+
+[lints]
+workspace = true
+
+[features]
+# Synthetic fonts for other crates' tests (`pupster-design_fonts::testing`).
+testing = []
+
+[dependencies]
+pupster-compat = { path = "../../../../compatibility" }
+
+kurbo = { workspace = true }
+skrifa = { workspace = true }
+harfrust = { workspace = true }
+unicode-bidi = { workspace = true }
+unicode-script = { workspace = true }
+log = { workspace = true }

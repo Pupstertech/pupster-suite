@@ -1,0 +1,16 @@
+[package]
+name = "pupster-cad-mcp"
+description = "Pupster CAD MCP server: JSON-RPC 2.0 over stdio, driving a running app or a headless session"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-cad-engine = { workspace = true }
+pupster-cad-render = { workspace = true }
+pupster-cad-io = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AppStream metadata (software centres, Flathub). Template: package.sh and the Flatpak
+     manifest substitute @VERSION@ and @DATE@ from Cargo.toml and the build date. -->
+<component type="desktop-application">
+  <id>co.nz.pupster.launcher</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <name>Pupster Launcher</name>
+  <summary>Install, update and launch the Pupster Suite</summary>
+  <developer id="ai.storyteller">
+    <name>Pupster</name>
+  </developer>
+  <description>
+    <p>
+      Pupster Launcher lists every app in the Pupster Suite (Pupster Photo, Pupster Light, Pupster Film,
+      Pupster Design, Pupster Vector, Pupster PDF, Pupster Effects, Pupster Writer, Pupster Slides, Pupster Sheets, Pupster CAD
+      and Pupster Sound), installs the right build for your computer, and keeps them up to date.
+    </p>
+    <ul>
+      <li>One place to find, install and open every Pupster app</li>
+      <li>Checks GitHub releases for updates and installs them for you</li>
+      <li>Lives in the system tray and tells you when updates are ready</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">co.nz.pupster.launcher.desktop</launchable>
+  <icon type="stock">co.nz.pupster.launcher</icon>
+  <!-- Only url types known to appstream 0.15 (Ubuntu 22.04, where CI validates): no vcs-browser. -->
+  <url type="homepage">https://www.pupster.co.nz/</url>
+  <url type="bugtracker">https://github.com/pupster-nz/pupster-launcher/issues</url>
+  <url type="help">https://github.com/pupster-nz/pupster-launcher</url>
+  <url type="contact">https://www.pupster.co.nz/contact</url>
+  <categories>
+    <category>Utility</category>
+    <category>PackageManager</category>
+  </categories>
+  <keywords>
+    <keyword>launcher</keyword>
+    <keyword>installer</keyword>
+    <keyword>updater</keyword>
+    <keyword>pupster</keyword>
+  </keywords>
+  <branding>
+    <color type="primary" scheme_preference="light">#d9dce3</color>
+    <color type="primary" scheme_preference="dark">#26282e</color>
+  </branding>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
+  <provides>
+    <binary>pupster-launcher</binary>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="@VERSION@" date="@DATE@"/>
+  </releases>
+</component>

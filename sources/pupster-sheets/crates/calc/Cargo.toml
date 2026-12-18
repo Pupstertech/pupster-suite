@@ -1,0 +1,17 @@
+[package]
+name = "pupster-sheets-calc"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Sheets calculation engine: dependency graph, recalculation, evaluator, dynamic arrays"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-sheets-core = { workspace = true }
+pupster-sheets-formula = { workspace = true }
+pupster-sheets-functions = { workspace = true }
+pupster-sheets-numfmt = { workspace = true }
+pupster-sheets-model = { workspace = true }
+log = { workspace = true }

@@ -1,0 +1,43 @@
+[package]
+name = "pupster-vector-ui-egui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Vector egui frontend (menus, panels, tools and canvas); swappable — nothing below depends on it"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-ui = { workspace = true }
+pupster-vector-geom = { workspace = true }
+pupster-vector-color = { workspace = true }
+pupster-vector-doc = { workspace = true }
+pupster-vector-brush = { workspace = true }
+pupster-vector-render = { workspace = true }
+pupster-vector-text = { workspace = true }
+pupster-vector-tools = { workspace = true }
+pupster-vector-engine = { workspace = true }
+pupster-vector-svg = { workspace = true }
+pupster-vector-effects = { workspace = true }
+pupster-vector-three-d = { workspace = true }
+pupster-vector-plugins = { workspace = true }
+pupster-vector-pdf = { workspace = true }
+pupster-vector-cad = { workspace = true }
+pupster-vector-eps = { workspace = true }
+pupster-vector-format = { workspace = true }
+egui = { workspace = true }
+egui_extras = { workspace = true }
+image = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }
+
+[dev-dependencies]
+egui_kittest = { workspace = true, features = ["wgpu", "snapshot"] }
+pupster-vector-testkit = { workspace = true }
+wat = { workspace = true }
+
+[build-dependencies]
+serde_json = { workspace = true }
+toml = "1"

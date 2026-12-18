@@ -1,0 +1,19 @@
+[package]
+name = "pupster-sheets-model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Sheets document model: workbooks, sheets, cells, styles, tables, charts"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-sheets-core = { workspace = true }
+sha2 = { workspace = true }
+pupster-sheets-formula = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }

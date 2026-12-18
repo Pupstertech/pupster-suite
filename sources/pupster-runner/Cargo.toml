@@ -1,0 +1,11 @@
+[package]
+name = "pupster-runner"
+version = "0.7.0"
+edition = "2021"
+description = "Cross-platform native executable launcher for Pupster Suite applications"
+license = "MIT OR Apache-2.0"
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true

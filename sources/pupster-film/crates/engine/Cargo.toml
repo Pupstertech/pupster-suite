@@ -1,0 +1,53 @@
+[package]
+name = "pupster-film-engine"
+description = "Pupster Film engine façade: session, command registry, history, media pool"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+# Speech-to-text with Whisper (candle, CPU). Off by default and in wasm builds.
+whisper = ["pupster-film-speech/whisper"]
+# Speech-model downloads over HTTPS.
+speech-download = ["pupster-film-speech/download"]
+# Natural voices for Text to Speech: Kokoro-82M on candle (CPU) and their download.
+neural-voices = ["pupster-film-tts/kokoro", "speech-download"]
+
+[dependencies]
+pupster-compat = { path = "../../../../compatibility" }
+
+pupster-film-time = { workspace = true }
+pupster-film-geom = { workspace = true }
+pupster-film-color = { workspace = true }
+pupster-film-frame = { workspace = true }
+pupster-film-media = { workspace = true }
+pupster-film-codecs = { workspace = true }
+pupster-film-project = { workspace = true }
+pupster-film-edit = { workspace = true }
+pupster-film-render = { workspace = true }
+pupster-film-scopes = { workspace = true }
+pupster-film-text = { workspace = true }
+pupster-film-audio-dsp = { workspace = true }
+pupster-film-export = { workspace = true }
+pupster-film-mxf = { workspace = true }
+pupster-film-format = { workspace = true }
+pupster-film-interchange = { workspace = true }
+pupster-film-captions = { workspace = true }
+pupster-film-speech = { workspace = true }
+pupster-film-tts = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+log = { workspace = true }
+web-time = "1"
+
+[dev-dependencies]
+pupster-film-testkit = { workspace = true }
+pupster-film-dng = { workspace = true, features = ["writer"] }
+pupster-film-isobmff = { workspace = true }
+image = { version = "0.25", default-features = false, features = ["png", "gif"] }

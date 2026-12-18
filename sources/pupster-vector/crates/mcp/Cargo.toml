@@ -1,0 +1,27 @@
+[package]
+name = "pupster-vector-mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Vector MCP server: JSON-RPC 2.0 over stdio, driving a running app or a headless session"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-vector-engine = { workspace = true }
+pupster-vector-render = { workspace = true }
+pupster-vector-svg = { workspace = true }
+pupster-vector-format = { workspace = true }
+pupster-vector-tools = { workspace = true }
+pupster-vector-geom = { workspace = true }
+pupster-vector-doc = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }
+
+image = { workspace = true }
+
+[dev-dependencies]
+pupster-vector-testkit = { workspace = true }
+proptest = { workspace = true }
+socket2 = { workspace = true }

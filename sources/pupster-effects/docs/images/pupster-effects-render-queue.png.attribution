@@ -1,0 +1,8 @@
+asset:        pupster-effects-render-queue.png
+title:        Pupster Effects Render Queue panel with the demo compositions queued for H.264 and ProRes export
+author:       Pupster Effects contributors
+source:       original work (headless render of the Pupster Effects UI via crates/ui-egui/examples/snapshot.rs)
+license:      MIT OR Apache-2.0
+license-file:
+added:        2026-10-01 by Claude (agent) for Brandon Thomas
+notes:        Screenshot of Pupster Effects only, showing procedurally generated demo content from crates/engine/src/demo.rs and built-in effects. Pupster Effects Render Queue panel with the demo compositions queued for H.264 and ProRes export.

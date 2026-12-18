@@ -1,0 +1,5 @@
+Synthetic recovery sample
+
+These files contain no personal data.
+Use Sample-recovery.img with Open disk image, or organise Sample-files.
+The small photo should remain available for review.

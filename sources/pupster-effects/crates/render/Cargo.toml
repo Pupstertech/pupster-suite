@@ -1,0 +1,28 @@
+[package]
+name = "pupster-effects-render"
+description = "The CPU compositor: property evaluation, layer sources (solids, footage, text, shapes, precomps), masks, effects, track mattes, 2D/3D transforms, motion blur and blending"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-effects-time = { workspace = true }
+pupster-effects-geom = { workspace = true }
+pupster-effects-color = { workspace = true }
+pupster-effects-keyframe = { workspace = true }
+pupster-effects-project = { workspace = true }
+pupster-effects-raster = { workspace = true }
+pupster-effects-path = { workspace = true }
+pupster-effects-text = { workspace = true }
+pupster-effects-effects = { workspace = true }
+lz4_flex = { version = "0.11", default-features = false, features = ["std", "safe-encode", "safe-decode", "checked-decode"] }
+pupster-effects-model = { workspace = true }
+kurbo = { workspace = true }
+rayon = { workspace = true }
+web-time = { workspace = true }
+serde = { workspace = true }
+log = { workspace = true }

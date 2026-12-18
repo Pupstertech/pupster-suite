@@ -1,0 +1,8 @@
+{
+  "release": "0.7.0",
+  "assistant_version": "0.2.0",
+  "help_revision": 3,
+  "logo_sha256": "18eeae92c4053c2d433d42642befd710f27e90b2e6f22aa2729ff8a137f488c6",
+  "source_kind": "complete-local-suite",
+  "preserves_local_data": true
+}

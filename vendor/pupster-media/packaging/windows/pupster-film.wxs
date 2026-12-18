@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Pupster Film MSI (WiX Toolset v5: `dotnet tool install -g wix`). Built by package.ps1:
+
+    wix build pupster-film.wxs -arch x64 -d Version=1.2.3 -d BinDir=... -d IconPath=... -o out.msi
+
+  Per-machine install into Program Files, a Start Menu shortcut, `.pupster-photo` owned by Pupster Film,
+  and Pupster Film offered under "Open with" for PSD/PSB and the image formats it reads (without
+  taking over the user's default app for them).
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+      Name="Pupster Film"
+      Manufacturer="Pupster"
+      Version="$(var.Version)"
+      UpgradeCode="31E6FB14-9DBC-41DD-B24B-26B71FB31B62"
+      Scope="perMachine"
+      Compressed="yes"
+      Language="1033">
+    <SummaryInformation Description="Pupster Film image editor" Manufacturer="Pupster" />
+    <!-- Same-version upgrades let successive pre-releases of one X.Y.Z replace each other
+         (MSI versions are numeric, so 1.2.3-rc.1 and 1.2.3-rc.2 are both 1.2.3). -->
+    <MajorUpgrade AllowSameVersionUpgrades="yes"
+        DowngradeErrorMessage="A newer version of Pupster Film is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="Pupster FilmIcon" SourceFile="$(var.IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="Pupster FilmIcon" />
+    <Property Id="ARPURLINFOABOUT" Value="https://pupster.co.nz/apps/pupster-film" />
+    <Property Id="ARPURLUPDATEINFO" Value="https://pupster.co.nz/apps/pupster-film" />
+    <Property Id="ARPHELPLINK" Value="https://discord.gg/pupster" />
+
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="INSTALLFOLDER" Name="Pupster Film" />
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <Feature Id="Main" Title="Pupster Film" Level="1">
+      <ComponentGroupRef Id="Pupster FilmFiles" />
+    </Feature>
+  </Package>
+
+  <Fragment>
+    <ComponentGroup Id="Pupster FilmFiles" Directory="INSTALLFOLDER">
+      <Component Id="Pupster FilmApp" Guid="15933017-925B-4963-8992-52000EB26AAA">
+        <File Id="Pupster FilmExe" Source="$(var.BinDir)\pupster-film.exe" KeyPath="yes">
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="Pupster Film"
+              Description="Pupster Film image editor" WorkingDirectory="INSTALLFOLDER" Advertise="yes"
+              Icon="Pupster FilmIcon" IconIndex="0" />
+        </File>
+
+        <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\pupster-film.exe" Value="[#Pupster FilmExe]" Type="string" />
+      </Component>
+
+      <Component Id="Pupster FilmCli">
+        <File Id="Pupster FilmCliExe" Source="$(var.BinDir)\pupster-film-cli.exe" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+</Wix>

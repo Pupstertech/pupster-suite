@@ -1,0 +1,20 @@
+[package]
+name = "pupster-writer-formats"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Writer import/export: plain text, Markdown, HTML, RTF, OpenDocument Text and LaTeX"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-writer-doc = { workspace = true }
+pupster-writer-geom = { workspace = true }
+image = { workspace = true }
+quick-xml = { workspace = true }
+zip = { workspace = true }
+log = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }

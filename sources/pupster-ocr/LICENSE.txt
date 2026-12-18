@@ -1,0 +1,20 @@
+Pupster OCR Studio
+Copyright (C) 2026 Pupster / Judah Annan Atkinson
+
+This program is free software: you can redistribute it and/or modify it under the
+terms of the GNU Affero General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE.
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+
+The complete official licence text is available from the Free Software Foundation:
+https://www.gnu.org/licenses/agpl-3.0.html
+
+A public source-code release should include the complete AGPL v3 licence text in
+this file or a companion COPYING file. This package includes the licence notice
+and source code, but the publisher should add the full canonical text when the
+repository is created.

@@ -1,0 +1,17 @@
+[package]
+name = "pupster-writer-mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Writer MCP server: every command as a tool, headless or bridged to the running app"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-writer-doc = { workspace = true }
+pupster-writer-engine = { workspace = true }
+pupster-writer-render = { workspace = true }
+pupster-writer-control-key = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }

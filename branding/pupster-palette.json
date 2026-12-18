@@ -1,0 +1,62 @@
+{
+  "pupster-launcher": {
+    "name": "Pupster Launcher",
+    "color": "#FFCF24"
+  },
+  "pupster-photo": {
+    "name": "Pupster Photo",
+    "color": "#169FD6"
+  },
+  "pupster-vector": {
+    "name": "Pupster Vector",
+    "color": "#F59B23"
+  },
+  "pupster-film": {
+    "name": "Pupster Film",
+    "color": "#7652D9"
+  },
+  "pupster-light": {
+    "name": "Pupster Light",
+    "color": "#23B5A3"
+  },
+  "pupster-pdf": {
+    "name": "Pupster PDF",
+    "color": "#E44747"
+  },
+  "pupster-effects": {
+    "name": "Pupster Effects",
+    "color": "#BB65DC"
+  },
+  "pupster-design": {
+    "name": "Pupster Design",
+    "color": "#DC4D94"
+  },
+  "pupster-writer": {
+    "name": "Pupster Writer",
+    "color": "#2875D5"
+  },
+  "pupster-slides": {
+    "name": "Pupster Slides",
+    "color": "#E77C32"
+  },
+  "pupster-sheets": {
+    "name": "Pupster Sheets",
+    "color": "#26965B"
+  },
+  "pupster-cad": {
+    "name": "Pupster CAD",
+    "color": "#537A99"
+  },
+  "pupster-sound": {
+    "name": "Pupster Sound",
+    "color": "#24B8C9"
+  },
+  "pupster-ocr": {
+    "name": "Pupster OCR",
+    "color": "#00897B"
+  },
+  "pupster-pos": {
+    "name": "Pupster POS",
+    "color": "#2563EB"
+  }
+}

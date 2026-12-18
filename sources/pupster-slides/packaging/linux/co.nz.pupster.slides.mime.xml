@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-pupster-slides">
+    <comment>Pupster Slides presentation</comment>
+    <sub-class-of type="application/zip"/>
+    <glob pattern="*.pupster-slides"/>
+    <icon name="co.nz.pupster.slides"/>
+  </mime-type>
+</mime-info>

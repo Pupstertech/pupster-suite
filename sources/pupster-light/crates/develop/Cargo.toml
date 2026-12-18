@@ -1,0 +1,19 @@
+[package]
+name = "pupster-light-develop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Light develop settings: the non-destructive edit model, control specs, presets (L1)"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-light-geom = { workspace = true }
+pupster-light-color = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+miniz_oxide = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }

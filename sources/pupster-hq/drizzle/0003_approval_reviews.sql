@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS approval_reviews (approval_id TEXT PRIMARY KEY REFERENCES approvals(id), reviewer_id TEXT NOT NULL REFERENCES users(id), decision TEXT NOT NULL CHECK(decision IN ('approved','denied')), reason TEXT NOT NULL DEFAULT '', reviewed_at TEXT NOT NULL);

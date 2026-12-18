@@ -1,0 +1,19 @@
+[package]
+name = "pupster-light-meta"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Light metadata: EXIF, XMP, IPTC (L1)"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-light-tiff = { workspace = true }
+pupster-light-geom = { workspace = true }
+serde = { workspace = true }
+quick-xml = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+serde_json = { workspace = true }

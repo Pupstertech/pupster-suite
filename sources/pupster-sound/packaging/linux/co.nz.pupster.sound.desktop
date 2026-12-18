@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Pupster Sound
+GenericName=Digital Audio Workstation
+Comment=Record, edit and mix audio and MIDI
+Exec=pupster-sound %F
+TryExec=pupster-sound
+Icon=co.nz.pupster.sound
+Terminal=false
+StartupNotify=true
+StartupWMClass=co.nz.pupster.sound
+Categories=AudioVideo;Audio;Midi;Mixer;Sequencer;Recorder;
+MimeType=application/x-pupster-sound-session;audio/x-wav;audio/wav;audio/vnd.wave;audio/x-aiff;audio/aiff;audio/flac;audio/x-flac;audio/mpeg;audio/midi;audio/x-midi;
+Keywords=daw;audio;mixer;recording;multitrack;midi;editor;music;

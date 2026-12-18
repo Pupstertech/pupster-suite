@@ -1,0 +1,29 @@
+[package]
+name = "pupster-slides-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Slides engine: sessions, undo history, selection, the command registry every frontend dispatches through, and pointer tools"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-compat = { path = "../../../../compatibility" }
+
+pupster-slides-geom = { workspace = true }
+pupster-slides-color = { workspace = true }
+pupster-slides-model = { workspace = true }
+pupster-slides-fonts = { workspace = true }
+pupster-slides-text = { workspace = true }
+pupster-slides-render = { workspace = true }
+pupster-slides-pdf = { workspace = true }
+pupster-slides-format = { workspace = true }
+pupster-slides-pptx = { workspace = true }
+pupster-slides-media = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+i_overlay = { workspace = true }
+thiserror = { workspace = true }
+log = { workspace = true }
+image = { workspace = true }

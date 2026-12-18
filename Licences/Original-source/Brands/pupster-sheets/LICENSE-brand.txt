@@ -1,0 +1,1 @@
+This directory now contains Pupster replacement artwork, not the original ArtCraft marks. See LICENSE-PUPSTER.txt.

@@ -1,0 +1,34 @@
+[package]
+name = "pupster-cad-ui-egui"
+description = "Pupster CAD user interface (egui): the swappable front end"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version = "1.95"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-ui = { workspace = true }
+pupster-cad-geom = { workspace = true }
+pupster-cad-color = { workspace = true }
+pupster-cad-doc = { workspace = true }
+pupster-cad-render = { workspace = true }
+pupster-cad-engine = { workspace = true }
+egui = { workspace = true }
+# GPU canvas paint callback (same egui-wgpu/wgpu eframe uses with its "wgpu" feature).
+egui-wgpu = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }
+image = { workspace = true }
+
+[dev-dependencies]
+egui_kittest = { workspace = true, features = ["wgpu", "snapshot"] }
+# Validates the canvas WGSL and its GLSL ES 3.0 (WebGL2) translation in tests (same naga wgpu uses).
+naga = { version = "30", features = ["wgsl-in", "glsl-out"] }
+
+[build-dependencies]
+serde_json = { workspace = true }
+toml = "1"

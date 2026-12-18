@@ -1,0 +1,25 @@
+[package]
+name = "pupster-design-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "pupster-design-cli"
+path = "src/main.rs"
+
+[dependencies]
+pupster-design-engine = { workspace = true }
+pupster-design-render = { workspace = true }
+pupster-design-doc = { workspace = true }
+pupster-design-geom = { workspace = true }
+pupster-design-color = { workspace = true }
+pupster-design-compose = { workspace = true }
+pupster-design-format = { workspace = true }
+pupster-design-pdf = { workspace = true }
+pupster-design-mcp = { workspace = true }
+serde_json = { workspace = true }

@@ -1,0 +1,132 @@
+[
+  {
+    "id": "pupster-launcher",
+    "folder": "pupster-launcher",
+    "name": "Pupster Launcher",
+    "version": "0.7.0",
+    "revision": "6e7a122866591c067344687c45c92f735a1d189b",
+    "source": "local:sources/pupster-launcher",
+    "tag": "v0.3.2",
+    "color": "#FFCF24"
+  },
+  {
+    "id": "pupster-photo",
+    "folder": "pupster-photo",
+    "name": "Pupster Photo",
+    "version": "0.8.2",
+    "revision": "d43db3e153c76aefce9b32cef9099e458eaf17a8",
+    "source": "local:sources/pupster-photo",
+    "tag": "v0.8.2",
+    "color": "#169FD6"
+  },
+  {
+    "id": "pupster-vector",
+    "folder": "pupster-vector",
+    "name": "Pupster Vector",
+    "version": "0.10.0",
+    "revision": "71174477cc056020fe712ae59901d76b870ca9d9",
+    "source": "local:sources/pupster-vector",
+    "tag": "v0.10.0",
+    "color": "#F59B23"
+  },
+  {
+    "id": "pupster-film",
+    "folder": "pupster-film",
+    "name": "Pupster Film",
+    "version": "0.7.2",
+    "revision": "71438c627b5cbcfb550526c3971f4d0037733c5c",
+    "source": "local:sources/pupster-film",
+    "tag": "v0.7.2",
+    "color": "#7652D9"
+  },
+  {
+    "id": "pupster-light",
+    "folder": "pupster-light",
+    "name": "Pupster Light",
+    "version": "0.7.1",
+    "revision": "701f78ea2e586d4748705f10fdf5c4181dc1fd49",
+    "source": "local:sources/pupster-light",
+    "tag": "v0.7.1",
+    "color": "#23B5A3"
+  },
+  {
+    "id": "pupster-pdf",
+    "folder": "pupster-pdf",
+    "name": "Pupster PDF",
+    "version": "0.7.1",
+    "revision": "7163ba3dee8becfff6871c9a65d0d8314314742b",
+    "source": "local:sources/pupster-pdf",
+    "tag": "v0.7.1",
+    "color": "#E44747"
+  },
+  {
+    "id": "pupster-effects",
+    "folder": "pupster-effects",
+    "name": "Pupster Effects",
+    "version": "0.9.2",
+    "revision": "470ea7a3af82ee1dd1d2f86c777fe6891bd0c37b",
+    "source": "local:sources/pupster-effects",
+    "tag": "v0.9.2",
+    "color": "#BB65DC"
+  },
+  {
+    "id": "pupster-design",
+    "folder": "pupster-design",
+    "name": "Pupster Design",
+    "version": "0.7.1",
+    "revision": "3624f488192a8eeade11bd27609c9e5056214e75",
+    "source": "local:sources/pupster-design",
+    "tag": "v0.7.1",
+    "color": "#DC4D94"
+  },
+  {
+    "id": "pupster-writer",
+    "folder": "pupster-writer",
+    "name": "Pupster Writer",
+    "version": "0.6.1",
+    "revision": "7dfa6b0ee2aeeafec004c51fdd2ab9a697da3cc4",
+    "source": "local:sources/pupster-writer",
+    "tag": "v0.6.1",
+    "color": "#2875D5"
+  },
+  {
+    "id": "pupster-slides",
+    "folder": "pupster-slides",
+    "name": "Pupster Slides",
+    "version": "0.6.1",
+    "revision": "688c7ef592c901ca4541c25e210c1b302e4dc066",
+    "source": "local:sources/pupster-slides",
+    "tag": "v0.6.1",
+    "color": "#E77C32"
+  },
+  {
+    "id": "pupster-sheets",
+    "folder": "pupster-sheets",
+    "name": "Pupster Sheets",
+    "version": "0.6.1",
+    "revision": "fc45b7f6d8ab79ef20f74e3c8347a2fd731e6af5",
+    "source": "local:sources/pupster-sheets",
+    "tag": "v0.6.1",
+    "color": "#26965B"
+  },
+  {
+    "id": "pupster-cad",
+    "folder": "pupster-cad",
+    "name": "Pupster CAD",
+    "version": "0.6.2",
+    "revision": "00c7613f1af3c73f7157fa91d9fe2635c6f23c06",
+    "source": "local:sources/pupster-cad",
+    "tag": "v0.6.2",
+    "color": "#537A99"
+  },
+  {
+    "id": "pupster-sound",
+    "folder": "pupster-sound",
+    "name": "Pupster Sound",
+    "version": "0.6.1",
+    "revision": "6cf896e76c0ec82a11bf2494f209cfe7c8507f74",
+    "source": "local:sources/pupster-sound",
+    "tag": "v0.6.1",
+    "color": "#24B8C9"
+  }
+]

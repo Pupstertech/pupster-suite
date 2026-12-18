@@ -1,0 +1,11 @@
+kind = "app"
+categories = ["Graphics", "Photography"]
+icon = "assets/app-icon/hicolor/256x256/apps/co.nz.pupster.light.png"
+
+[linux.x86_64]
+asset = "pupster-light-{version}-linux-x86_64.tar.gz"
+exec = "pupster-light-{version}-linux-x86_64/bin/pupster-light"
+
+[linux.aarch64]
+asset = "pupster-light-{version}-linux-aarch64.tar.gz"
+exec = "pupster-light-{version}-linux-aarch64/bin/pupster-light"

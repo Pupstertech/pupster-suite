@@ -1,0 +1,17 @@
+[package]
+name = "pupster-photo-paint"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-photo-geom = { workspace = true }
+pupster-photo-color = { workspace = true }
+pupster-photo-raster = { workspace = true }
+serde = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }

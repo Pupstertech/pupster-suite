@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AppStream metadata (software centres, Flathub). Template: package.sh and the Flatpak
+     manifest substitute @VERSION@ and @DATE@ from Cargo.toml and the build date. -->
+<component type="desktop-application">
+  <id>co.nz.pupster.slides</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <name>Pupster Slides</name>
+  <summary>Create and present slide decks</summary>
+  <developer id="ai.storyteller">
+    <name>Pupster</name>
+  </developer>
+  <description>
+    <p>
+      Pupster Slides builds presentations and slide shows: themes, layouts, shapes, pictures,
+      tables, charts, transitions and animations. It opens and saves PowerPoint (.pptx) files
+      and presents them full screen with a presenter view.
+    </p>
+    <p>
+      Every action is also a command that the command line and AI agents (through MCP) can drive.
+    </p>
+  </description>
+  <launchable type="desktop-id">co.nz.pupster.slides.desktop</launchable>
+  <icon type="stock">co.nz.pupster.slides</icon>
+  <!-- Only url types known to appstream 0.15 (Ubuntu 22.04, where CI validates): no vcs-browser. -->
+  <url type="homepage">https://www.pupster.co.nz/</url>
+  <url type="bugtracker">https://github.com/pupster-nz/pupster-slides/issues</url>
+  <url type="help">https://github.com/pupster-nz/pupster-slides</url>
+  <url type="contact">https://www.pupster.co.nz/contact</url>
+  <categories>
+    <category>Office</category>
+    <category>Presentation</category>
+  </categories>
+  <keywords>
+    <keyword>presentation</keyword>
+    <keyword>slides</keyword>
+    <keyword>slide show</keyword>
+    <keyword>pptx</keyword>
+  </keywords>
+  <branding>
+    <color type="primary" scheme_preference="light">#ffc9a8</color>
+    <color type="primary" scheme_preference="dark">#b8471f</color>
+  </branding>
+  <requires>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
+  <provides>
+    <binary>pupster-slides</binary>
+    <mediatype>application/x-pupster-slides</mediatype>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="@VERSION@" date="@DATE@"/>
+  </releases>
+</component>

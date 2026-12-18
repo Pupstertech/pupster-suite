@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Pupster Slides
+GenericName=Presentation
+Comment=Create and present slide decks
+Exec=pupster-slides %F
+TryExec=pupster-slides
+Icon=co.nz.pupster.slides
+Terminal=false
+StartupNotify=true
+StartupWMClass=co.nz.pupster.slides
+Categories=Office;Presentation;
+MimeType=application/x-pupster-slides;application/vnd.openxmlformats-officedocument.presentationml.presentation;application/vnd.openxmlformats-officedocument.presentationml.template;application/vnd.openxmlformats-officedocument.presentationml.slideshow;
+Keywords=presentation;slides;slide show;deck;pptx;keynote;powerpoint;

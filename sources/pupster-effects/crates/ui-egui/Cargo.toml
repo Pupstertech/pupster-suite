@@ -1,0 +1,47 @@
+[package]
+name = "pupster-effects-ui-egui"
+description = "The Pupster Effects egui frontend (swappable): docking panels, composition viewer, timeline, effect controls, control channel"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-compat = { path = "../../../../compatibility" }
+
+pupster-ui = { workspace = true }
+pupster-effects-time = { workspace = true }
+pupster-effects-geom = { workspace = true }
+pupster-effects-color = { workspace = true }
+pupster-effects-keyframe = { workspace = true }
+pupster-effects-project = { workspace = true }
+pupster-effects-path = { workspace = true }
+pupster-effects-text = { workspace = true }
+pupster-effects-render = { workspace = true }
+pupster-effects-engine = { workspace = true }
+pupster-effects-gpu = { workspace = true }
+egui = { workspace = true }
+eframe = { workspace = true, features = ["default_fonts", "wgpu", "accesskit"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }
+rayon = { workspace = true }
+web-time = { workspace = true }
+kurbo = { workspace = true }
+image = { workspace = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+sys-locale = { workspace = true }
+
+[dev-dependencies]
+egui_kittest = { workspace = true, features = ["eframe", "wgpu"] }
+pollster = "0.4"
+pupster-effects-host = { workspace = true }
+exr = { workspace = true }
+
+[build-dependencies]
+serde_json = { workspace = true }
+toml = "1"

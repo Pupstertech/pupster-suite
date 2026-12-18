@@ -1,0 +1,22 @@
+[package]
+name = "pupster-writer-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Pupster Writer command line: convert, inspect, render, run commands, MCP server"
+
+[[bin]]
+name = "pupster-writer-cli"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-writer-doc = { workspace = true }
+pupster-writer-engine = { workspace = true }
+pupster-writer-render = { workspace = true }
+pupster-writer-mcp = { workspace = true }
+pupster-writer-zotero = { workspace = true }
+serde_json = { workspace = true }

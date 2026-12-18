@@ -1,0 +1,10 @@
+{
+  "fonts": {
+    "source_manifest": "Licences/Original-source/build-inputs.json"
+  },
+  "ocr_models": {
+    "manifest": "sources/pupster-pdf/ATTRIBUTION.toml",
+    "command": "cargo xtask models DEST",
+    "verification": "SHA-256 checks implemented by the upstream model fetcher"
+  }
+}

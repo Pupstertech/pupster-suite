@@ -1,0 +1,19 @@
+Pupster OCR Studio Version 1.0.4 — build validation report
+
+Validated in the build environment:
+- Python source compilation for app.py, processor.py and self_test.py.
+- Version consistency between app and processor manifest.
+- Responsive document toolbar wraps at narrow widths and returns to one row at wide widths.
+- Every page and zoom control remains reachable at the approved 40/60 split.
+- No drag-and-drop dependency or startup path remains.
+- Finder path handling remains available.
+- Lightweight source-image preview loads before OCR.
+- Plain wheel events call document zoom without a modifier key.
+- Existing page preparation, OCR, table extraction and output code remains in place.
+
+The included macOS installer runs the native application-window and real Docling/RapidOCR self-tests on the destination Mac.
+
+Installer revision r2:
+- The clean-install self-test now validates the 40/60 default separately.
+- Existing saved divider positions no longer cause a false installation failure.
+- Saved user preferences remain untouched.

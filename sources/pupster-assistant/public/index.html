@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Sprocket · Pupster Assistant</title>
+  <link rel="icon" type="image/png" href="/pupster-logo.png">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Saved chats">
+      <div class="brand"><img class="brand-symbol" src="/pupster-logo.png" alt="Pupster logo" width="42" height="42"><div><strong>PUPSTER</strong><span>ASSISTANT</span></div><span class="local-tag">LOCAL</span></div>
+      <button class="new-chat button" id="new-chat"><span aria-hidden="true">＋</span> New chat <span class="new-chat-arrow" aria-hidden="true">↗</span></button>
+      <div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><label class="sr-only" for="history-search">Search saved chats</label><input id="history-search" type="search" placeholder="Search your chats" autocomplete="off"></div>
+      <div class="history-heading"><h2>Your chats</h2><span id="chat-count">0</span></div>
+      <div class="history-scroll"><div id="search-matches"></div><div id="chat-list" aria-label="Previous chats"></div><p class="history-empty" id="history-empty">Your conversations will appear here.</p></div>
+      <div class="sidebar-footer"><div class="computer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></div><div><strong>At home on your computer</strong><span>Your chats stay here.</span></div><button id="settings-button" class="icon-button" title="About Sprocket" aria-label="About Sprocket and local storage"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></svg></button></div>
+    </aside>
+    <main class="main-panel">
+      <header class="main-header">
+        <button class="icon-button menu-toggle" id="menu-toggle" aria-label="Show saved chats" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <div class="sprocket-avatar small" aria-hidden="true"><img src="/sprocket.png" alt="" class="sprocket-character"></div>
+        <div class="header-title"><h1>Sprocket <span>· Pupster Assistant</span></h1><p id="save-state" role="status"><span class="status-dot"></span>Saved on this computer</p></div>
+        <div class="app-picker"><label for="app-select">HELP WITH</label><select id="app-select"><option value="auto">All apps and devices</option></select></div>
+      </header>
+      <div class="conversation-toolbar"><span id="conversation-title">A little help, whenever you need it.</span><div class="conversation-actions"><button class="text-button" id="export-chat" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 15v5h14v-5"/></svg>Export chat</button><button class="text-button" id="report-problem" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l5 5v13H3V3zM16 3v6h5M7 13h10M7 17h7"/></svg>Save problem report</button></div></div>
+      <div class="conversation" id="conversation" tabindex="-1" aria-label="Conversation">
+        <section class="welcome" id="welcome">
+          <div class="welcome-topline"><span class="welcome-rule"></span>YOUR PUPSTER COMPANION<span class="welcome-rule"></span></div>
+          <div class="sprocket-avatar hero" aria-hidden="true"><img src="/sprocket.png" alt="" class="sprocket-character"><span class="avatar-spark one">✦</span><span class="avatar-spark two">✦</span></div>
+          <h2>Hello. I’m Sprocket<span>.</span></h2>
+          <p>I can help with Pupster apps, phones, computers and home technology.<br>What would you like a hand with?</p>
+          <div class="prompt-grid">
+            <button class="prompt-card" data-prompt="How do I get started with Pupster Launcher?"><span class="prompt-icon yellow" aria-hidden="true">↗</span><strong>Find my way around</strong><span>Get started with the launcher</span><b aria-hidden="true">↗</b></button>
+            <button class="prompt-card" data-prompt="One of my apps will not open. How can I fix it?"><span class="prompt-icon blue" aria-hidden="true">⌘</span><strong>Something isn’t working</strong><span>Try a few simple fixes</span><b aria-hidden="true">↗</b></button>
+            <button class="prompt-card" data-prompt="Where are my files saved and how do I find them?"><span class="prompt-icon green" aria-hidden="true">▤</span><strong>Find my saved work</strong><span>Files, folders and previous work</span><b aria-hidden="true">↗</b></button>
+            <button class="prompt-card" data-prompt="How do I report a problem to my Senior Admin?"><span class="prompt-icon pink" aria-hidden="true">?</span><strong>Get a little more help</strong><span>Prepare a problem report</span><b aria-hidden="true">↗</b></button>
+          </div>
+          <div class="welcome-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6z"/><path d="m8 12 3 3 5-6"/></svg><span>Local AI and Pupster knowledge. Chats stay on your computer.</span></div>
+        </section>
+        <div class="messages" id="messages" aria-live="polite" aria-relevant="additions"></div>
+      </div>
+      <div class="composer-wrap">
+        <div class="error-banner" id="error-banner" role="alert" hidden></div>
+        <div class="report-notice" id="report-notice" role="status" hidden>Your report is ready to download. Send the file to your Senior Admin separately. No support request or access has been sent.</div>
+        <form id="message-form" class="composer"><label class="sr-only" for="message-input">Message Sprocket</label><textarea id="message-input" placeholder="Ask Sprocket a question…" rows="1" maxlength="8000"></textarea><button id="send-button" class="send-button" type="submit" aria-label="Send message" title="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></form>
+        <div class="composer-note"><span>Simple answers. Step by step.</span><span>Enter to send <span class="note-divider">·</span> Shift + Enter for a new line</span></div>
+      </div>
+    </main>
+  </div>
+  <dialog id="settings-dialog" class="modal"><form method="dialog"><button class="modal-close icon-button" aria-label="Close about Sprocket">×</button></form><span class="modal-eyebrow">PUPSTER ASSISTANT</span><h2>Meet Sprocket.</h2><p>Your local robot companion for Pupster apps, phone, computer and household technology troubleshooting.</p><div class="settings-facts"><div><span>Version</span><strong id="meta-version">Loading…</strong></div><div><span>Sprocket update</span><strong id="meta-update">Loading…</strong></div><div><span>Stored guides</span><strong id="meta-answers">Loading…</strong></div><div><span>Local model</span><strong id="meta-model">Checking…</strong></div></div><button id="knowledge-button" class="button secondary backup-button">Pupster knowledge</button><p class="backup-note">Add facts, update app or repair guides, or review new website information.</p><h3>Saved on this computer</h3><p class="muted">Your previous chats are kept here so you can open and refer to them later.</p><code id="meta-path">Loading storage location…</code><button id="backup-chats" class="button secondary backup-button">Export all chats</button><p class="backup-note">Save a backup file of your chats. Importing or restoring a backup is not available in this version.</p><p class="modal-footnote">A saved problem report is a local draft. It does not contact Pupster or grant remote access.</p><button id="settings-done" class="button modal-done">Got it</button></dialog>
+  <dialog id="knowledge-dialog" class="modal knowledge-modal">
+    <button id="knowledge-close" class="modal-close icon-button" aria-label="Close Pupster knowledge">×</button>
+    <span class="modal-eyebrow">PUPSTER KNOWLEDGE</span><h2>Help Sprocket grow.</h2>
+    <p>Save clear facts about an app, a service or a change. They become available immediately. Chats stay separate.</p>
+    <p id="knowledge-status" class="knowledge-status" role="status"></p>
+    <details class="website-import"><summary>Update from pupster.co.nz</summary><label for="website-url">Public page</label><input id="website-url" type="url" value="https://pupster.co.nz/services"><button id="website-preview" class="button secondary">Preview website text</button><p class="backup-note">Review the preview below before saving it. No chats are sent to the website.</p></details>
+    <form id="knowledge-form">
+      <label for="knowledge-app">App, device or service</label><select id="knowledge-app" required></select>
+      <label for="knowledge-title">Title or question</label><input id="knowledge-title" maxlength="160" required placeholder="For example: Recording a meeting in Pupster Stream">
+      <label for="knowledge-text">What should Sprocket know?</label><textarea id="knowledge-text" rows="7" maxlength="20000" required placeholder="Write the facts and clear steps. Include version limits where they matter."></textarea>
+      <label for="knowledge-source">Source link (optional)</label><input id="knowledge-source" type="url" maxlength="500" placeholder="https://pupster.co.nz/services">
+      <div class="knowledge-actions"><button type="submit" id="knowledge-save" class="button">Save knowledge</button><button type="button" id="knowledge-new" class="button secondary">New note</button></div>
+    </form>
+    <h3>Your saved notes</h3><div id="knowledge-list"></div>
+    <div class="knowledge-actions"><button id="knowledge-export" class="button secondary">Export knowledge</button></div>
+    <details class="knowledge-import website-import"><summary>Import knowledge</summary><label for="knowledge-import-text">Paste the contents of a Sprocket knowledge JSON file</label><textarea id="knowledge-import-text" rows="5" placeholder="Open your exported knowledge file in a text editor, copy its contents and paste them here."></textarea><button id="knowledge-import-button" class="button secondary">Import pasted knowledge</button></details>
+    <p class="backup-note">Only add information suitable for people using this computer. Do not put passwords or customer secrets in shared app knowledge.</p>
+  </dialog>
+  <dialog id="rename-dialog" class="modal compact"><form id="rename-form"><h2>Rename chat</h2><label for="rename-input">Chat title</label><input id="rename-input" maxlength="100" required autocomplete="off"><div class="modal-actions"><button type="button" id="rename-cancel" class="button secondary">Cancel</button><button type="submit" class="button">Save title</button></div></form></dialog>
+  <dialog id="delete-dialog" class="modal compact"><h2>Delete this chat?</h2><p id="delete-description">This removes the saved conversation from this computer. It cannot be undone.</p><div class="modal-actions"><button id="delete-cancel" class="button secondary">Keep chat</button><button id="delete-confirm" class="button danger">Delete chat</button></div></dialog>
+</body>
+</html>

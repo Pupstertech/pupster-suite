@@ -1,0 +1,108 @@
+PUPSTER LOCAL STORAGE INVENTORY
+Reviewed: 16 October 2026
+Source baseline: Pupster-HQ-Launcher-Local-0.5.1/payload
+Paths in evidence are relative to that payload.
+
+Scope
+All supplied desktop creative app sources use ordinary local file/project/library storage. Existing files and data paths must be preserved. This addition does not introduce shared cloud storage or force apps into one directory. A file deliberately saved by its user into an OS-synced folder or network share follows that folder's own behaviour. Local storage is not the same as continuous autosave, a backup, or guaranteed recovery.
+
+Pupster Assistant / Sprocket (new addition)
+App name: Pupster Assistant. Chat helper/persona: Sprocket.
+Intended Mac data: ~/Library/Application Support/Pupster/Assistant/conversations.sqlite
+One database per operating-system account; data lives outside the app and updater staging folders. Store chat messages, conversation titles, selected app context, answer references, and diagnostic branch state locally. No external AI API or model service. The root implementation owns the actual schema, metadata path and supported OS paths. Confirm against that implementation before publishing documentation. Chat autosave applies to Sprocket, not a new promise about every other editor.
+
+Pupster HQ
+Data: ~/Library/Application Support/Pupster/HQ/workspace.sqlite
+Windows: %LOCALAPPDATA%\Pupster\HQ\workspace.sqlite
+Linux: ${XDG_DATA_HOME:-~/.local/share}/pupster/hq/workspace.sqlite
+Optional override: PUPSTER_HQ_DATA_DIR.
+Evidence: sources/pupster-hq/server/local.mjs; sources/pupster-hq/README.md; hq_bundle.py.
+The server uses Node SQLite/WAL and defaults to 127.0.0.1:4387, rejecting non-loopback binding in the local build. Accounts, records and attachments are database-backed; no hosted workspace is required. Each computer has its own records. Existing default data directory is outside the app bundle and excluded from package copying. Keep SQLite WAL/SHM files with the database while running; stop HQ before ordinary file-folder backup. mail.key is an existing separate local encryption key for configured email sending. Optional Resend email sends explicitly requested email over the internet; do not describe that configured email feature as offline.
+
+Pupster POS (native Mac edition in launcher)
+Data: ~/Library/Application Support/Pupster POS/Pupster-POS.json
+Previous copy: same folder/Pupster-POS.previous.json
+Evidence: sources/pupster-pos/macos/PupsterPOS.swift; sources/pupster-pos/web/app.js; sources/pupster-pos/README.md.
+The WKWebView websiteDataStore is nonPersistent on purpose. Durable data does not depend on WebKit storage: a native bridge reads and atomically writes the real JSON file. Products, open tickets, settings and sales persist outside the app/DMG. Revision checks reject stale writes; failed or unreadable saves surface errors instead of silently resetting. Settings provides backup export/restore and Show data folder. Mac single instance and coordinated writes are already present.
+Portable web/index.html is a separate edition: it uses localStorage in its browser profile, so it is local but vulnerable to browser-data deletion. It is not the native launcher's persistence mechanism. Do not replace native JSON persistence with localStorage.
+
+Pupster Photo
+Local files: editable layered PSD/PSB and exported image files at the user's chosen paths.
+Evidence: sources/pupster-photo/README.md (Real PSD files and Export As); sources/pupster-photo/crates/io; sources/pupster-photo/crates/ui-egui/src/file_dialog.
+Save and export are different operations; preserve editable originals. The inspected docs describe local/offline processing. This audit does not certify that every unsaved document is always recovered.
+
+Pupster Vector
+Local files: native editable vector documents and SVG/PDF/other supported exports at chosen paths.
+Evidence: sources/pupster-vector/crates/engine/src/cmd/fileio/save.rs; sources/pupster-vector/crates/format/src/lib.rs; sources/pupster-vector/README.md.
+The engine has file save commands, and desktop hooks write bytes to disk. Imported-format fidelity and output format selection still apply. No new automatic cloud workspace is needed.
+
+Pupster Film
+Local files: .fcproj project files (JSON) and local render exports. Projects reference source media by path, so the source media must also be retained.
+Evidence: sources/pupster-film/docs/project-files.md; sources/pupster-film/crates/engine/src/autosave.rs; sources/pupster-film/README.md.
+File Save, Save As and Save a Copy are documented. Existing autosave/recovery settings write to a local Auto-Save folder next to the project, or the app data directory for unsaved projects. Do not promise lossless recovery under all conditions, and do not imply a .fcproj embeds all footage.
+
+Pupster Light
+Local files: local photo library/catalogue, original photos, append-only operation log and snapshots; local exports and optional XMP sidecars.
+Evidence: sources/pupster-light/crates/engine/src/library.rs; sources/pupster-light/README.md (Local-first and Library persistence).
+The code reports failed writes with queued unsaved operations, retries and flushes changes. Keep original media and the library, not exports alone. No hosted catalogue is required.
+
+Pupster PDF
+Local files: PDF files and chosen exports; local recovery copies.
+Evidence: sources/pupster-pdf/README.md (Saves you can trust; autosave and close/quit behaviour); sources/pupster-pdf/crates/ui-egui/src/portable.rs.
+Saves are documented as incremental and atomic. Closing asks about unsaved changes; reopening a closed file reads the saved disk version and does not restore discarded edits. Existing autosave/recovery is not a guarantee against every failure.
+
+Pupster Effects
+Local files: editable project files, local footage paths, exported renders and local autosaves.
+Evidence: sources/pupster-effects/crates/engine/src/commands/file.rs; sources/pupster-effects/crates/engine/src/autosave.rs.
+File Save and Save As write the project through the engine's file operations. Keep linked media with the project. Preserve the existing format; do not silently migrate it for Assistant.
+
+Pupster Design
+Local files: native design documents and chosen IDML/PDF/PNG/EPUB exports.
+Evidence: sources/pupster-design/crates/engine/src/cmd/file.rs; sources/pupster-design/crates/engine/src/recovery.rs; sources/pupster-design/README.md.
+File commands write document bytes to the chosen local path. Native documents and supporting assets should be retained separately from final exported documents.
+
+Pupster Writer
+Local files: saved .docx and supported document exports at chosen paths.
+Evidence: sources/pupster-writer/crates/engine/src/io.rs (save_path/save_path_with); sources/pupster-writer/README.md.
+The desktop file I/O writes to disk; Save is still required for the intended working document. The existence of autosave-path code does not establish that every user edit has already been saved to their chosen file.
+
+Pupster Slides
+Local files: native presentation files, .pptx and PDF/image exports.
+Evidence: sources/pupster-slides/crates/engine/src/cmd/file.rs; sources/pupster-slides/crates/engine/src/recovery.rs; sources/pupster-slides/README.md.
+Save commands write atomically through local temp-file/rename operations. AutoRecover is present, but a final working file and backups are still the user's deliberate saves.
+
+Pupster Sheets
+Local files: saved workbooks, XLSX and supported exports.
+Evidence: sources/pupster-sheets/crates/engine/src/io.rs; sources/pupster-sheets/README.md.
+The file I/O writes a temp file to disk and replaces the target. Browser Save/download behaviour mentioned in the README is a web edition and must not be confused with desktop native saves.
+
+Pupster CAD
+Local files: saved drawings (including supported DXF/DWG) and chosen plot/image exports.
+Evidence: sources/pupster-cad/README.md (Open files and Files table); sources/pupster-cad/crates/ui-egui/src/autosave.rs.
+Local drawing save/export and existing autosave are separate from an always-saved-work guarantee. CAD warns that entities not modelled by the app are not retained on save; keep a copy of important originals.
+
+Pupster Sound
+Local files: sessions, local audio/media, plug-in state/presets and exported audio.
+Evidence: sources/pupster-sound/crates/engine/src/io.rs; sources/pupster-sound/README.md.
+The engine writes session/audio files to disk. Existing autosave and recovery are documented. Session files, media and plug-in availability all matter when moving projects.
+
+Pupster OCR
+Packaging-only evidence: ocr_bundle.py; branding/OCR-IMPORT-NOTE.txt.
+The supplied archive references a real installed external .app, which the Mac build copies intact. User OCR documents are expressly excluded from shipping. This source update does not include the OCR implementation, so this audit cannot establish its exact data directory, autosave or recovery behaviour. Check the installed OCR app before giving precise save/recovery instructions. This is not a reason to change or overwrite its data.
+
+Pupster Launcher
+Evidence: sources/pupster-launcher/crates/native/src/paths.rs; sources/pupster-launcher/crates/native/src/pupster.rs.
+The launcher keeps its own per-user installation records/cache. Mac/Windows directory name is Pupster Launcher; local suite mode launches apps recorded in suite.json and does not alter their document engines. Portable mode uses PupsterLauncherData beside the executable when portable.txt is present. The native Pupster suite backend is explicitly for branded local builds.
+
+Answer-library changes for the new addition
+- Keep product name Pupster Assistant and use Sprocket as the chat helper's name, including opening/identity/help text.
+- Update assistant.017 (chat privacy/history) from undecided storage to the actual local chat database, retention, export and deletion behaviour implemented now. Do not claim encrypted-at-rest storage if the SQLite file is ordinary plaintext.
+- Update assistant.001 through assistant.026 and suite-help.027/030/031 only where the new implementation truly fulfils their planned behaviour. Leave remote Mesh, paid support authorisation/delivery and unfinished report integration marked planned.
+- Do not mass-enable all 817 draft answers. Preserve needs-verification and source/version limitations; runtime publication is the root implementation's reviewed subset.
+- Update suite data-location guidance to distinguish local user-saved project files, per-app local databases, and Sprocket chat autosave. Do not promise one shared save directory or automatic cross-computer sync.
+- Keep POS paths exactly as above; the previous answer bank already has the correct native JSON path (pupster-pos.034) and distinguishes the web localStorage edition (pupster-pos.037).
+- Answer chat-reference questions honestly: saved messages and explicit app/branch/answer references allow continuation/search; a prepared-answer engine does not learn arbitrary facts, read every app file, or infer new technical answers merely because history exists.
+- A local report draft/export is not a sent report. Do not claim a Senior Admin/Pupster has received it unless an actual transport is connected and confirms receipt.
+
+Change policy
+No existing application data or storage code was changed by this audit. No existing files are migrated or uploaded. Preserve existing app behaviour, paths and user data. Any final deliverable should state actual implemented chat autosave and separately describe other applications' existing local Save/Export behaviour.

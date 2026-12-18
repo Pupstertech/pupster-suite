@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html class="" lang="en"><head><link href="./pupster-favicon.png?v=20260822" rel="icon" sizes="any" type="image/png"/><link href="./pupster-favicon.png?v=20260822" rel="shortcut icon" type="image/png"/><link href="./pupster-favicon.png?v=20260822" rel="apple-touch-icon"/>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+<title>Invoices | Pupster HQ</title>
+<!--     Fonts and icons     -->
+<link href="./invoice page_files/css" rel="stylesheet" type="text/css"/>
+<!-- Nucleo Icons -->
+
+
+<!-- Font Awesome Icons -->
+
+<!-- Material Icons -->
+<link href="./invoice page_files/css2" rel="stylesheet"/>
+<!-- CSS Files -->
+<link href="./invoice page_files/dashboard-theme.min.css" id="pagestyle" rel="stylesheet"/>
+<!-- Anti-flicker snippet (recommended)  -->
+<link href="./pupster-hq-live.css" rel="stylesheet"/>
+</head>
+<body class="g-sidenav-show bg-gray-100">
+<aside id="sidenav-main" class="sidenav"><div id="sidenav-collapse-main"></div></aside>
+<main class="main-content max-height-vh-100 h-100">
+<nav class="navbar navbar-main navbar-expand-lg px-0 mx-3 border-radius-xl position-sticky mt-4 top-1 z-index-sticky shadow-none" data-scroll="true" id="navbarBlur">
+<div class="container-fluid py-1 px-3">
+<div class="sidenav-toggler sidenav-toggler-inner d-xl-block d-none me-auto">
+<a class="nav-link p-0 text-body" href="#">
+<div class="sidenav-toggler-inner">
+<i class="sidenav-toggler-line"></i>
+<i class="sidenav-toggler-line"></i>
+<i class="sidenav-toggler-line"></i>
+</div>
+</a>
+</div>
+<nav aria-label="breadcrumb" class="ps-2">
+<ol class="breadcrumb bg-transparent mb-0 p-0 me-sm-6 me-5">
+<li class="breadcrumb-item text-sm"><a class="opacity-5 text-dark" href="./Analytics%20Page.html">Pages</a></li>
+<li class="breadcrumb-item text-sm"><a class="opacity-5 text-dark" href="./billing%20page.html">Account</a></li>
+<li aria-current="page" class="breadcrumb-item text-sm text-dark active font-weight-bold">Invoice</li>
+</ol>
+</nav>
+<div class="collapse navbar-collapse mt-sm-0 mt-2 me-md-0 me-sm-4" id="navbar">
+<form action="" class="ms-md-auto pe-md-3 d-flex align-items-center" data-backend-action="global-search" id="global-search-form" method="get" role="search">
+<div class="input-group input-group-outline" style="min-width: 220px;">
+<input aria-label="Search Pupster HQ" autocomplete="off" class="form-control" id="global-search" name="query" placeholder="Search" type="search"/>
+</div>
+</form>
+<ul class="navbar-nav justify-content-end align-items-center">
+<li class="nav-item py-0 pe-2 d-flex align-items-center">
+<button aria-label="Themes" class="fixed-plugin-button-nav btn btn-outline-dark btn-sm mb-0 p-2 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;" title="Themes" type="button">
+<span aria-hidden="true" class="material-symbols-rounded" style="pointer-events:none; font-size: 28px; line-height: 1; font-weight: 600;">settings</span>
+</button>
+</li>
+<li class="nav-item dropdown py-0 pe-3">
+<button aria-expanded="false" aria-label="Notifications" class="btn btn-outline-dark btn-sm mb-0 p-2 d-flex align-items-center justify-content-center position-relative" data-bs-toggle="dropdown" id="notificationsDropdown" style="width: 48px; height: 48px;" type="button">
+<svg aria-hidden="true" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22">
+<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+<path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+</svg>
+<span aria-hidden="true" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-white small py-1 px-2 d-none" data-notification-count=""></span>
+</button>
+<ul aria-labelledby="notificationsDropdown" class="dropdown-menu dropdown-menu-end p-2 me-sm-n4" data-backend-resource="notifications" id="notifications-list">
+<li id="notifications-empty-state">
+<span class="dropdown-item-text text-center text-secondary text-sm py-2">No new notifications</span>
+</li>
+</ul>
+</li>
+<li class="nav-item d-xl-none ps-3 d-flex align-items-center">
+<a class="nav-link text-body p-0" href="#" id="iconNavbarSidenav">
+<div class="sidenav-toggler-inner">
+<i class="sidenav-toggler-line"></i>
+<i class="sidenav-toggler-line"></i>
+<i class="sidenav-toggler-line"></i>
+</div>
+</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<div class="container-fluid py-3 hq-app-shell" id="hq-invoices"><div class="hq-page-head"><div><h3>Invoices</h3><p>Create and manage client invoices.</p></div><span class="hq-status-pill">Current records</span></div>
+<div class="hq-metric-grid"><div class="hq-metric-card"><div class="hq-metric-top"><span class="hq-metric-label">Invoices</span><span class="hq-metric-icon material-symbols-rounded">receipt_long</span></div><div><div class="hq-metric-value" id="hq-invoice-count">0</div><div class="hq-metric-sub">All invoice records</div></div></div><div class="hq-metric-card"><div class="hq-metric-top"><span class="hq-metric-label">Invoice value</span><span class="hq-metric-icon material-symbols-rounded">request_quote</span></div><div><div class="hq-metric-value" id="hq-invoice-total">$0</div><div class="hq-metric-sub">Total invoiced</div></div></div><div class="hq-metric-card"><div class="hq-metric-top"><span class="hq-metric-label">Outstanding</span><span class="hq-metric-icon material-symbols-rounded">pending_actions</span></div><div><div class="hq-metric-value" id="hq-invoice-outstanding">$0</div><div class="hq-metric-sub">Not yet paid</div></div></div><div class="hq-metric-card"><div class="hq-metric-top"><span class="hq-metric-label">Paid invoices</span><span class="hq-metric-icon material-symbols-rounded">paid</span></div><div><div class="hq-metric-value" id="hq-invoice-paid">0</div><div class="hq-metric-sub">Marked paid</div></div></div></div>
+<div class="hq-record-actions"><button class="btn bg-gradient-dark mb-0" data-bs-target="#hq-invoice-modal" data-bs-toggle="modal" id="hq-new-invoice" type="button"><i class="material-symbols-rounded text-sm me-1">add</i>New invoice</button></div><section class="hq-panel"><div class="hq-panel-head"><div><h6>Client invoices</h6><p>Update each invoice as it is sent or paid.</p></div></div><div class="hq-table-wrap"><table class="hq-table"><thead><tr><th>Invoice</th><th>Client</th><th>Summary</th><th>Total</th><th>Balance</th><th>Due</th><th>Status</th><th></th></tr></thead><tbody id="hq-invoice-body"></tbody></table></div></section>
+<div class="modal fade hq-form-modal" id="hq-invoice-modal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <form class="modal-content" id="hq-invoice-form">
+      <div class="modal-header">
+        <div>
+          <h5 class="modal-title mb-1" id="hq-invoice-modal-title">New invoice</h5>
+          <p class="text-sm text-secondary mb-0">Build the complete client invoice, including line items, payment details and attachments.</p>
+        </div>
+        <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+      </div>
+      <div class="modal-body">
+        <input id="hq-invoice-id" type="hidden"/>
+        <div class="hq-invoice-form-grid">
+          <section class="hq-invoice-form-section">
+            <div class="hq-invoice-section-head"><h6>Invoice details</h6><span>Document information</span></div>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="hq-invoice-number">Invoice number</label>
+                <input autocomplete="off" class="form-control" id="hq-invoice-number" maxlength="40" required/>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="hq-invoice-reference">Purchase order / reference</label>
+                <input autocomplete="off" class="form-control" id="hq-invoice-reference" maxlength="100" placeholder="Optional client reference"/>
+              </div>
+              <div class="col-md-4 mb-3">
+                <label for="hq-invoice-issue">Issue date</label>
+                <input class="form-control" id="hq-invoice-issue" required type="date"/>
+              </div>
+              <div class="col-md-4 mb-3">
+                <label for="hq-invoice-due">Due date</label>
+                <input class="form-control" id="hq-invoice-due" type="date"/>
+              </div>
+              <div class="col-md-4 mb-3">
+                <label for="hq-invoice-status">Status</label>
+                <select class="form-select" id="hq-invoice-status">
+                  <option>Draft</option>
+                  <option>Sent</option>
+                  <option>Part paid</option>
+                  <option>Paid</option>
+                  <option>Overdue</option>
+                  <option>Cancelled</option>
+                </select>
+              </div>
+            </div>
+          </section>
+          <section class="hq-invoice-form-section">
+            <div class="hq-invoice-section-head"><h6>Bill to</h6><span>Client and contact details</span></div>
+            <div class="mb-3">
+              <label for="hq-invoice-client">Client</label>
+              <select class="form-select" id="hq-invoice-client" required></select>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="hq-invoice-contact-person">Contact person</label>
+                <input autocomplete="off" class="form-control" id="hq-invoice-contact-person" maxlength="120"/>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="hq-invoice-email">Email</label>
+                <input autocomplete="email" class="form-control" id="hq-invoice-email" maxlength="160" type="email"/>
+              </div>
+            </div>
+            <div>
+              <label for="hq-invoice-address">Billing address</label>
+              <textarea class="form-control" id="hq-invoice-address" maxlength="500" placeholder="Street, town/city and postcode" rows="3"></textarea>
+            </div>
+          </section>
+        </div>
+
+        <section class="hq-invoice-form-section mt-3">
+          <div class="hq-invoice-section-head d-flex justify-content-between align-items-center gap-3">
+            <div><h6>Line items</h6><span>Products, services, time and other charges</span></div>
+            <button class="btn btn-outline-dark btn-sm mb-0" id="hq-invoice-add-line" type="button"><span aria-hidden="true" class="material-symbols-rounded text-sm me-1">add</span>Add line</button>
+          </div>
+          <div class="hq-invoice-line-table-wrap">
+            <table class="hq-invoice-line-table">
+              <thead><tr><th>Description</th><th>Quantity</th><th>Unit price</th><th>Tax</th><th>Line total</th><th></th></tr></thead>
+              <tbody id="hq-invoice-line-items"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="hq-invoice-bottom-grid mt-3">
+          <div>
+            <section class="hq-invoice-form-section mb-3">
+              <div class="hq-invoice-section-head"><h6>Payment and notes</h6><span>Terms, payments received and client notes</span></div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="hq-invoice-paid-amount">Opening / manual receipts</label>
+                  <input class="form-control" id="hq-invoice-paid-amount" min="0" step="0.01" type="number" value="0"/><small>For imported receipts only. Record new payments under Staff &amp; client records and link them to this invoice. Linked payments are added automatically.</small>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="hq-invoice-terms">Payment terms</label>
+                  <input class="form-control" id="hq-invoice-terms" maxlength="160" placeholder="For example: Payment due within 7 days"/>
+                </div>
+              </div>
+              <div>
+                <label for="hq-invoice-notes">Invoice notes</label>
+                <textarea class="form-control" id="hq-invoice-notes" maxlength="2000" placeholder="Instructions, scope notes, bank details or other information for the client" rows="4"></textarea>
+              </div>
+            </section>
+            <section class="hq-invoice-form-section">
+              <div class="hq-invoice-section-head"><h6>Attachments</h6><span>Supporting documents for this invoice</span></div>
+              <input class="form-control" id="hq-invoice-attachments" multiple type="file"/>
+              <div class="hq-invoice-attachment-list" id="hq-invoice-attachment-list"></div>
+            </section>
+          </div>
+          <aside class="hq-invoice-total-card">
+            <h6>Invoice totals</h6>
+            <label for="hq-invoice-discount">Discount before GST</label>
+            <input class="form-control mb-3" id="hq-invoice-discount" min="0" step="0.01" type="number" value="0"/>
+            <dl>
+              <div><dt>Subtotal</dt><dd id="hq-invoice-subtotal-display">$0.00</dd></div>
+              <div><dt>Tax</dt><dd id="hq-invoice-tax-display">$0.00</dd></div>
+              <div><dt>Discount</dt><dd id="hq-invoice-discount-display">$0.00</dd></div>
+              <div class="hq-invoice-total-row"><dt>Total</dt><dd id="hq-invoice-total-display">$0.00</dd></div>
+              <div><dt>Paid</dt><dd id="hq-invoice-paid-display">$0.00</dd></div>
+              <div class="hq-invoice-balance-row"><dt>Balance due</dt><dd id="hq-invoice-balance-display">$0.00</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-light mb-0" data-bs-dismiss="modal" type="button">Cancel</button>
+        <button class="btn bg-gradient-dark mb-0" type="submit">Save invoice</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+</main>
+<div class="fixed-plugin">
+<div class="card shadow-lg">
+<div class="card-header pb-0 pt-3">
+<div class="float-start">
+<h5 class="mt-3 mb-0">Themes</h5>
+<p>Choose the Pupster HQ appearance.</p>
+</div>
+<div class="float-end mt-4">
+<button class="btn btn-link text-dark p-0 fixed-plugin-close-button">
+<i class="material-symbols-rounded">clear</i>
+</button>
+</div>
+<!-- End Toggle Button -->
+</div>
+<hr class="horizontal dark my-1"/>
+<div class="card-body pt-sm-3 pt-0">
+<!-- Sidebar Backgrounds -->
+<div>
+<h6 class="mb-0">Menu Colours</h6>
+</div>
+<a class="switch-trigger background-color" href="javascript:void(0)">
+<div class="badge-colors my-2 text-start">
+<span class="badge filter bg-gradient-primary" data-color="primary" onclick="sidebarColor(this)"></span>
+<span class="badge filter bg-gradient-dark active" data-color="dark" onclick="sidebarColor(this)"></span>
+<span class="badge filter bg-gradient-info" data-color="info" onclick="sidebarColor(this)"></span>
+<span class="badge filter bg-gradient-success" data-color="success" onclick="sidebarColor(this)"></span>
+<span class="badge filter bg-gradient-warning" data-color="warning" onclick="sidebarColor(this)"></span>
+<span class="badge filter bg-gradient-danger" data-color="danger" onclick="sidebarColor(this)"></span>
+</div>
+</a>
+<!-- Sidenav Type -->
+<div class="mt-3">
+<h6 class="mb-0">Menu Style</h6>
+<p class="text-sm">Choose how the side menu appears.</p>
+</div>
+<div class="d-flex">
+<button class="btn bg-gradient-dark px-3 mb-2" data-class="bg-gradient-dark" onclick="sidebarType(this)">Dark</button>
+<button class="btn bg-gradient-dark px-3 mb-2 ms-2" data-class="bg-transparent" onclick="sidebarType(this)">Transparent</button>
+<button class="btn bg-gradient-dark px-3 mb-2 active ms-2" data-class="bg-white" onclick="sidebarType(this)">White</button>
+</div>
+<p class="text-sm d-xl-none d-block mt-2">Menu style changes are available on larger screens.</p>
+<!-- Navbar Fixed -->
+<div class="mt-3 d-flex">
+<h6 class="mb-0">Keep Top Bar Visible</h6>
+<div class="form-check form-switch ps-0 ms-auto my-auto">
+<input checked="true" class="form-check-input mt-1 ms-auto" id="navbarFixed" onclick="navbarFixed(this)" type="checkbox"/>
+</div>
+</div>
+<hr class="horizontal dark my-3"/>
+<div class="mt-2 d-flex">
+<h6 class="mb-0">Compact Side Menu</h6>
+<div class="form-check form-switch ps-0 ms-auto my-auto">
+<input class="form-check-input mt-1 ms-auto" id="navbarMinimize" onclick="navbarMinimize(this)" type="checkbox"/>
+</div>
+</div>
+<hr class="horizontal dark my-3"/>
+<div class="mt-2 d-flex">
+<h6 class="mb-0">Light / Dark Mode</h6>
+<div class="form-check form-switch ps-0 ms-auto my-auto">
+<input class="form-check-input mt-1 ms-auto" id="dark-version" onclick="darkMode(this)" type="checkbox"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!--   Core JS Files   -->
+<script src="./invoice page_files/popper.min.js"></script>
+<script src="./invoice page_files/bootstrap.min.js"></script>
+<script src="./invoice page_files/perfect-scrollbar.min.js"></script>
+<script src="./invoice page_files/smooth-scrollbar.min.js"></script>
+<!-- Kanban scripts -->
+<script src="./invoice page_files/dragula.min.js"></script>
+<script src="./invoice page_files/jkanban.min.js"></script>
+<script>
+    var win = navigator.platform.indexOf('Win') > -1;
+    if (win && document.querySelector('#sidenav-scrollbar')) {
+      var options = {
+        damping: '0.5'
+      }
+      Scrollbar.init(document.querySelector('#sidenav-scrollbar'), options);
+    }
+  </script>
+<!-- Github buttons -->
+<script src="./invoice page_files/dashboard-theme.min.js"></script>
+<script src="./pupster-hq-data.js"></script>
+  
+<script src="./pupster-hq-front-end.js"></script>
+<script src="/hq-legacy.js"></script></body></html>

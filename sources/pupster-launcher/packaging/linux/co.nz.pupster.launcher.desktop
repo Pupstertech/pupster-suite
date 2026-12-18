@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Pupster Launcher
+GenericName=App Launcher
+Comment=Install, update and launch the Pupster Suite
+Exec=pupster-launcher
+TryExec=pupster-launcher
+Icon=co.nz.pupster.launcher
+Terminal=false
+StartupNotify=true
+StartupWMClass=pupster-launcher
+Categories=Utility;PackageManager;
+Keywords=pupster;pupster;launcher;installer;updater;pupster-photo;pupster-film;apps;

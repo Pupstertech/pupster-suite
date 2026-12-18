@@ -1,0 +1,26 @@
+[package]
+name = "pupster-slides-pptx"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Slides PPTX: Office Open XML (PresentationML/DrawingML) import and export, written from the public ECMA-376 standard"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-slides-model = { workspace = true }
+pupster-slides-geom = { workspace = true }
+pupster-slides-color = { workspace = true }
+quick-xml = { workspace = true }
+zip = { workspace = true }
+thiserror = { workspace = true }
+log = { workspace = true }
+
+[dev-dependencies]
+pupster-slides-engine = { workspace = true }
+serde_json = { workspace = true }
+pupster-slides-color = { workspace = true }
+pupster-slides-geom = { workspace = true }
+image = { workspace = true }
+zip = { workspace = true }

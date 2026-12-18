@@ -1,0 +1,13 @@
+[package]
+name = "pupster-slides-geom"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Slides geometry: units (EMU/pt), transforms, preset shape generators, adjust handles, hit testing"
+
+[lints]
+workspace = true
+
+[dependencies]
+kurbo = { workspace = true }
+serde = { workspace = true }

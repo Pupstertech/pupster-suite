@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Pupster Sound MSI (WiX Toolset v5: `dotnet tool install -g wix`). Built by package.ps1:
+
+    wix build pupster-sound.wxs -arch x64 -d Version=1.2.3 -d BinDir=... -d IconPath=... -o out.msi
+
+  Per-machine install into Program Files, a Start Menu shortcut, `.pupster-sound` sessions owned by
+  Pupster Sound, and Pupster Sound offered under "Open with" for WAV/AIFF/FLAC/MP3 and MIDI files
+  (without taking over the user's default player for them).
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+      Name="Pupster Sound"
+      Manufacturer="Te Manga Tuia Ltd"
+      Version="$(var.Version)"
+      UpgradeCode="EE53D3E5-D0AE-40F9-808D-9417FDEBF61A"
+      Scope="perMachine"
+      Compressed="yes"
+      Language="1033">
+    <SummaryInformation Description="Pupster Sound digital audio workstation" Manufacturer="Te Manga Tuia Ltd" />
+    <!-- Same-version upgrades let successive pre-releases of one X.Y.Z replace each other
+         (MSI versions are numeric, so 1.2.3-rc.1 and 1.2.3-rc.2 are both 1.2.3). -->
+    <MajorUpgrade AllowSameVersionUpgrades="yes"
+        DowngradeErrorMessage="A newer version of Pupster Sound is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="Pupster SoundIcon.ico" SourceFile="$(var.IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="Pupster SoundIcon.ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://www.pupster.co.nz/" />
+    <Property Id="ARPURLUPDATEINFO" Value="https://www.pupster.co.nz/" />
+    <Property Id="ARPHELPLINK" Value="https://www.pupster.co.nz/contact" />
+
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="INSTALLFOLDER" Name="Pupster Sound" />
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <Feature Id="Main" Title="Pupster Sound" Level="1">
+      <ComponentGroupRef Id="Pupster SoundFiles" />
+    </Feature>
+  </Package>
+
+  <Fragment>
+    <ComponentGroup Id="Pupster SoundFiles" Directory="INSTALLFOLDER">
+      <Component Id="Pupster SoundApp" Guid="091136D7-205E-41A8-9D27-5E231F7CBBD4">
+        <File Id="Pupster SoundExe" Source="$(var.BinDir)\pupster-sound.exe" KeyPath="yes">
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="Pupster Sound"
+              Description="Pupster Sound digital audio workstation" WorkingDirectory="INSTALLFOLDER" Advertise="yes"
+              Icon="Pupster SoundIcon.ico" IconIndex="0" />
+        </File>
+
+        <!-- .pupster-sound: Pupster Sound's own session format; Pupster Sound is its default app. -->
+        <ProgId Id="Pupster Sound.Session" Description="Pupster Sound Session" Icon="Pupster SoundExe" IconIndex="0">
+          <Extension Id="pupster-sound" ContentType="application/x-pupster-sound-session">
+            <Verb Id="open" Command="Open" TargetFile="Pupster SoundExe" Argument="&quot;%1&quot;" />
+          </Extension>
+        </ProgId>
+        <!-- Audio and MIDI files: offered under "Open with" (imported into a session), never forced
+             as the default. -->
+        <ProgId Id="Pupster Sound.Audio" Description="Audio File" Icon="Pupster SoundExe" IconIndex="0" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Pupster Sound.Audio\shell\open\command" Value="&quot;[#Pupster SoundExe]&quot; &quot;%1&quot;" Type="string" />
+        <ProgId Id="Pupster Sound.Midi" Description="MIDI File" Icon="Pupster SoundExe" IconIndex="0" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Pupster Sound.Midi\shell\open\command" Value="&quot;[#Pupster SoundExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.wav\OpenWithProgids" Name="Pupster Sound.Audio" Value="" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.aif\OpenWithProgids" Name="Pupster Sound.Audio" Value="" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.aiff\OpenWithProgids" Name="Pupster Sound.Audio" Value="" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.flac\OpenWithProgids" Name="Pupster Sound.Audio" Value="" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.mp3\OpenWithProgids" Name="Pupster Sound.Audio" Value="" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.mid\OpenWithProgids" Name="Pupster Sound.Midi" Value="" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.midi\OpenWithProgids" Name="Pupster Sound.Midi" Value="" Type="string" />
+
+        <!-- "Open with" app list and the Run dialog (Win+R "pupster-sound"). -->
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\pupster-sound.exe" Name="FriendlyAppName" Value="Pupster Sound" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\pupster-sound.exe\shell\open\command" Value="&quot;[#Pupster SoundExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\pupster-sound.exe\SupportedTypes" Name=".pupster-sound" Value="" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\pupster-sound.exe\SupportedTypes" Name=".wav" Value="" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\pupster-sound.exe\SupportedTypes" Name=".aif" Value="" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\pupster-sound.exe\SupportedTypes" Name=".aiff" Value="" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\pupster-sound.exe\SupportedTypes" Name=".flac" Value="" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\pupster-sound.exe\SupportedTypes" Name=".mp3" Value="" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\pupster-sound.exe\SupportedTypes" Name=".mid" Value="" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\pupster-sound.exe\SupportedTypes" Name=".midi" Value="" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\pupster-sound.exe" Value="[#Pupster SoundExe]" Type="string" />
+      </Component>
+
+      <Component Id="Pupster SoundCli" Guid="4552049A-C2F0-4AB0-BAE6-A62C3348F4B4">
+        <File Id="Pupster SoundCliExe" Source="$(var.BinDir)\pupster-sound-cli.exe" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+</Wix>

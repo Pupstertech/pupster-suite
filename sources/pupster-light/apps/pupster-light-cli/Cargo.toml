@@ -1,0 +1,41 @@
+[package]
+name = "pupster-light-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Pupster Light command-line tool: headless render, command listing and the MCP server"
+
+[[bin]]
+name = "pupster-light-cli"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-compat = { path = "../../../../compatibility" }
+
+pupster-light-engine = { workspace = true }
+pupster-light-denoise = { workspace = true }
+pupster-light-sysmem = { workspace = true }
+pupster-light-mcp = { workspace = true }
+pupster-light-ui-egui = { workspace = true }
+pupster-light-codecs = { workspace = true }
+pupster-light-raster = { workspace = true }
+pupster-light-merge = { workspace = true }
+serde_json = { workspace = true }
+dhat = { workspace = true, optional = true }
+
+[features]
+default = ["denoise"]
+denoise = ["pupster-light-engine/denoise"]
+rawnind-model = ["denoise", "pupster-light-engine/rawnind-model"]
+# Heap profiling: `cargo run --release -p pupster-light-cli --features dhat-heap -- snapshot …` counts
+# every allocation (live/peak bytes in `library.memory` / `ui.inspect`) and writes dhat-heap.json
+# (open it in DHAT's viewer: allocation sites by bytes at the peak). Slows allocation-heavy work.
+dhat-heap = ["dep:dhat"]
+
+# Open HEIC/HEIF photos (the optional pupster-light-heif crate). Not default so distributors choose
+# it (HEVC patents); build with `--features heif` to include it.
+heif = ["pupster-light-codecs/heif"]

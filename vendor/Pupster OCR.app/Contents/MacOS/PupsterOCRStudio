@@ -1,0 +1,42 @@
+#!/bin/zsh
+set -u
+
+SELF_DIR="$(cd "$(dirname "$0")" && pwd)"
+RUNTIME_FILE="$SELF_DIR/../Resources/runtime-path.txt"
+
+show_error() {
+  local message="$1"
+  /usr/bin/osascript -e "display dialog \"$message\" buttons {\"OK\"} default button \"OK\" with icon stop with title \"Pupster OCR Studio\"" >/dev/null 2>&1 || true
+}
+
+if [[ ! -f "$RUNTIME_FILE" ]]; then
+  show_error "The Pupster OCR Studio runtime record is missing. Run the clean installer again."
+  exit 72
+fi
+
+RUNTIME="$(cat "$RUNTIME_FILE")"
+PYTHON="$RUNTIME/.venv/bin/python"
+APP_PY="$RUNTIME/app.py"
+
+if [[ ! -x "$PYTHON" || ! -f "$APP_PY" ]]; then
+  show_error "The Pupster OCR Studio runtime is incomplete. Run the clean installer again."
+  exit 74
+fi
+
+LOG_DIR="$HOME/Library/Logs/Pupster OCR Studio"
+mkdir -p "$LOG_DIR"
+LOG_FILE="$LOG_DIR/application-$(date +%Y-%m-%d).log"
+
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-4}"
+export TOKENIZERS_PARALLELISM=false
+cd "$RUNTIME" || {
+  show_error "Pupster OCR Studio could not open its runtime folder."
+  exit 76
+}
+
+"$PYTHON" "$APP_PY" "$@" >>"$LOG_FILE" 2>&1
+STATUS=$?
+if [[ $STATUS -ne 0 ]]; then
+  show_error "Pupster OCR Studio stopped unexpectedly. A diagnostic log was saved at:\n\n$LOG_FILE"
+fi
+exit $STATUS

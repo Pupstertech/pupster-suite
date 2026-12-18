@@ -1,0 +1,33 @@
+[package]
+name = "pupster-sound-engine"
+description = "Pupster Sound command engine: commands, undo, editing operations, import/export, bounce, parity catalog"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+pupster-compat = { path = "../../../../compatibility" }
+
+pupster-sound-time.workspace = true
+pupster-sound-audio-io.workspace = true
+pupster-sound-midi.workspace = true
+pupster-sound-dsp.workspace = true
+pupster-sound-clap-host.workspace = true
+pupster-sound-vst3-host.workspace = true
+pupster-sound-au-host.workspace = true
+pupster-sound-model.workspace = true
+pupster-sound-mix.workspace = true
+pupster-sound-video.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+log.workspace = true
+zip.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

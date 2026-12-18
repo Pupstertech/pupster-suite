@@ -1,0 +1,48 @@
+[package]
+name = "pupster-design-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Design engine: session, documents, history, selection, command registry, tool hosting"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-compat = { path = "../../../../compatibility" }
+
+pupster-print = { workspace = true }
+pupster-design-images = { workspace = true }
+pupster-design-geom = { workspace = true }
+pupster-design-color = { workspace = true }
+pupster-design-doc = { workspace = true }
+pupster-design-fonts = { workspace = true }
+pupster-design-compose = { workspace = true }
+pupster-design-render = { workspace = true }
+pupster-design-format = { workspace = true }
+pupster-design-epub = { workspace = true }
+pupster-design-textimport = { workspace = true }
+pupster-design-pdf = { workspace = true }
+pupster-design-tools = { workspace = true }
+pupster-design-idml = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+log = { workspace = true }
+regex = { workspace = true }
+quick-xml = { workspace = true }
+caseless = { workspace = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+tempfile = { workspace = true }
+
+[dev-dependencies]
+pupster-design-fonts = { workspace = true, features = ["testing"] }
+zip = { workspace = true }
+hayro-syntax = "0.7.2"
+hayro-interpret = { version = "0.7.0", default-features = false, features = ["embed-fonts"] }
+hayro-cmap = "0.1"
+kurbo = { workspace = true }
+
+[target.'cfg(target_arch = "wasm32")'.dev-dependencies]
+wasm-bindgen-test = "0.3"

@@ -1,0 +1,22 @@
+[package]
+name = "pupster-slides-text"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Slides text layout: runs to shaped glyph lines with bullets, indents, spacing, alignment, anchoring, autofit and caret hit testing"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-slides-model = { workspace = true }
+pupster-slides-geom = { workspace = true }
+pupster-slides-color = { workspace = true }
+pupster-slides-fonts = { workspace = true }
+unicode-linebreak = { workspace = true }
+unicode-segmentation = { workspace = true }
+unicode-bidi = { workspace = true }
+
+# The local clock for date fields (no clock on wasm: fields keep their saved text).
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+chrono = { workspace = true }

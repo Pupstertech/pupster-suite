@@ -1,0 +1,24 @@
+[package]
+name = "pupster-slides-render"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Slides renderer: slides, layouts and masters to pixels (vello_cpu): fills, outlines, effects, pictures, text, tables, charts"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-slides-geom = { workspace = true }
+pupster-slides-color = { workspace = true }
+pupster-slides-model = { workspace = true }
+pupster-slides-fonts = { workspace = true }
+pupster-slides-text = { workspace = true }
+vello_cpu = { workspace = true }
+vello_common = { workspace = true }
+image = { workspace = true }
+log = { workspace = true }
+kurbo = { workspace = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+vello_cpu = { workspace = true, features = ["multithreading"] }

@@ -1,0 +1,22 @@
+[package]
+name = "pupster-vector-effects"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Vector live effects evaluated to geometry"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-vector-geom = { workspace = true }
+pupster-vector-three-d = { workspace = true }
+pupster-vector-doc = { workspace = true }
+pupster-vector-pathops = { workspace = true }
+pupster-vector-text = { workspace = true }
+pupster-vector-plugins = { workspace = true }
+kurbo = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+pupster-vector-color = { workspace = true }

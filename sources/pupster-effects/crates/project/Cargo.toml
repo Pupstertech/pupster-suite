@@ -1,0 +1,21 @@
+[package]
+name = "pupster-effects-project"
+description = "The Pupster Effects document: project items, compositions, layers and the After-Effects-style property tree"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-compat = { path = "../../../../compatibility" }
+
+pupster-effects-time = { workspace = true }
+pupster-effects-geom = { workspace = true }
+pupster-effects-color = { workspace = true }
+pupster-effects-keyframe = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }

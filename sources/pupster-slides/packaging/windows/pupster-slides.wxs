@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Pupster Slides MSI (WiX Toolset v5: `dotnet tool install -g wix`). Built by package.ps1:
+
+    wix build pupster-slides.wxs -arch x64 -d Version=1.2.3 -d BinDir=... -d IconPath=... -o out.msi
+
+  Per-machine install into Program Files, a Start Menu shortcut, `.pupster-slides` owned by
+  Pupster Slides, and Pupster Slides offered under "Open with" for .pptx/.potx/.ppsx (without taking over
+  the user's default app for them).
+
+  UpgradeCode is fixed for Pupster Slides forever (playbook §6); never change it.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+      Name="Pupster Slides"
+      Manufacturer="Te Manga Tuia Ltd"
+      Version="$(var.Version)"
+      UpgradeCode="6F9C69E7-7825-40D2-BF26-C274DA676425"
+      Scope="perMachine"
+      Compressed="yes"
+      Language="1033">
+    <SummaryInformation Description="Pupster Slides presentations and slide shows" Manufacturer="Te Manga Tuia Ltd" />
+    <!-- Same-version upgrades let successive pre-releases of one X.Y.Z replace each other
+         (MSI versions are numeric, so 1.2.3-rc.1 and 1.2.3-rc.2 are both 1.2.3). -->
+    <MajorUpgrade AllowSameVersionUpgrades="yes"
+        DowngradeErrorMessage="A newer version of Pupster Slides is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="Pupster SlidesIcon.ico" SourceFile="$(var.IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="Pupster SlidesIcon.ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://www.pupster.co.nz/" />
+    <Property Id="ARPURLUPDATEINFO" Value="https://www.pupster.co.nz/" />
+    <Property Id="ARPHELPLINK" Value="https://www.pupster.co.nz/contact" />
+
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="INSTALLFOLDER" Name="Pupster Slides" />
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <Feature Id="Main" Title="Pupster Slides" Level="1">
+      <ComponentGroupRef Id="Pupster SlidesFiles" />
+    </Feature>
+  </Package>
+
+  <Fragment>
+    <ComponentGroup Id="Pupster SlidesFiles" Directory="INSTALLFOLDER">
+      <Component Id="Pupster SlidesApp" Guid="D87EA444-41A4-4C19-922E-66D1A29461FF">
+        <File Id="Pupster SlidesExe" Source="$(var.BinDir)\pupster-slides.exe" KeyPath="yes">
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="Pupster Slides"
+              Description="Pupster Slides presentations and slide shows" WorkingDirectory="INSTALLFOLDER" Advertise="yes"
+              Icon="Pupster SlidesIcon.ico" IconIndex="0" />
+        </File>
+
+        <!-- .pupster-slides: Pupster Slides's own format. -->
+        <ProgId Id="Pupster Slides.Presentation" Description="Pupster Slides Presentation" Icon="Pupster SlidesExe" IconIndex="0">
+          <Extension Id="pupster-slides" ContentType="application/x-pupster-slides">
+            <Verb Id="open" Command="Open" TargetFile="Pupster SlidesExe" Argument="&quot;%1&quot;" />
+          </Extension>
+        </ProgId>
+
+        <!-- "Open with" for PowerPoint formats, without becoming the default. -->
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\pupster-slides.exe" Name="FriendlyAppName" Value="Pupster Slides" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\pupster-slides.exe\shell\open\command" Value="&quot;[#Pupster SlidesExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\pupster-slides.exe\SupportedTypes" Name=".pupster-slides" Value="" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\pupster-slides.exe\SupportedTypes" Name=".pptx" Value="" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\pupster-slides.exe\SupportedTypes" Name=".potx" Value="" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\pupster-slides.exe\SupportedTypes" Name=".ppsx" Value="" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.pptx\OpenWithProgids" Name="Pupster Slides.Presentation" Value="" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.potx\OpenWithProgids" Name="Pupster Slides.Presentation" Value="" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.ppsx\OpenWithProgids" Name="Pupster Slides.Presentation" Value="" Type="string" />
+
+        <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\pupster-slides.exe" Value="[#Pupster SlidesExe]" Type="string" />
+      </Component>
+
+      <Component Id="Pupster SlidesCli">
+        <File Id="Pupster SlidesCliExe" Source="$(var.BinDir)\pupster-slides-cli.exe" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+</Wix>

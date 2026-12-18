@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Pupster POS</title>
+  <link rel="icon" type="image/png" href="assets/pupster-pos.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><img src="assets/pupster-pos.png" width="42" height="42" alt="Pupster logo"><div><strong>Pupster POS</strong><small>Point of sale</small></div></div>
+    <span class="nav-label">WORKSPACE</span>
+    <nav aria-label="Main navigation">
+      <button class="nav active" data-page="sale"><span aria-hidden="true">▦</span> New sale</button>
+      <button class="nav" data-page="products"><span aria-hidden="true">▤</span> Products</button>
+      <button class="nav" data-page="tickets"><span aria-hidden="true">▧</span> Open tickets <span id="ticket-badge" class="badge">0</span></button>
+      <button class="nav" data-page="sales"><span aria-hidden="true">◷</span> Sales history</button>
+    </nav>
+    <div class="nav-bottom"><button class="nav" data-page="settings"><span aria-hidden="true">⚙</span> Settings</button><small>Part of Pupster Suite</small><span class="save-status" id="save-status">Opening your data…</span></div>
+  </aside>
+  <div class="app-shell">
+    <header class="topbar"><div><h1 id="page-title">New sale</h1><p id="business-name">Your point of sale</p></div><span id="catalog-summary" class="muted"></span><button class="primary" data-action="add-product">+ Add product</button></header>
+    <main id="main" aria-label="Point of sale"><div class="empty-state"><h2>Opening Pupster POS…</h2></div></main>
+  </div>
+  <div class="modal-backdrop" id="modal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><header><h2 id="modal-title"></h2><button class="icon-button" data-action="close-modal" aria-label="Close dialog">×</button></header><div class="modal-body" id="modal-body"></div><p id="form-error" role="alert" hidden></p></section></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <input id="file-picker" type="file" hidden>
+  <script src="model.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

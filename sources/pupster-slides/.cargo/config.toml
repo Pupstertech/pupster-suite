@@ -1,0 +1,7 @@
+# Local development builds embed the pupster-fonts checkout next to this repo when it exists
+# (build.rs warns and continues without it). CI and releases set PUPSTER_FONTS_DIR explicitly.
+[env]
+PUPSTER_FONTS_DIR = { value = "../pupster-fonts", relative = true }
+
+[alias]
+xtask = "run --package xtask --"

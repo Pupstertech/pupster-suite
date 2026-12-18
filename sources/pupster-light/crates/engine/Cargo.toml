@@ -1,0 +1,59 @@
+[package]
+name = "pupster-light-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Light engine: session, command registry, history, render jobs, view-models (L4)"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-light-geom = { workspace = true }
+pupster-light-color = { workspace = true }
+pupster-light-raster = { workspace = true }
+pupster-light-develop = { workspace = true }
+pupster-light-scenes = { workspace = true }
+pupster-light-pipeline = { workspace = true }
+pupster-light-gpu = { workspace = true }
+pupster-light-catalog = { workspace = true }
+web-time = { workspace = true }
+pupster-light-preview = { workspace = true }
+pupster-light-codecs = { workspace = true }
+pupster-light-raw = { workspace = true }
+pupster-light-denoise-core = { workspace = true }
+pupster-light-denoise = { workspace = true, optional = true }
+pupster-light-meta = { workspace = true }
+pupster-light-lensdb = { workspace = true }
+pupster-light-faces = { workspace = true }
+miniz_oxide = { workspace = true }
+pupster-light-merge = { workspace = true }
+pupster-light-geocode = { workspace = true }
+rayon = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+log = { workspace = true }
+ab_glyph = { workspace = true }
+# Apply the font’s vertical substitutions and origins to Japanese watermarks.
+harfrust = { version = "0.12", default-features = false, features = ["std"] }
+unicode-segmentation = "1.13"
+pupster-light-segment = { workspace = true, optional = true }
+
+# model downloads run natively only (the web build fetches no models)
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+pupster-light-fetch = { workspace = true }
+
+[features]
+# AI masks with SAM 3 (Object / Describe). Off for the web and CLI builds.
+sam = ["dep:pupster-light-segment"]
+denoise = ["dep:pupster-light-denoise", "pupster-light-denoise/runtime", "pupster-light-gpu/denoise"]
+rawnind-model = ["denoise", "pupster-light-denoise/rawnind-model", "pupster-light-denoise-core/rawnind-model"]
+
+[dev-dependencies]
+# HDR JPEG XL tests read the file's colour encoding
+jxl-oxide = { workspace = true }
+# Lossless synthetic HEIC files (the import test; decoded when the codecs' `heif` feature is on).
+pupster-light-heif = { workspace = true, features = ["testdata"] }
+libc = { workspace = true }
+pupster-light-tiff = { workspace = true }

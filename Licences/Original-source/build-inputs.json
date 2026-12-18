@@ -1,0 +1,11 @@
+{
+  "fonts": {
+    "repository": "https://github.com/storytold/craft-fonts.git",
+    "revision": "3d9ab3a132ed0eff457e424226a435a901da30d3"
+  },
+  "ocr_models": {
+    "manifest": "sources/pdfcraft/ATTRIBUTION.toml",
+    "command": "cargo xtask models DEST",
+    "verification": "SHA-256 checks implemented by the upstream model fetcher"
+  }
+}

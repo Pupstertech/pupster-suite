@@ -1,0 +1,8 @@
+asset:        favicon.png
+title:        Pupster Film web app icon (favicon and loading image), 128 px
+author:       Brandon Thomas (Pupster Film owner), for the Pupster Film project
+source:       original work (drawn by the owner in Pupster, then vectorised)
+license:      MIT OR Apache-2.0
+license-file: assets/app-icon/LICENSE.txt
+added:        2026-10-02 by Claude (agent) for Brandon Thomas
+notes:        Rendered from assets/app-icon/pupster-film.svg with resvg by packaging/icons.sh. Replaces the earlier hand-drawn favicon.svg.

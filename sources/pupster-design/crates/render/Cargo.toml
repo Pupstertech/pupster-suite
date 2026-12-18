@@ -1,0 +1,26 @@
+[package]
+name = "pupster-design-render"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Design renderer: spreads, pages, frames, composed text and images to pixels (vello_cpu)"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-design-geom = { workspace = true }
+pupster-design-color = { workspace = true }
+pupster-design-doc = { workspace = true }
+pupster-design-fonts = { workspace = true }
+pupster-design-compose = { workspace = true }
+vello_cpu = { workspace = true }
+vello_common = { workspace = true }
+image = { workspace = true }
+hayro = { workspace = true }
+pupster-design-images = { workspace = true }
+log = { workspace = true }
+serde = { workspace = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+vello_cpu = { workspace = true, features = ["multithreading"] }

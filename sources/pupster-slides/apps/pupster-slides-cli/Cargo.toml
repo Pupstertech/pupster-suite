@@ -1,0 +1,19 @@
+[package]
+name = "pupster-slides-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Slides on the command line: render, convert, run commands, inspect, and serve MCP"
+publish = false
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "pupster-slides-cli"
+path = "src/main.rs"
+
+[dependencies]
+pupster-slides-engine = { workspace = true }
+pupster-slides-mcp = { workspace = true }
+serde_json = { workspace = true }

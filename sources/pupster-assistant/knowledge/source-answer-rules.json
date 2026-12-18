@@ -1,0 +1,85 @@
+{
+  "status": "proposed-content-and-routing-contract; no live assistant or remote access installed",
+  "assistant_name": "Pupster Assistant",
+  "language": "Plain English; polite; calm; NZ spelling; no em dashes",
+  "engine": "Deterministic lookup and branching; no language model, generative answer, external AI API, model embeddings or automatic repair",
+  "sources": {
+    "suite_package": "Pupster-Workspace-Update-0.5.1-HQ-Local.zip",
+    "suite_version": "0.5.1",
+    "hq_version": "1.3.0",
+    "pos_version": "0.1.0",
+    "inspected_on_nz": "2026-10-16",
+    "evidence_limit": "Source package is a partial source update. Source-backed means supported by inspected code/docs; it does not certify the installed Mac build or every UI path. In conflicts prefer actual supplied code, then documented gaps, then README. OCR implementation was not available."
+  },
+  "opening_message": "Hi, I am Pupster Assistant. I use prepared information to answer questions and guide you through Pupster apps. Which app can I help you with?",
+  "identity_clarifier": "I am not quite the same as AI. I use a library of prepared answers and follow-up questions.",
+  "unmatched": "I do not have a confirmed answer for that yet. Tell me which app you are using and what you are trying to do.",
+  "repeated_failure": "I apologise I have not been able to help you today. I use prepared information and common fixes. Please report the problem to your Senior Admin so they can assist you.",
+  "low_confidence": "I found a few possible topics. Please choose the one that matches your problem.",
+  "matching_rules": [
+    "Resolve the app from explicit user words or the current chosen app; ask if ambiguous. Never silently change app scope.",
+    "Index canonical questions and alternate questions with local phrase/token lookup. Preserve numbers, file extensions, error codes and negations.",
+    "Use a small reviewed spelling/term dictionary. Never treat deleting, not deleting, exporting and failing to export as the same request.",
+    "Use explicit intent and context before fuzzy ranking. When top matches are close, show choices or ask a clarifying question.",
+    "Exact aliases do not bypass role, feature, version, publication or confidence gates.",
+    "Thresholds and typo tolerance need calibration against real question examples; no universal accuracy figure is promised.",
+    "Do not combine prepared fragments into a new technical claim. Return one approved answer with its approved steps.",
+    "A follow-up changes branch only after the user answers it. Remember completed steps within the conversation to avoid loops.",
+    "Unknown error codes use the unsupported-error fallback. Do not infer a diagnosis from a shared keyword.",
+    "Out-of-scope questions get an honest scope response. A fixed bank cannot answer every possible question or create fresh essays, advice or arbitrary code.",
+    "Production must serve only published, version-matched, implemented entries. All entries in this deliverable remain draft."
+  ],
+  "role_rules": {
+    "all": "General app instructions and internal problem reporting",
+    "senior-admin": "Company administration and authorisation of paid Pupster/network support",
+    "enforcement": "Actual permissions must be enforced by the support/backend system, not by chatbot wording, button visibility or a self-declared role. Staff cannot promote themselves through chat."
+  },
+  "support_rules": {
+    "currency": "NZD",
+    "hourly_rate": 200,
+    "network_authoriser": "Company Senior Admin",
+    "problem_report_starts_paid_work": false,
+    "assistant_chat_grants_access": false,
+    "support_scope": "Only approved enrolled computers and authorised network systems; one agent does not unlock an entire network",
+    "access_end": "Proposed temporary grant ends at job closure, expiry or revocation; enforcement needs implementation",
+    "undecided": [
+      "GST inclusion/exclusion",
+      "Billing increments",
+      "Minimum charge",
+      "Billing clock, pauses and investigation time",
+      "Travel/call-out charges",
+      "Support availability and response targets",
+      "Payment and refund terms",
+      "Record and session retention",
+      "Per-company ongoing management/support agreement"
+    ]
+  },
+  "problem_report_fields": [
+    "App and version if known",
+    "Problem in the user’s words",
+    "Exact error with secrets removed",
+    "What the user was trying to do",
+    "Steps already tried and outcomes",
+    "Time and affected device",
+    "One user or multiple users",
+    "Work impact",
+    "Optional reviewed screenshot",
+    "Permission to include troubleshooting conversation"
+  ],
+  "privacy_rules": [
+    "Do not ask for passwords, recovery codes, full payment details or unrelated private records",
+    "Do not automatically inspect files, record screens or transmit conversation history",
+    "Local chat history retention and explicit report handoff need implementation decisions",
+    "Keep company records and permissions separate",
+    "Use sample files only with permission and remove unnecessary personal information"
+  ],
+  "actions": "Content provides instructions only; it never authorises payment, connects an agent, sends a report or executes a command by itself.",
+  "maintenance": [
+    "Log unmatched topics only under an approved local retention policy",
+    "Review new answers against the exact installed version",
+    "Have a technical reviewer check feature claims and an editor check clarity",
+    "Test role/version gating and all diagnostic branches",
+    "Publish a signed/versioned local answer bundle only after checks",
+    "Retire stale answers without deleting support history needed for existing records"
+  ]
+}

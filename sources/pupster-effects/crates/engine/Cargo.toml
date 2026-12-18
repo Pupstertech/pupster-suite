@@ -1,0 +1,41 @@
+[package]
+name = "pupster-effects-engine"
+description = "The Pupster Effects engine: session, undo history, editor state and the command registry every frontend (UI, CLI, control channel, MCP) dispatches through"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-compat = { path = "../../../../compatibility" }
+
+pupster-effects-time = { workspace = true }
+pupster-effects-geom = { workspace = true }
+pupster-effects-color = { workspace = true }
+pupster-effects-keyframe = { workspace = true }
+pupster-effects-project = { workspace = true }
+pupster-effects-raster = { workspace = true }
+pupster-effects-path = { workspace = true }
+pupster-effects-text = { workspace = true }
+pupster-effects-effects = { workspace = true }
+pupster-effects-render = { workspace = true }
+pupster-effects-segment = { workspace = true }
+pupster-effects-track = { workspace = true }
+pupster-effects-model = { workspace = true }
+pupster-effects-lottie = { workspace = true }
+pupster-effects-interchange = { workspace = true }
+pupster-effects-psd = { workspace = true }
+kurbo = { workspace = true }
+pupster-effects-svg = { workspace = true }
+pupster-effects-pdf = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+log = { workspace = true }
+rayon = { workspace = true }
+image = { workspace = true }
+web-time = { workspace = true }
+exr = { workspace = true }

@@ -1,0 +1,19 @@
+[package]
+name = "pupster-design-images"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Design placed-graphic decoding: raster formats (PNG, JPEG, GIF, WebP, TIFF, BMP, PSD) and SVG"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-design-color = { workspace = true }
+pupster-design-fonts = { workspace = true }
+image = { workspace = true }
+tiff = { workspace = true }
+resvg = { workspace = true }
+
+[dev-dependencies]
+pupster-design-fonts = { workspace = true, features = ["testing"] }

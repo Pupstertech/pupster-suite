@@ -1,0 +1,15 @@
+[package]
+name = "pupster-cad-constraints"
+description = "Pupster CAD parametric solver: geometric and dimensional constraints (own damped Gauss-Newton solver), expressions"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-cad-geom = { workspace = true }
+pupster-cad-doc = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }

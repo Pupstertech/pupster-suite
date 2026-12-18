@@ -1,0 +1,16 @@
+[package]
+name = "pupster-light-color"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Light color (L0)"
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { workspace = true }
+pupster-light-geom = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }

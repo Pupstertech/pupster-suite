@@ -1,0 +1,38 @@
+[package]
+name = "pupster-writer-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Writer engine: session, selection, undo, the command registry (every action is a command), Word's command catalog, file I/O dispatch"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-compat = { path = "../../../../compatibility" }
+
+pupster-writer-geom = { workspace = true }
+pupster-writer-doc = { workspace = true }
+pupster-writer-fonts = { workspace = true }
+pupster-writer-layout = { workspace = true }
+pupster-writer-render = { workspace = true }
+pupster-writer-proof = { workspace = true }
+pupster-writer-docx = { workspace = true }
+pupster-writer-docbin = { workspace = true }
+pupster-writer-pdf = { workspace = true }
+pupster-writer-formats = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+log = { workspace = true }
+regex = { workspace = true }
+regex-automata = { workspace = true }
+image = { workspace = true }
+zeroize = { workspace = true }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+# The browser clock for `now_iso` (`SystemTime::now()` panics on wasm32).
+js-sys = "0.3"
+
+[dev-dependencies]
+zip = { workspace = true }

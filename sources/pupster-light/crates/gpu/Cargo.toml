@@ -1,0 +1,33 @@
+[package]
+name = "pupster-light-gpu"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Light GPU develop pipeline: wgpu compute (WGSL) twin of the CPU pipeline, which stays the reference (L3)"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-light-denoise = { workspace = true, optional = true }
+pupster-light-geom = { workspace = true }
+pupster-light-color = { workspace = true }
+pupster-light-raster = { workspace = true }
+pupster-light-develop = { workspace = true }
+pupster-light-pipeline = { workspace = true }
+log = { workspace = true }
+
+# Native only: Metal / Vulkan / DX12 through wgpu (pure Rust; the drivers are the system's).
+# The browser build keeps the CPU pipeline (WebGPU needs async device creation: see docs/gpu-pipeline.md).
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+wgpu = { workspace = true }
+pollster = { workspace = true }
+bytemuck = { workspace = true }
+
+[features]
+default = []
+denoise = ["dep:pupster-light-denoise", "pupster-light-denoise/runtime"]
+
+[dev-dependencies]
+pupster-light-scenes = { workspace = true }
+pupster-light-raw = { workspace = true }

@@ -1,0 +1,25 @@
+[package]
+name = "pupster-effects-interchange"
+description = "Premiere Pro interop through timeline interchange: Final Cut Pro 7 XML (xmeml), FCPXML, OpenTimelineIO and CMX 3600 EDL sequences to and from compositions (via pupster-film-interchange)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-effects-time = { workspace = true }
+pupster-effects-color = { workspace = true }
+pupster-effects-keyframe = { workspace = true }
+pupster-effects-project = { workspace = true }
+pupster-film-interchange = { workspace = true }
+pupster-film-project = { workspace = true }
+pupster-film-media = { workspace = true }
+pupster-film-time = { workspace = true }
+pupster-film-geom = { workspace = true }
+pupster-film-color = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }

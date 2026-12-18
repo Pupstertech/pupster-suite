@@ -1,0 +1,23 @@
+[package]
+name = "pupster-vector-testkit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Vector test helpers: fixtures, generators, render comparison, geometry assertions"
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-vector-geom = { workspace = true }
+pupster-vector-color = { workspace = true }
+pupster-vector-doc = { workspace = true }
+pupster-vector-engine = { workspace = true }
+pupster-vector-render = { workspace = true }
+pupster-vector-format = { workspace = true }
+pupster-vector-svg = { workspace = true }
+kurbo = { workspace = true }
+serde_json = { workspace = true }
+proptest = { workspace = true }
+image = { workspace = true }

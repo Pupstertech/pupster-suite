@@ -1,0 +1,53 @@
+[package]
+name = "pupster-photo-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# Real-file corpus tests (opt-in; `cargo xtask test-corpus`). Fail when the corpus is missing.
+corpus = []
+
+[dependencies]
+pupster-compat = { path = "../../../../compatibility" }
+
+pupster-photo-geom = { workspace = true }
+pupster-photo-color = { workspace = true }
+pupster-photo-cms = { workspace = true }
+pupster-photo-raster = { workspace = true }
+pupster-photo-doc = { workspace = true }
+pupster-photo-ops = { workspace = true }
+pupster-photo-compose = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+rayon = { workspace = true }
+pupster-photo-paint = { workspace = true }
+pupster-photo-algo = { workspace = true }
+pupster-photo-text = { workspace = true }
+pupster-photo-vector = { workspace = true }
+pupster-photo-io = { workspace = true }
+pupster-photo-psd = { workspace = true }
+pupster-photo-format = { workspace = true }
+pupster-photo-plugins = { workspace = true }
+blake3 = { version = "1.8", default-features = false, features = ["pure"] }
+pupster-photo-codecs = { workspace = true }
+flate2 = { workspace = true }
+# Photoshop `.kys` shortcut sets (`edit.keyboardShortcuts` `importKys`); already in the tree
+# through pupster-photo-ui-egui and usvg.
+roxmltree = "0.20"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+tempfile = "3"
+
+[dev-dependencies]
+pupster-photo-affinity = { workspace = true, features = ["synth"] }
+# Synthetic camera raw files for the open tests.
+pupster-photo-raw = { workspace = true, features = ["testgen"] }
+# WebAssembly text -> binary for plug-in test modules (Apache-2.0 WITH LLVM-exception).
+wat = "1.228"
+# Synthetic multi-part EXR fixtures for the parts-commands tests.
+exr = { version = "1.73", default-features = false }

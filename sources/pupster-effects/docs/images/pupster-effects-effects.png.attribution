@@ -1,0 +1,8 @@
+asset:        pupster-effects-effects.png
+title:        Pupster Effects effects
+author:       Pupster Effects contributors
+source:       original work (headless render of the Pupster Effects UI via crates/ui-egui/examples/snapshot.rs)
+license:      MIT OR Apache-2.0
+license-file:
+added:        2026-10-01 by Claude (agent) for Brandon Thomas
+notes:        Screenshot of Pupster Effects only, showing procedurally generated demo content from crates/engine/src/demo.rs and built-in effects. Pupster Effects effects: a CC Particle World particle burst with Glow on a black solid, with the Effect Controls panel listing its parameters.

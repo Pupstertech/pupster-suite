@@ -1,0 +1,14 @@
+[package]
+name = "pupster-slides-anim"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Slides slide show timing: animation sequences, per-shape animation state over time, and transition frame layouts"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-slides-model = { workspace = true }
+pupster-slides-geom = { workspace = true }
+serde = { workspace = true }

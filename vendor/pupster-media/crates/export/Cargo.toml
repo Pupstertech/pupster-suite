@@ -1,0 +1,37 @@
+[package]
+name = "pupster-film-export"
+description = "Export pipeline: parallel render → encode → mux, presets, progress/cancel"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-film-time = { workspace = true }
+pupster-film-frame = { workspace = true }
+pupster-film-color = { workspace = true }
+pupster-film-media = { workspace = true }
+pupster-film-project = { workspace = true }
+pupster-film-render = { workspace = true }
+pupster-film-audio-dsp = { workspace = true }
+pupster-film-geom = { workspace = true }
+pupster-film-text = { workspace = true }
+pupster-film-isobmff = { workspace = true }
+pupster-film-prores = { workspace = true }
+pupster-film-dnx = { workspace = true }
+pupster-film-mxf = { workspace = true }
+pupster-film-aac = { workspace = true }
+pupster-film-h264enc = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+rayon = { workspace = true }
+web-time = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "tiff", "bmp"] }
+
+[dev-dependencies]
+pupster-film-testkit = { workspace = true }
+pupster-film-codecs = { workspace = true }

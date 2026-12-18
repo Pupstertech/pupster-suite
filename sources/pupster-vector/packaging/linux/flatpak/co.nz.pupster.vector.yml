@@ -1,0 +1,58 @@
+# Flatpak manifest for Pupster Vector, ready for a Flathub submission.
+#
+# Flatpak builds run offline, so the crate sources must be vendored first. From the repo root:
+#
+#   curl -fsSLO https://raw.githubusercontent.com/flatpak/flatpak-builder-tools/master/cargo/flatpak-cargo-generator.py
+#   python3 flatpak-cargo-generator.py Cargo.lock -o packaging/linux/flatpak/cargo-sources.json
+#   flatpak-builder --user --install --force-clean build-flatpak packaging/linux/flatpak/co.nz.pupster.vector.yml
+#   flatpak run co.nz.pupster.vector
+#
+# For Flathub, replace the `dir` source with a `git` source pinned to a release tag and commit.
+# Release bundles (.flatpak on GitHub Releases) use co.nz.pupster.vector.bundle.yml instead.
+id: co.nz.pupster.vector
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: pupster-vector
+finish-args:
+  # Keep identical to co.nz.pupster.vector.bundle.yml (the release bundle); comments there.
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  # Open/Save dialogs use the file-chooser portal (rfd), and drag-and-drop uses the document
+  # portal, so broad filesystem access isn't needed. Pictures is granted for opening files by
+  # path from the command line.
+  - --filesystem=xdg-pictures
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+modules:
+  - name: pupster-vector
+    buildsystem: simple
+    build-options:
+      env:
+        CARGO_HOME: /run/build/pupster-vector/cargo
+        CARGO_NET_OFFLINE: 'true'
+    build-commands:
+      - cargo --offline build --release --locked -p pupster-vector
+      - install -Dm755 target/release/pupster-vector /app/bin/pupster-vector
+      - install -Dm644 packaging/linux/co.nz.pupster.vector.desktop /app/share/applications/co.nz.pupster.vector.desktop
+      - install -Dm644 packaging/linux/co.nz.pupster.vector.mime.xml /app/share/mime/packages/co.nz.pupster.vector.xml
+      - mkdir -p /app/share/icons && cp -R assets/app-icon/hicolor /app/share/icons/
+      - >-
+        version=$(awk '/^\[/{p=($0=="[workspace.package]");next} p&&$1=="version"{gsub(/[" ]/,"",$3);print $3;exit}' Cargo.toml);
+        install -d /app/share/metainfo;
+        sed -e "s/@VERSION@/$version/" -e "s/@DATE@/$(date -u +%Y-%m-%d)/"
+        packaging/linux/co.nz.pupster.vector.metainfo.xml.in > /app/share/metainfo/co.nz.pupster.vector.metainfo.xml
+    sources:
+      - type: dir
+        path: ../../..
+        skip:
+          - target
+          - dist
+          - corpus
+          - build-flatpak
+          - .flatpak-builder
+      - cargo-sources.json

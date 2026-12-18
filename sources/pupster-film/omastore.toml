@@ -1,0 +1,11 @@
+kind = "app"
+categories = ["AudioVideo", "Video", "AudioVideoEditing"]
+icon = "assets/app-icon/hicolor/256x256/apps/co.nz.pupster.film.png"
+
+[linux.x86_64]
+asset = "pupster-film-{version}-linux-x86_64.tar.gz"
+exec = "pupster-film-{version}-linux-x86_64/bin/pupster-film"
+
+[linux.aarch64]
+asset = "pupster-film-{version}-linux-aarch64.tar.gz"
+exec = "pupster-film-{version}-linux-aarch64/bin/pupster-film"

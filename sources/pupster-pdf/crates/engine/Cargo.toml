@@ -1,0 +1,49 @@
+[package]
+name = "pupster-pdf-engine"
+description = "Pupster PDF engine façade: session, documents, command/tool catalogue"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-compat = { path = "../../../../compatibility" }
+
+pupster-pdf-measure = { workspace = true }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "tiff"] }
+pupster-pdf-render = { workspace = true }
+pupster-pdf-cos = { workspace = true }
+pupster-pdf-organize = { workspace = true }
+pupster-pdf-annot = { workspace = true }
+pupster-pdf-forms = { workspace = true }
+pupster-pdf-xfa = { workspace = true }
+pupster-pdf-edit = { workspace = true }
+pupster-pdf-audit = { workspace = true }
+pupster-pdf-redact = { workspace = true }
+pupster-pdf-print = { workspace = true }
+pupster-pdf-xfdf = { workspace = true }
+pupster-pdf-sign = { workspace = true }
+pupster-pdf-optimize = { workspace = true }
+pupster-pdf-a11y = { workspace = true }
+pupster-pdf-ocr = { workspace = true }
+pupster-pdf-js = { workspace = true }
+pupster-pdf-compare = { workspace = true }
+pupster-pdf-preflight = { workspace = true }
+pupster-pdf-export = { workspace = true }
+pupster-pdf-fonts = { workspace = true }
+pupster-pdf-create = { workspace = true }
+pupster-pdf-model = { workspace = true }
+pupster-pdf-geom = { workspace = true }
+thiserror = { workspace = true }
+png = "0.18"
+# Already in the graph (url and idna through webbrowser, icu_properties through boa): they show
+# the host of a document's link the way the browser reads it (links::display_host).
+url = "2.5"
+idna = "1.1"
+icu_properties = "2.3"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+# Already in the graph through lopdf; used only for the local UTC offset ("today").
+chrono = { version = "0.4", default-features = false, features = ["clock"] }

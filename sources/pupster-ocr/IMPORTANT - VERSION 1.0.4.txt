@@ -1,0 +1,16 @@
+PUPSTER OCR STUDIO VERSION 1.0.4
+
+Version 1.0.4 fixes the document toolbar being cut off when the Document box is narrow.
+
+Install over an existing copy by running:
+
+    UPGRADE TO VERSION 1.0.4.command
+
+Changes:
+- Page and zoom controls now sit on their own toolbar row.
+- The toolbar automatically moves onto two rows when necessary.
+- Every button remains visible while the divider or application window is resized.
+- The toolbar returns to one row when enough room is available.
+- The approved 40% Document / 60% Extraction results layout remains unchanged.
+- Drag-and-drop remains intentionally removed.
+- Existing OCR models, saved options and previous result folders are retained.

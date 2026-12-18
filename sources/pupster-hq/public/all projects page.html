@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+
+<html class="" lang="en"><head><link href="./pupster-favicon.png?v=20260822" rel="icon" sizes="any" type="image/png"/><link href="./pupster-favicon.png?v=20260822" rel="shortcut icon" type="image/png"/><link href="./pupster-favicon.png?v=20260822" rel="apple-touch-icon"/>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+<title>All Projects — Pupster HQ</title>
+<!--     Fonts and icons     -->
+<link href="./all projects page_files/css" rel="stylesheet" type="text/css"/>
+<!-- Nucleo Icons -->
+
+
+<!-- Font Awesome Icons -->
+
+<!-- Material Icons -->
+<link href="./all projects page_files/css2" rel="stylesheet"/>
+<!-- CSS Files -->
+<link href="./all projects page_files/dashboard-theme.min.css" id="pagestyle" rel="stylesheet"/>
+<style>
+    #pupster-projects-board {
+      --projects-header-bg: #000000;
+      --projects-header-text: #ffffff;
+      --projects-accent: #000000;
+      --projects-page-bg: #f4f4f4;
+      min-height: 780px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--projects-page-bg);
+    }
+    #pupster-projects-board [hidden] { display: none !important; }
+    #pupster-projects-board .projects-overview,
+    #pupster-projects-board .project-module { overflow: hidden; padding: 0; }
+    #pupster-projects-board .projects-title-bar,
+    #pupster-projects-board .project-title-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 9px 12px;
+      color: var(--projects-header-text);
+      background: var(--projects-header-bg);
+    }
+    #pupster-projects-board .projects-title-bar > span,
+    #pupster-projects-board .project-title {
+      flex: 1;
+      min-width: 0;
+      font-weight: 700;
+    }
+    #pupster-projects-board .projects-cover {
+      min-height: 260px;
+      display: grid;
+      align-content: center;
+      padding: 32px;
+      color: #ffffff;
+      overflow: hidden;
+      background-color: #1b1b1b;
+      background-image: linear-gradient(90deg, rgb(0 0 0 / 70%), rgb(0 0 0 / 28%)), url("/pupster-cover.svg");
+      background-repeat: no-repeat;
+      background-position: 50% 50%;
+      background-size: cover;
+    }
+    #pupster-projects-board .projects-cover strong {
+      font-size: clamp(28px, 5vw, 44px);
+      line-height: 1.05;
+      text-shadow: 0 2px 8px rgb(0 0 0 / 72%);
+    }
+    #pupster-projects-board .projects-cover span {
+      margin-top: 7px;
+      color: rgb(255 255 255 / 86%);
+      font-size: 16px;
+      text-shadow: 0 2px 8px rgb(0 0 0 / 72%);
+    }
+    #pupster-projects-board .projects-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+    #pupster-projects-board .projects-columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      align-items: start;
+    }
+    #pupster-projects-board .projects-column {
+      min-width: 0;
+      min-height: 220px;
+      display: grid;
+      align-content: start;
+      gap: 12px;
+      padding: 2px;
+      border-radius: 10px;
+    }
+    #pupster-projects-board.editing .projects-column {
+      outline: 1px dashed rgb(0 0 0 / 20%);
+      outline-offset: 2px;
+    }
+    #pupster-projects-board .project-content {
+      min-height: 150px;
+      padding: 14px;
+      color: #202124;
+      background: #ffffff;
+      white-space: pre-wrap;
+    }
+    #pupster-projects-board .project-content[contenteditable="true"],
+    #pupster-projects-board .project-title[contenteditable="true"] {
+      outline: 2px solid var(--projects-accent);
+      outline-offset: -2px;
+      cursor: text;
+    }
+    #pupster-projects-board .project-title[contenteditable="true"] {
+      padding: 4px 6px;
+      color: #111111;
+      background: #ffffff;
+      border-radius: 4px;
+    }
+    #pupster-projects-board .project-title-bar .btn {
+      min-width: 34px;
+      min-height: 34px;
+      margin: 0;
+      padding: 5px;
+      color: var(--projects-header-text) !important;
+      border-color: rgb(255 255 255 / 55%);
+      background: transparent;
+    }
+    #pupster-projects-board .project-title-bar .btn:hover { background: rgb(255 255 255 / 15%); }
+    #pupster-projects-board .drag-handle {
+      display: none;
+      align-items: center;
+      color: var(--projects-header-text);
+      cursor: move;
+      user-select: none;
+    }
+    #pupster-projects-board.editing .drag-handle { display: inline-flex; }
+    #pupster-projects-board .project-module.is-selected {
+      outline: 2px solid var(--projects-accent);
+      outline-offset: 2px;
+    }
+    #pupster-projects-board .project-module.drop-target { opacity: .55; }
+    #pupster-projects-board .projects-status {
+      min-height: 24px;
+      padding-top: 12px;
+      color: #6b7280;
+    }
+    #pupster-projects-board .empty-column {
+      display: none;
+      min-height: 90px;
+      place-items: center;
+      border: 1px dashed rgb(0 0 0 / 22%);
+      border-radius: 10px;
+      color: #6b7280;
+      background: rgb(255 255 255 / 55%);
+    }
+    #pupster-projects-board.editing .projects-column:has(.project-module:last-of-type) .empty-column,
+    #pupster-projects-board.editing .projects-column > .empty-column { display: grid; }
+    @media (max-width: 900px) {
+      #pupster-projects-board .projects-columns { grid-template-columns: 1fr; }
+      #pupster-projects-board .projects-cover { min-height: 220px; padding: 24px; }
+    }
+      #pupster-projects-board .project-heading {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    #pupster-projects-board .project-heading .project-title {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    #pupster-projects-board .project-status-badge {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: #111111;
+      background: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    #pupster-projects-board .project-status-badge.status-current { background: #dff3e5; color: #24623a; }
+    #pupster-projects-board .project-status-badge.status-planning { background: #e8efff; color: #34578f; }
+    #pupster-projects-board .project-status-badge.status-on-hold { background: #fff1ce; color: #775810; }
+    #pupster-projects-board .project-status-badge.status-complete { background: #eceff2; color: #4f5963; }
+    #pupster-projects-board .project-status-badge.status-archived { background: #dedede; color: #505050; }
+    #pupster-projects-board .project-photo-wrap {
+      aspect-ratio: 16 / 7;
+      overflow: hidden;
+      background: #eceff2;
+    }
+    #pupster-projects-board .project-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+    #pupster-projects-board .project-content { min-height: 0; }
+    #pupster-projects-board .project-details {
+      min-height: 64px;
+      margin: 0;
+      color: #31363b;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+    #pupster-projects-board .project-attachments {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 14px;
+    }
+    #pupster-projects-board .project-attachment-chip {
+      max-width: 100%;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px;
+      border: 1px solid #dfe3e7;
+      border-radius: 8px;
+      color: #4e5964;
+      background: #f7f8f9;
+      font-size: 10px;
+    }
+    #pupster-projects-board .project-attachment-chip .material-symbols-rounded { font-size: 15px; }
+    #pupster-projects-board .project-attachment-chip > span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    #pupster-projects-board .project-card-footer {
+      min-height: 16px;
+      margin-top: 13px;
+      color: #8a9299;
+      font-size: 10px;
+    }
+    #pupster-projects-board .project-module.is-dragging { opacity: .35; }
+    #pupster-projects-board .project-module.drop-before { box-shadow: 0 -4px 0 var(--projects-accent), 0 5px 18px rgb(0 0 0 / 10%); }
+    #pupster-projects-board .project-module.drop-after { box-shadow: 0 4px 0 var(--projects-accent), 0 5px 18px rgb(0 0 0 / 10%); }
+    #pupster-projects-board .projects-column.column-drop-target {
+      background: rgb(0 0 0 / 4%);
+      outline: 2px dashed rgb(0 0 0 / 28%);
+      outline-offset: 2px;
+    }
+    #project-editor-modal .modal-dialog { max-width: 860px; }
+    #project-editor-modal .modal-content { border: 0; border-radius: 16px; overflow: hidden; }
+    #project-editor-modal .modal-header,
+    #project-editor-modal .modal-footer { padding: 18px 22px; }
+    #project-editor-modal .modal-body { padding: 22px; }
+    #project-editor-modal label { display: block; margin-bottom: 7px; color: #3f4851; font-size: 11px; font-weight: 800; }
+    #project-editor-modal .project-editor-section {
+      padding: 16px;
+      border: 1px solid #e4e7ea;
+      border-radius: 13px;
+      background: #fafbfc;
+    }
+    #project-editor-modal .project-photo-preview {
+      min-height: 170px;
+      display: grid;
+      place-items: center;
+      gap: 7px;
+      overflow: hidden;
+      border: 1px dashed #cfd5da;
+      border-radius: 12px;
+      color: #7b848d;
+      background: #ffffff;
+    }
+    #project-editor-modal .project-photo-preview.has-photo { display: block; border-style: solid; }
+    #project-editor-modal .project-photo-preview img { width: 100%; height: 210px; display: block; object-fit: cover; }
+    #project-editor-modal .project-file-list { display: grid; gap: 8px; margin-top: 11px; }
+    #project-editor-modal .project-file-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 11px;
+      border: 1px solid #e2e6e9;
+      border-radius: 10px;
+      background: #ffffff;
+    }
+    #project-editor-modal .project-file-row strong { display: block; max-width: 520px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+    #project-editor-modal .project-file-row small { display: block; margin-top: 2px; color: #8a9299; font-size: 10px; }
+    #project-editor-modal .project-files-empty { margin: 0; padding: 12px; color: #858d94; text-align: center; font-size: 11px; }
+    @media (max-width: 700px) {
+      #pupster-projects-board .project-heading { align-items: flex-start; flex-direction: column; gap: 5px; }
+      #pupster-projects-board .project-title-bar { align-items: flex-start; }
+      #project-editor-modal .modal-body { padding: 16px; }
+    }
+
+  </style>
+<!-- Anti-flicker snippet (recommended)  -->
+<link href="./pupster-hq-live.css" rel="stylesheet"/>
+</head>
+<body class="g-sidenav-show bg-gray-100">
+<aside id="sidenav-main" class="sidenav"><div id="sidenav-collapse-main"></div></aside>
+<div class="main-content position-relative bg-gray-100 max-height-vh-100 h-100">
+<!-- Navbar -->
+<nav class="navbar navbar-main navbar-expand-lg position-sticky mt-2 top-1 px-0 py-1 mx-3 shadow-none border-radius-lg z-index-sticky" data-scroll="true" id="navbarBlur">
+<div class="container-fluid py-1 px-2">
+<nav aria-label="breadcrumb">
+<ol class="breadcrumb bg-transparent mb-0 pb-0 pt-1 ps-2 me-sm-6 me-5">
+<li class="breadcrumb-item text-sm"><a class="text-dark opacity-5" href="./Analytics%20Page.html">Pages</a></li>
+<li aria-current="page" class="breadcrumb-item text-sm text-dark active font-weight-bold">All Projects</li>
+</ol>
+</nav>
+<div class="sidenav-toggler sidenav-toggler-inner d-xl-block d-none">
+<a class="nav-link text-body p-0" href="#">
+<div class="sidenav-toggler-inner">
+<i class="sidenav-toggler-line"></i>
+<i class="sidenav-toggler-line"></i>
+<i class="sidenav-toggler-line"></i>
+</div>
+</a>
+</div>
+<div class="collapse navbar-collapse mt-sm-0 mt-2 me-md-0 me-sm-4" id="navbar">
+<form action="" class="ms-md-auto pe-md-3 d-flex align-items-center" data-backend-action="global-search" id="global-search-form" method="get" role="search">
+<div class="input-group input-group-outline" style="min-width: 220px;">
+<input aria-label="Search Pupster HQ" autocomplete="off" class="form-control" id="global-search" name="query" placeholder="Search" type="search"/>
+</div>
+</form>
+<ul class="navbar-nav justify-content-end align-items-center">
+<li class="nav-item py-0 pe-2 d-flex align-items-center">
+<button aria-label="Themes" class="fixed-plugin-button-nav btn btn-outline-dark btn-sm mb-0 p-2 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;" title="Themes" type="button">
+<span aria-hidden="true" class="material-symbols-rounded" style="pointer-events:none; font-size: 28px; line-height: 1; font-weight: 600;">settings</span>
+</button>
+</li>
+<li class="nav-item dropdown py-0 pe-3">
+<button aria-expanded="false" aria-label="Notifications" class="btn btn-outline-dark btn-sm mb-0 p-2 d-flex align-items-center justify-content-center position-relative" data-bs-toggle="dropdown" id="notificationsDropdown" style="width: 48px; height: 48px;" type="button">
+<svg aria-hidden="true" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22">
+<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+<path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+</svg>
+<span aria-hidden="true" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-white small py-1 px-2 d-none" data-notification-count=""></span>
+</button>
+<ul aria-labelledby="notificationsDropdown" class="dropdown-menu dropdown-menu-end p-2 me-sm-n4" data-backend-resource="notifications" id="notifications-list">
+<li id="notifications-empty-state">
+<span class="dropdown-item-text text-center text-secondary text-sm py-2">No new notifications</span>
+</li>
+</ul>
+</li>
+<li class="nav-item d-xl-none ps-3 d-flex align-items-center">
+<a class="nav-link text-body p-0" href="#" id="iconNavbarSidenav">
+<div class="sidenav-toggler-inner">
+<i class="sidenav-toggler-line"></i>
+<i class="sidenav-toggler-line"></i>
+<i class="sidenav-toggler-line"></i>
+</div>
+</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- End Navbar -->
+<div class="container-fluid px-2 px-md-4 pb-4">
+<div id="pupster-projects-board">
+<section aria-labelledby="projects-page-heading" class="card projects-overview">
+<div class="projects-title-bar"><span>All Projects</span></div>
+<div class="projects-cover" id="projects-cover">
+<strong id="projects-page-heading">All Projects</strong>
+<span>Organise project boxes using the same layout system as staff profiles.</span>
+</div>
+</section>
+<div class="projects-controls">
+<label class="form-check form-switch mb-0">
+<input class="form-check-input" id="projects-edit-toggle" type="checkbox"/>
+<span class="form-check-label">Edit layout</span>
+</label>
+<button class="btn mb-0" id="projects-add" type="button">
+<span aria-hidden="true" class="material-symbols-rounded text-sm me-1">add</span>Add project
+          </button>
+</div>
+<div aria-label="Editable project boxes in three columns" class="projects-columns">
+<div class="projects-column" data-column="left"><div class="empty-column">Drop project here</div></div>
+<div class="projects-column" data-column="middle"><div class="empty-column">Drop project here</div></div>
+<div class="projects-column" data-column="right"><div class="empty-column">Drop project here</div></div>
+</div>
+<div aria-live="polite" class="projects-status" id="projects-status">Turn on Edit layout to change project titles, edit box content, add projects, delete projects or move boxes.</div>
+</div>
+<div aria-hidden="true" class="modal fade" id="project-editor-modal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <form class="modal-content" id="project-editor-form">
+      <div class="modal-header">
+        <div>
+          <h5 class="modal-title mb-1" id="project-editor-title">Add project</h5>
+          <p class="text-sm text-secondary mb-0">Create the project record shown across Team, Discover and Analytics.</p>
+        </div>
+        <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+      </div>
+      <div class="modal-body">
+        <input id="project-id" type="hidden"/>
+        <div class="row">
+          <div class="col-md-8 mb-3">
+            <label for="project-title">Project title</label>
+            <input autocomplete="off" class="form-control" id="project-title" maxlength="120" placeholder="Enter the project title" required type="text"/>
+          </div>
+          <div class="col-md-4 mb-3">
+            <label for="project-status">Status</label>
+            <select class="form-select" id="project-status">
+              <option>Current</option>
+              <option>Planning</option>
+              <option>On hold</option>
+              <option>Complete</option>
+              <option>Archived</option>
+            </select>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="project-details">Project details</label>
+          <textarea class="form-control" id="project-details" maxlength="4000" placeholder="Describe the project, its purpose, scope and current work" required rows="7"></textarea>
+        </div>
+        <div class="row g-3">
+          <div class="col-lg-5">
+            <section class="project-editor-section h-100">
+              <label for="project-photo-input">Project photo</label>
+              <div class="project-photo-preview" id="project-photo-preview"></div>
+              <div class="d-flex gap-2 mt-3">
+                <label class="btn btn-outline-dark btn-sm mb-0 flex-grow-1" for="project-photo-input">Choose photo</label>
+                <input accept="image/*" class="d-none" id="project-photo-input" type="file"/>
+                <button class="btn btn-light btn-sm mb-0" hidden id="project-photo-remove" type="button">Remove</button>
+              </div>
+            </section>
+          </div>
+          <div class="col-lg-7">
+            <section class="project-editor-section h-100">
+              <label for="project-attachment-input">Attachments</label>
+              <input class="form-control" id="project-attachment-input" multiple type="file"/>
+              <div aria-live="polite" class="project-file-list" id="project-attachment-list"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-light mb-0" data-bs-dismiss="modal" type="button">Cancel</button>
+        <button class="btn bg-gradient-dark mb-0" type="submit">Save project</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(() => {
+  const root = document.getElementById('pupster-projects-board');
+  const cover = document.getElementById('projects-cover');
+  const toggle = document.getElementById('projects-edit-toggle');
+  const addButton = document.getElementById('projects-add');
+  const status = document.getElementById('projects-status');
+  const columns = Array.from(root.querySelectorAll('.projects-column'));
+  const modalElement = document.getElementById('project-editor-modal');
+  const form = document.getElementById('project-editor-form');
+  const modalTitle = document.getElementById('project-editor-title');
+  const idField = document.getElementById('project-id');
+  const titleField = document.getElementById('project-title');
+  const statusField = document.getElementById('project-status');
+  const detailsField = document.getElementById('project-details');
+  const photoField = document.getElementById('project-photo-input');
+  const photoPreview = document.getElementById('project-photo-preview');
+  const removePhotoButton = document.getElementById('project-photo-remove');
+  const attachmentField = document.getElementById('project-attachment-input');
+  const attachmentList = document.getElementById('project-attachment-list');
+  const projectsStorageKey = 'pupsterHqProjectsV1';
+  const themeStorageKey = 'pupsterHqThemeV1';
+  const validColumns = ['left', 'middle', 'right'];
+  let projectRecords = [];
+  let dragged = null;
+  let photoDraft = '';
+  let attachmentDraft = [], pendingUploads=0;
+
+  const uid = (prefix) => `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  const nowIso = () => new Date().toISOString();
+  const projectModal = () => bootstrap.Modal.getOrCreateInstance(modalElement);
+  const getModules = () => Array.from(root.querySelectorAll('.project-module'));
+  const getColumn = (name) => root.querySelector(`[data-column="${name}"]`) || columns[0];
+  const projectById = (id) => projectRecords.find((project) => project.id === id);
+  const setStatus = (message) => { status.textContent = message; };
+
+  const normaliseAttachment = (file, index = 0) => ({
+    id: String(file?.id || uid(`attachment-${index}`)),
+    url: String(file?.url || ''),
+    name: String(file?.name || 'Attachment'),
+    type: String(file?.type || ''),
+    size: Number(file?.size) || 0,
+    addedAt: file?.addedAt || nowIso()
+  });
+
+  const normaliseProject = (project, index = 0) => ({
+    id: String(project?.id || uid(`project-${index}`)),
+    title: String(project?.title || 'Untitled project').trim() || 'Untitled project',
+    details: String(project?.details ?? project?.content ?? '').trim(),
+    photo: String(project?.photo || project?.image || ''),
+    attachments: Array.isArray(project?.attachments)
+      ? project.attachments.filter(Boolean).map(normaliseAttachment)
+      : [],
+    status: ['Current', 'Planning', 'On hold', 'Complete', 'Archived'].includes(project?.status)
+      ? project.status
+      : 'Current',
+    column: validColumns.includes(project?.column) ? project.column : validColumns[index % validColumns.length],
+    createdAt: project?.createdAt || nowIso(),
+    updatedAt: project?.updatedAt || project?.createdAt || nowIso()
+  });
+
+  const loadProjects = () => {
+    try {
+      const saved = JSON.parse(HQStore.getItem(projectsStorageKey) || 'null');
+      const rows = saved && Array.isArray(saved.projects) ? saved.projects : [];
+      return rows.filter((project) => project && typeof project === 'object').map(normaliseProject);
+    } catch (error) {
+      return [];
+    }
+  };
+
+  const captureOrder = () => columns.flatMap((column) =>
+    Array.from(column.querySelectorAll('.project-module')).map((module) => {
+      const project = projectById(module.dataset.projectId);
+      return project ? { ...project, column: column.dataset.column } : null;
+    }).filter(Boolean)
+  );
+
+  const persistProjects = () => {
+    projectRecords = captureOrder();
+    try {
+      HQStore.setItem(projectsStorageKey, JSON.stringify({ projects: projectRecords }));
+      window.dispatchEvent(new CustomEvent('pupsterhq:datachange', { detail: { key: projectsStorageKey } }));
+    } catch (error) {
+      setStatus('The project changes could not be saved in this browser. Try a smaller project photo.');
+    }
+  };
+
+  const sizeLabel = (bytes) => {
+    const value = Number(bytes) || 0;
+    if (value < 1024) return `${value} B`;
+    if (value < 1024 * 1024) return `${Math.round(value / 1024)} KB`;
+    return `${(value / (1024 * 1024)).toFixed(1)} MB`;
+  };
+
+  const formatUpdated = (value) => {
+    const date = value ? new Date(value) : null;
+    if (!date || Number.isNaN(date.getTime())) return '';
+    return new Intl.DateTimeFormat('en-NZ', { day: 'numeric', month: 'short', year: 'numeric' }).format(date);
+  };
+
+  const setEditMode = (enabled) => {
+    root.classList.toggle('editing', enabled);
+    getModules().forEach((module) => {
+      module.draggable = Boolean(enabled);
+      const removeButton = module.querySelector('.project-delete');
+      if (removeButton) removeButton.hidden = !enabled;
+    });
+    setStatus(enabled
+      ? 'Edit layout is on. Drag a project by its move handle into any column; projects already in that column will move down.'
+      : 'Project details can be edited at any time. Turn on Edit layout to move or delete project boxes.');
+  };
+
+  const makeIconButton = (className, label, icon, text = '') => {
+    const button = document.createElement('button');
+    button.className = `btn ${className}`;
+    button.type = 'button';
+    button.setAttribute('aria-label', label);
+    button.title = label;
+    button.innerHTML = `<span class="material-symbols-rounded text-sm" aria-hidden="true">${icon}</span>${text ? `<span class="ms-1">${text}</span>` : ''}`;
+    return button;
+  };
+
+  const createStatusBadge = (value) => {
+    const badge = document.createElement('span');
+    badge.className = `project-status-badge status-${String(value).toLowerCase().replaceAll(' ', '-')}`;
+    badge.textContent = value;
+    return badge;
+  };
+
+  const createProjectModule = (project) => {
+    const module = document.createElement('section');
+    module.className = 'card project-module';
+    module.dataset.projectId = project.id;
+    module.draggable = Boolean(toggle.checked);
+
+    const titleBar = document.createElement('div');
+    titleBar.className = 'project-title-bar';
+
+    const handle = document.createElement('span');
+    handle.className = 'drag-handle';
+    handle.setAttribute('aria-label', 'Move project');
+    handle.title = 'Move project';
+    handle.innerHTML = '<span class="material-symbols-rounded" aria-hidden="true">drag_indicator</span>';
+
+    const heading = document.createElement('div');
+    heading.className = 'project-heading';
+    const title = document.createElement('strong');
+    title.className = 'project-title';
+    title.textContent = project.title;
+    heading.append(title, createStatusBadge(project.status));
+
+    const edit = makeIconButton('project-edit', 'Edit project', 'edit', 'Edit');
+    const remove = makeIconButton('project-delete', 'Delete project', 'delete');
+    remove.hidden = !toggle.checked;
+    titleBar.append(handle, heading, edit, remove);
+    module.appendChild(titleBar);
+
+    if (project.photo) {
+      const photoWrap = document.createElement('div');
+      photoWrap.className = 'project-photo-wrap';
+      const image = document.createElement('img');
+      image.src = project.photo;
+      image.alt = `${project.title} project image`;
+      photoWrap.appendChild(image);
+      module.appendChild(photoWrap);
+    }
+
+    const body = document.createElement('div');
+    body.className = 'project-content';
+    const details = document.createElement('p');
+    details.className = 'project-details';
+    details.textContent = project.details || 'No project details added yet.';
+    body.appendChild(details);
+
+    if (project.attachments.length) {
+      const attachments = document.createElement('div');
+      attachments.className = 'project-attachments';
+      project.attachments.forEach((attachment) => {
+        const item = document.createElement(attachment.url?'a':'span');if(attachment.url){item.href=attachment.url;item.target='_blank';item.rel='noopener';}
+        item.className = 'project-attachment-chip';
+        item.title = `${attachment.name}${attachment.size ? ` · ${sizeLabel(attachment.size)}` : ''}`;
+        const icon = document.createElement('span');
+        icon.className = 'material-symbols-rounded';
+        icon.setAttribute('aria-hidden', 'true');
+        icon.textContent = 'attach_file';
+        const name = document.createElement('span');
+        name.textContent = attachment.name;
+        item.append(icon, name);
+        attachments.appendChild(item);
+      });
+      body.appendChild(attachments);
+    }
+
+    const footer = document.createElement('div');
+    footer.className = 'project-card-footer';
+    const updated = formatUpdated(project.updatedAt);
+    footer.textContent = updated ? `Updated ${updated}` : '';
+    body.appendChild(footer);
+    module.appendChild(body);
+
+    edit.addEventListener('click', (event) => {
+      event.stopPropagation();
+      openProjectEditor(project.id);
+    });
+
+    remove.addEventListener('click', (event) => {
+      event.stopPropagation();
+      if (!toggle.checked || !window.confirm(`Delete “${project.title}”?`)) return;
+      projectRecords = projectRecords.filter((record) => record.id !== project.id);
+      module.remove();
+      persistProjects();
+      setStatus('The project was deleted.');
+    });
+
+    module.addEventListener('click', (event) => {
+      if (event.target.closest('button')) return;
+      getModules().forEach((item) => item.classList.remove('is-selected'));
+      module.classList.add('is-selected');
+      setStatus(toggle.checked
+        ? 'Drag this project by the move handle, or select Edit to update its information.'
+        : 'Select Edit to update this project.');
+    });
+
+    module.addEventListener('pointerdown', (event) => {
+      module.dataset.dragArmed = event.target.closest('.drag-handle') ? 'true' : 'false';
+    });
+
+    module.addEventListener('dragstart', (event) => {
+      if (!toggle.checked || module.dataset.dragArmed !== 'true') {
+        event.preventDefault();
+        return;
+      }
+      dragged = module;
+      module.classList.add('is-dragging');
+      event.dataTransfer.effectAllowed = 'move';
+      event.dataTransfer.setData('text/plain', project.id);
+    });
+
+    module.addEventListener('dragend', () => {
+      getModules().forEach((item) => item.classList.remove('drop-before', 'drop-after', 'is-dragging'));
+      columns.forEach((column) => column.classList.remove('column-drop-target'));
+      module.dataset.dragArmed = 'false';
+      dragged = null;
+      persistProjects();
+      setStatus('The project position was saved.');
+    });
+
+    module.addEventListener('dragover', (event) => {
+      if (!dragged || dragged === module) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const rect = module.getBoundingClientRect();
+      const before = event.clientY < rect.top + rect.height / 2;
+      module.classList.toggle('drop-before', before);
+      module.classList.toggle('drop-after', !before);
+      module.dataset.dropPosition = before ? 'before' : 'after';
+    });
+
+    module.addEventListener('dragleave', () => {
+      module.classList.remove('drop-before', 'drop-after');
+    });
+
+    module.addEventListener('drop', (event) => {
+      if (!dragged || dragged === module) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const position = module.dataset.dropPosition || 'before';
+      if (position === 'after') {
+        const next = module.nextElementSibling;
+        module.parentElement.insertBefore(dragged, next?.classList.contains('empty-column') ? next : next);
+      } else {
+        module.parentElement.insertBefore(dragged, module);
+      }
+      module.classList.remove('drop-before', 'drop-after');
+      persistProjects();
+    });
+
+    return module;
+  };
+
+  const renderProjects = () => {
+    columns.forEach((column) => {
+      Array.from(column.querySelectorAll('.project-module')).forEach((module) => module.remove());
+    });
+    projectRecords.forEach((project) => {
+      const column = getColumn(project.column);
+      column.insertBefore(createProjectModule(project), column.querySelector('.empty-column'));
+    });
+    setEditMode(toggle.checked);
+  };
+
+  const shortestColumnName = () => columns
+    .map((column) => ({ name: column.dataset.column, count: column.querySelectorAll('.project-module').length }))
+    .sort((a, b) => a.count - b.count)[0].name;
+
+  const renderPhotoPreview = () => {
+    photoPreview.innerHTML = '';
+    photoPreview.classList.toggle('has-photo', Boolean(photoDraft));
+    removePhotoButton.hidden = !photoDraft;
+    if (photoDraft) {
+      const image = document.createElement('img');
+      image.src = photoDraft;
+      image.alt = 'Selected project image';
+      photoPreview.appendChild(image);
+    } else {
+      const icon = document.createElement('span');
+      icon.className = 'material-symbols-rounded';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.textContent = 'image';
+      const text = document.createElement('span');
+      text.textContent = 'No project image selected';
+      photoPreview.append(icon, text);
+    }
+  };
+
+  const renderAttachmentDraft = () => {
+    attachmentList.innerHTML = '';
+    if (!attachmentDraft.length) {
+      const empty = document.createElement('p');
+      empty.className = 'project-files-empty';
+      empty.textContent = 'No attachments selected.';
+      attachmentList.appendChild(empty);
+      return;
+    }
+    attachmentDraft.forEach((attachment) => {
+      const row = document.createElement('div');
+      row.className = 'project-file-row';
+      const details = document.createElement('div');
+      const name = document.createElement('strong');
+      name.textContent = attachment.name;
+      const meta = document.createElement('small');
+      meta.textContent = attachment.size ? sizeLabel(attachment.size) : 'Attachment';
+      details.append(name, meta);
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'btn btn-outline-dark btn-sm mb-0';
+      remove.textContent = 'Remove';
+      remove.addEventListener('click', () => {
+        attachmentDraft = attachmentDraft.filter((item) => item.id !== attachment.id);
+        renderAttachmentDraft();
+      });
+      row.append(details, remove);
+      attachmentList.appendChild(row);
+    });
+  };
+
+  const imageFileToDataUrl = (file) => new Promise((resolve, reject) => {
+    if (!file || !String(file.type).startsWith('image/')) {
+      reject(new Error('Choose an image file.'));
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      reject(new Error('Choose an image smaller than 10 MB.'));
+      return;
+    }
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('The image could not be read.'));
+    reader.onload = () => {
+      const image = new Image();
+      image.onerror = () => reject(new Error('The image could not be opened.'));
+      image.onload = () => {
+        const maxWidth = 1600;
+        const maxHeight = 1000;
+        const scale = Math.min(1, maxWidth / image.width, maxHeight / image.height);
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(image.width * scale));
+        canvas.height = Math.max(1, Math.round(image.height * scale));
+        const context = canvas.getContext('2d');
+        context.fillStyle = '#ffffff';
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', 0.84));
+      };
+      image.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  const openProjectEditor = (id = '') => {
+    const project = id ? projectById(id) : null;
+    form.reset();
+    idField.value = project?.id || '';
+    titleField.value = project?.title || '';
+    statusField.value = project?.status || 'Current';
+    detailsField.value = project?.details || '';
+    photoDraft = project?.photo || '';
+    attachmentDraft = (project?.attachments || []).map((item) => ({ ...item }));
+    modalTitle.textContent = project ? 'Edit project' : 'Add project';
+    renderPhotoPreview();
+    renderAttachmentDraft();
+    projectModal().show();
+    modalElement.addEventListener('shown.bs.modal', () => titleField.focus(), { once: true });
+  };
+
+  photoField.addEventListener('change', async () => {
+    const file = photoField.files?.[0];
+    if (!file) return;
+    pendingUploads++;try {
+      photoDraft = (await window.HQ_uploadFile(file,'project')).url;
+      renderPhotoPreview();
+      setStatus('The project image is ready to save.');
+    } catch (error) {
+      photoField.value = '';
+      setStatus(error.message || 'The project image could not be added.');
+    }finally{pendingUploads--;}
+  });
+
+  removePhotoButton.addEventListener('click', () => {
+    photoDraft = '';
+    photoField.value = '';
+    renderPhotoPreview();
+  });
+
+  attachmentField.addEventListener('change',async()=>{const files=Array.from(attachmentField.files||[]);attachmentField.value='';pendingUploads++;try{for(const file of files){if(!attachmentDraft.some(item=>item.name===file.name&&item.size===file.size))attachmentDraft.push(normaliseAttachment(await window.HQ_uploadFile(file,'project')));}renderAttachmentDraft();}catch(error){setStatus(error.message);}finally{pendingUploads--;}});
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if(pendingUploads){setStatus('Wait for the file upload to finish.');return;}if (!form.reportValidity()) return;
+    const existing = projectById(idField.value);
+    const project = normaliseProject({
+      ...(existing || {}),
+      id: existing?.id || uid('project'),
+      title: titleField.value.trim(),
+      status: statusField.value,
+      details: detailsField.value.trim(),
+      photo: photoDraft,
+      attachments: attachmentDraft,
+      column: existing?.column || shortestColumnName(),
+      createdAt: existing?.createdAt || nowIso(),
+      updatedAt: nowIso()
+    });
+    if (existing) {
+      projectRecords = projectRecords.map((record) => record.id === project.id ? project : record);
+    } else {
+      projectRecords.push(project);
+    }
+    renderProjects();
+    persistProjects();
+    projectModal().hide();
+    setStatus(existing ? 'The project details were updated.' : 'The project was added.');
+  });
+
+  columns.forEach((column) => {
+    column.addEventListener('dragenter', (event) => {
+      if (!dragged) return;
+      event.preventDefault();
+      column.classList.add('column-drop-target');
+    });
+    column.addEventListener('dragover', (event) => {
+      if (!dragged) return;
+      event.preventDefault();
+    });
+    column.addEventListener('dragleave', (event) => {
+      if (!column.contains(event.relatedTarget)) column.classList.remove('column-drop-target');
+    });
+    column.addEventListener('drop', (event) => {
+      if (!dragged || event.target.closest('.project-module')) return;
+      event.preventDefault();
+      column.classList.remove('column-drop-target');
+      column.insertBefore(dragged, column.querySelector('.empty-column'));
+      persistProjects();
+      setStatus('The project was moved to this column and saved.');
+    });
+  });
+
+  addButton.addEventListener('click', () => openProjectEditor());
+  toggle.addEventListener('change', () => setEditMode(toggle.checked));
+
+  const applyTheme = () => {
+    const defaults = {
+      coverImage: '/pupster-cover.svg',
+      coverX: 50,
+      coverY: 50,
+      coverZoom: 100,
+      headerBg: '#000000',
+      headerText: '#ffffff',
+      accent: '#000000',
+      pageBg: '#f4f4f4'
+    };
+    let theme = { ...defaults };
+    try {
+      const saved = JSON.parse(HQStore.getItem(themeStorageKey) || 'null');
+      if (saved && typeof saved === 'object') theme = { ...defaults, ...saved };
+    } catch (error) {
+      theme = { ...defaults };
+    }
+    const safeImage = String(theme.coverImage || defaults.coverImage).replaceAll('"', '');
+    root.style.setProperty('--projects-header-bg', theme.headerBg);
+    root.style.setProperty('--projects-header-text', theme.headerText);
+    root.style.setProperty('--projects-accent', theme.accent);
+    root.style.setProperty('--projects-page-bg', theme.pageBg);
+    cover.style.backgroundImage = `linear-gradient(90deg, rgb(0 0 0 / 70%), rgb(0 0 0 / 28%)), url("${safeImage}")`;
+    cover.style.backgroundPosition = `${Number(theme.coverX) || 50}% ${Number(theme.coverY) || 50}%`;
+    cover.style.backgroundSize = Number(theme.coverZoom) === 100 ? 'cover' : `${Number(theme.coverZoom) || 100}% auto`;
+  };
+
+  window.addEventListener('storage', (event) => {
+    if (event.key === themeStorageKey) applyTheme();
+  });
+
+  window.addEventListener('pupsterhq:datachange', (event) => { if(event.detail?.phase==='optimistic')return;if(event.detail?.key===projectsStorageKey){projectRecords=loadProjects();renderProjects();}if(event.detail?.key===themeStorageKey)applyTheme();});
+  projectRecords = loadProjects();
+  renderProjects();
+  applyTheme();
+  if(new URLSearchParams(location.search).get('create')==='1'){window.addEventListener('load',()=>{openProjectEditor();history.replaceState(null,'',location.pathname);},{once:true});}
+})();
+
+</script>
+<footer class="footer py-4">
+<div class="container-fluid">
+<div class="row align-items-center justify-content-lg-between">
+<div class="col-lg-6 mb-lg-0 mb-4">
+<div class="copyright text-center text-sm text-muted text-lg-start">© <span data-hq-year=""></span> Pupster HQ</div></div>
+</div>
+</div>
+</footer>
+</div>
+</div>
+<div class="fixed-plugin">
+<div class="card shadow-lg">
+<div class="card-header pb-0 pt-3">
+<div class="float-start">
+<h5 class="mt-3 mb-0">Themes</h5>
+<p>Choose the Pupster HQ appearance.</p>
+</div>
+<div class="float-end mt-4">
+<button class="btn btn-link text-dark p-0 fixed-plugin-close-button">
+<i class="material-symbols-rounded">clear</i>
+</button>
+</div>
+<!-- End Toggle Button -->
+</div>
+<hr class="horizontal dark my-1"/>
+<div class="card-body pt-sm-3 pt-0">
+<!-- Sidebar Backgrounds -->
+<div>
+<h6 class="mb-0">Menu Colours</h6>
+</div>
+<a class="switch-trigger background-color" href="javascript:void(0)">
+<div class="badge-colors my-2 text-start">
+<span class="badge filter bg-gradient-primary" data-color="primary" onclick="sidebarColor(this)"></span>
+<span class="badge filter bg-gradient-dark active" data-color="dark" onclick="sidebarColor(this)"></span>
+<span class="badge filter bg-gradient-info" data-color="info" onclick="sidebarColor(this)"></span>
+<span class="badge filter bg-gradient-success" data-color="success" onclick="sidebarColor(this)"></span>
+<span class="badge filter bg-gradient-warning" data-color="warning" onclick="sidebarColor(this)"></span>
+<span class="badge filter bg-gradient-danger" data-color="danger" onclick="sidebarColor(this)"></span>
+</div>
+</a>
+<!-- Sidenav Type -->
+<div class="mt-3">
+<h6 class="mb-0">Menu Style</h6>
+<p class="text-sm">Choose how the side menu appears.</p>
+</div>
+<div class="d-flex">
+<button class="btn bg-gradient-dark px-3 mb-2" data-class="bg-gradient-dark" onclick="sidebarType(this)">Dark</button>
+<button class="btn bg-gradient-dark px-3 mb-2 ms-2" data-class="bg-transparent" onclick="sidebarType(this)">Transparent</button>
+<button class="btn bg-gradient-dark px-3 mb-2 active ms-2" data-class="bg-white" onclick="sidebarType(this)">White</button>
+</div>
+<p class="text-sm d-xl-none d-block mt-2">Menu style changes are available on larger screens.</p>
+<!-- Navbar Fixed -->
+<div class="mt-3 d-flex">
+<h6 class="mb-0">Keep Top Bar Visible</h6>
+<div class="form-check form-switch ps-0 ms-auto my-auto">
+<input class="form-check-input mt-1 ms-auto" id="navbarFixed" onclick="navbarFixed(this)" type="checkbox"/>
+</div>
+</div>
+<hr class="horizontal dark my-3"/>
+<div class="mt-2 d-flex">
+<h6 class="mb-0">Compact Side Menu</h6>
+<div class="form-check form-switch ps-0 ms-auto my-auto">
+<input class="form-check-input mt-1 ms-auto" id="navbarMinimize" onclick="navbarMinimize(this)" type="checkbox"/>
+</div>
+</div>
+<hr class="horizontal dark my-3"/>
+<div class="mt-2 d-flex">
+<h6 class="mb-0">Light / Dark Mode</h6>
+<div class="form-check form-switch ps-0 ms-auto my-auto">
+<input class="form-check-input mt-1 ms-auto" id="dark-version" onclick="darkMode(this)" type="checkbox"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!--   Core JS Files   -->
+<script src="./all projects page_files/popper.min.js"></script>
+<script src="./all projects page_files/bootstrap.min.js"></script>
+<script src="./all projects page_files/perfect-scrollbar.min.js"></script>
+<script src="./all projects page_files/smooth-scrollbar.min.js"></script>
+<!-- Kanban scripts -->
+<script src="./all projects page_files/dragula.min.js"></script>
+<script src="./all projects page_files/jkanban.min.js"></script>
+<script>
+    var win = navigator.platform.indexOf('Win') > -1;
+    if (win && document.querySelector('#sidenav-scrollbar')) {
+      var options = {
+        damping: '0.5'
+      }
+      Scrollbar.init(document.querySelector('#sidenav-scrollbar'), options);
+    }
+  </script>
+<!-- Github buttons -->
+<script src="./all projects page_files/dashboard-theme.min.js"></script>
+<script src="./pupster-hq-data.js"></script>
+  
+<script src="./pupster-hq-front-end.js"></script>
+<script src="/hq-legacy.js"></script></body></html>

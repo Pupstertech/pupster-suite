@@ -1,0 +1,38 @@
+[package]
+name = "pupster-light-ui-egui"
+version.workspace = true
+edition.workspace = true
+rust-version = "1.95"
+license.workspace = true
+description = "Pupster Light egui frontend (Lightroom-style UI); swappable — nothing below depends on it (L5)"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-ui = { workspace = true }
+pupster-light-geom = { workspace = true }
+pupster-light-meta = { workspace = true }
+pupster-light-color = { workspace = true }
+pupster-light-raster = { workspace = true }
+pupster-light-develop = { workspace = true }
+pupster-light-pipeline = { workspace = true }
+pupster-light-catalog = { workspace = true }
+web-time = { workspace = true }
+pupster-light-engine = { workspace = true }
+pupster-light-preview = { workspace = true }
+egui = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }
+
+[dev-dependencies]
+egui_kittest = { workspace = true, features = ["wgpu", "snapshot"] }
+pupster-light-denoise = { workspace = true, features = ["runtime"] }
+pupster-light-codecs = { workspace = true }
+pupster-light-faces = { workspace = true }
+pupster-light-merge = { workspace = true }
+
+[build-dependencies]
+serde_json = { workspace = true }
+toml = "1"

@@ -1,0 +1,152 @@
+name: Windows Release Build & SignPath Signing
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_id:
+        description: "App ID from products.json, or 'all' to build all native Windows apps"
+        required: true
+        default: "all"
+      release_version:
+        description: "Release version label"
+        required: true
+        default: "0.7.0"
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  prepare-matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set-matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: set-matrix
+        shell: python
+        run: |
+          import json, os
+          products = json.loads(open("products.json").read())
+          selected = "${{ github.event.inputs.app_id || 'all' }}".strip()
+          if selected and selected != "all":
+              items = [p for p in products if p["id"] == selected]
+          else:
+              items = products
+          matrix = {"include": [{"id": p["id"], "name": p["name"], "version": p["version"], "folder": p["folder"]} for p in items]}
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write("matrix=" + json.dumps(matrix) + "\n")
+
+  build-windows-native:
+    needs: prepare-matrix
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.prepare-matrix.outputs.matrix) }}
+    steps:
+      - name: Checkout Pupster Suite source
+        uses: actions/checkout@v4
+
+      - name: Install Rust 1.95.0 toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.95.0"
+          targets: x86_64-pc-windows-msvc
+
+      - name: Cache Cargo registry & target
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: sources/${{ matrix.folder }} -> build-cache
+          key: win-${{ matrix.id }}
+
+      - name: Build ${{ matrix.name }} for Windows x86_64
+        shell: pwsh
+        run: |
+          py -3 build.py --only "${{ matrix.id }}" --skip-preflight
+
+      - name: Package ${{ matrix.id }} Windows release zip
+        shell: pwsh
+        run: |
+          $stage = "dist/pupster-v0.7-windows/Pupster Suite"
+          New-Item -ItemType Directory -Force -Path "release-artifacts" | Out-Null
+          if ("${{ matrix.id }}" -eq "pupster-launcher") {
+            $zipName = "pupster-launcher-${{ matrix.version }}-windows-x86_64-portable.zip"
+            Compress-Archive -Path "$stage/Pupster Launcher.exe", "$stage/Licences" -DestinationPath "release-artifacts/$zipName" -Force
+          } else {
+            $zipName = "${{ matrix.id }}-${{ matrix.version }}-windows-x86_64.zip"
+            Compress-Archive -Path "$stage/Apps/${{ matrix.name }}" -DestinationPath "release-artifacts/$zipName" -Force
+          }
+
+      - name: Upload unsigned Windows build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: win-${{ matrix.id }}
+          path: release-artifacts/*.zip
+          retention-days: 14
+
+  build-windows-runner:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.95.0"
+          targets: x86_64-pc-windows-msvc
+      - name: Build pupster-runner.exe
+        working-directory: sources/pupster-runner
+        run: cargo +1.95.0 build --release --locked --target x86_64-pc-windows-msvc
+      - name: Upload pupster-runner artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: win-pupster-runner
+          path: sources/pupster-runner/target/x86_64-pc-windows-msvc/release/pupster-runner.exe
+          retention-days: 14
+
+  sign-and-publish:
+    needs: [build-windows-native, build-windows-runner]
+    runs-on: windows-latest
+    steps:
+      - name: Download all Windows build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: unsigned-artifacts
+          merge-multiple: true
+
+      - name: Bundle artifacts for SignPath Foundation signing
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "signed-output" | Out-Null
+          Compress-Archive -Path "unsigned-artifacts/*" -DestinationPath "pupster-windows-unsigned-bundle.zip" -Force
+
+      - name: Submit to SignPath Foundation (runs automatically once SIGNPATH_API_TOKEN secret is set)
+        if: ${{ secrets.SIGNPATH_API_TOKEN != '' }}
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORG_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'pupster-suite' }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG || 'release-signing' }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_ARTIFACT_CONFIG || 'zip-file' }}
+          github-artifact-id: pupster-windows-unsigned-bundle.zip
+          wait-for-completion: true
+          output-artifact-directory: signed-output
+
+      - name: Generate SHA256SUMS.txt
+        shell: pwsh
+        run: |
+          $dir = if ((Get-ChildItem signed-output -ErrorAction SilentlyContinue).Count -gt 0) { "signed-output" } else { "unsigned-artifacts" }
+          Get-ChildItem $dir -File | ForEach-Object {
+            $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
+            "$hash  $($_.Name)"
+          } | Out-File -Encoding utf8 "$dir/SHA256SUMS.txt"
+
+      - name: Upload final release bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pupster-windows-release
+          path: |
+            signed-output/*
+            unsigned-artifacts/*
+          retention-days: 30

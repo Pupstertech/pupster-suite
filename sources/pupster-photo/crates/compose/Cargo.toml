@@ -1,0 +1,27 @@
+[package]
+name = "pupster-photo-compose"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-photo-geom = { workspace = true }
+pupster-photo-color = { workspace = true }
+pupster-photo-raster = { workspace = true }
+pupster-photo-doc = { workspace = true }
+pupster-photo-vector = { workspace = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+rayon = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+criterion = { workspace = true }
+pupster-photo-paint = { workspace = true }
+
+[[bench]]
+name = "compose"
+harness = false

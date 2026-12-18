@@ -1,0 +1,34 @@
+[package]
+name = "pupster-slides-ui-egui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Slides egui frontend (PowerPoint-style UI); swappable — nothing below depends on it"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-slides-geom = { workspace = true }
+pupster-slides-color = { workspace = true }
+pupster-slides-model = { workspace = true }
+pupster-slides-fonts = { workspace = true }
+pupster-slides-text = { workspace = true }
+pupster-slides-render = { workspace = true }
+pupster-slides-anim = { workspace = true }
+pupster-slides-engine = { workspace = true }
+pupster-slides-media = { workspace = true }
+egui = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+js-sys = "0.3"
+
+[dev-dependencies]
+egui_kittest = { workspace = true, features = ["wgpu", "snapshot"] }
+
+[build-dependencies]
+serde_json = { workspace = true }
+toml = "1"

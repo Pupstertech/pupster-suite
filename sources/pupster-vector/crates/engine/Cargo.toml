@@ -1,0 +1,46 @@
+[package]
+name = "pupster-vector-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Vector engine: sessions, history, selection, the command registry"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-compat = { path = "../../../../compatibility" }
+
+pupster-vector-geom = { workspace = true }
+pupster-vector-color = { workspace = true }
+pupster-vector-doc = { workspace = true }
+pupster-vector-tools = { workspace = true }
+pupster-vector-text = { workspace = true }
+pupster-vector-render = { workspace = true }
+pupster-vector-pathops = { workspace = true }
+pupster-vector-brush = { workspace = true }
+pupster-vector-trace = { workspace = true }
+pupster-vector-svg = { workspace = true }
+pupster-vector-format = { workspace = true }
+pupster-vector-pdf = { workspace = true }
+pupster-vector-cad = { workspace = true }
+pupster-vector-eps = { workspace = true }
+pupster-vector-metafile = { workspace = true }
+pupster-vector-plugins = { workspace = true }
+pupster-vector-affinity = { workspace = true }
+image = { workspace = true }
+flate2 = { workspace = true }
+kurbo = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+log = { workspace = true }
+
+[dev-dependencies]
+pupster-vector-affinity = { workspace = true, features = ["synth"] }
+crc32fast = { workspace = true }
+pupster-vector-testkit = { workspace = true }
+proptest = { workspace = true }
+wat = { workspace = true }
+# Zstandard streams for the Illustrator editing data fuzz tests.
+ruzstd = { workspace = true }

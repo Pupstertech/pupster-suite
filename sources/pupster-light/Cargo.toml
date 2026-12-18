@@ -1,0 +1,164 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "apps/*", "xtask"]
+
+[workspace.package]
+version = "0.7.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.90"
+repository = "https://pupster.co.nz"
+
+[workspace.dependencies]
+pupster-ui = { path = "../../vendor/pupster-shared-ui/crates/ui", features = ["serde"] }
+# internal
+pupster-light-denoise-core = { path = "crates/denoise-core" }
+pupster-light-denoise = { path = "crates/denoise", default-features = false }
+pupster-light-geom = { path = "crates/geom" }
+pupster-light-faces = { path = "crates/faces" }
+pupster-light-sysmem = { path = "crates/sysmem" }
+pupster-light-color = { path = "crates/color" }
+pupster-light-raster = { path = "crates/raster" }
+pupster-light-tiff = { path = "crates/tiff" }
+pupster-light-raw = { path = "crates/raw" }
+pupster-light-codecs = { path = "crates/codecs" }
+pupster-light-meta = { path = "crates/meta" }
+pupster-light-develop = { path = "crates/develop" }
+pupster-light-lensdb = { path = "crates/lensdb" }
+pupster-light-inpaint = { path = "crates/inpaint" }
+pupster-light-scenes = { path = "crates/scenes" }
+pupster-light-pipeline = { path = "crates/pipeline" }
+pupster-light-gpu = { path = "crates/gpu" }
+pupster-light-catalog = { path = "crates/catalog" }
+pupster-light-preview = { path = "crates/preview" }
+pupster-light-merge = { path = "crates/merge" }
+pupster-light-engine = { path = "crates/engine" }
+pupster-light-ui-egui = { path = "crates/ui-egui" }
+pupster-light-mcp = { path = "crates/mcp" }
+pupster-light-fetch = { path = "crates/fetch" }
+pupster-light-heif = { path = "crates/heif" }
+pupster-light-segment = { path = "crates/segment" }
+pupster-light-geocode = { path = "crates/geocode" }
+
+# foundation
+thiserror = "2"
+sha2 = "0.10"
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+log = "0.4"
+rayon = "1"
+proptest = "1"
+bytemuck = { version = "1", features = ["derive"] }
+crc32fast = "1"
+siphasher = "1"
+libc = "0.2" # dev-only: process CPU time in benches
+dhat = "0.3" # opt-in heap profiling (pupster-light-cli --features dhat-heap); never in default builds
+
+# formats
+quick-xml = "0.38"
+miniz_oxide = "0.8"
+
+# codecs
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "tiff", "webp"] }
+zune-jpeg = { version = "0.5", default-features = false, features = ["std", "x86", "neon"] }
+zune-core = { version = "0.5", default-features = false, features = ["std"] }
+jpeg-decoder = { version = "0.3", default-features = false }
+jpeg-encoder = { version = "0.7", default-features = false, features = ["std"] }
+ab_glyph = { version = "0.2", default-features = false, features = ["std"] }  # Apache-2.0, pure Rust glyph rasterizer (export watermarks)
+png = "0.18"
+tiff = "0.11"
+image-webp = "0.2"
+moxcms = { version = "0.9", default-features = false, features = ["lut"] }
+jxl-oxide = { version = "0.12", default-features = false }
+jixel = "=0.3.4" # BSD-3-Clause OR Apache-2.0, pure-Rust JPEG XL encoder (export; port of libjxl-tiny)
+zune-jpegxl = { version = "0.5", default-features = false, features = ["std"] } # MIT/Apache-2.0/Zlib lossless JXL encoder (test fixtures only)
+ravif = { version = "0.13", default-features = false, features = ["threading"] } # no "asm": it needs nasm (non-Rust)
+# HDR AVIF (PQ): ravif fixes the sRGB transfer curve, so HDR files drive its rav1e + avif-serialize directly
+rav1e = { version = "0.8.1", default-features = false, features = ["threading"] }
+avif-serialize = "0.8.6"
+
+# gpu (crates/gpu; native backends only, no GL: everything stays pure Rust)
+# SAM 3 inference (pupster-light-segment). 0.9.2: later releases pull `tokenizers` with the
+# Oniguruma C library into candle-core, and the product is pure Rust.
+candle-core = { version = "=0.9.2", default-features = false }
+candle-nn = { version = "=0.9.2", default-features = false }
+wgpu = { version = "30", default-features = false, features = ["std", "parking_lot", "metal", "vulkan", "dx12", "wgsl"] }
+pollster = "1"
+
+# ui
+egui = "0.36"
+egui_extras = { version = "0.36", default-features = false }
+eframe = { version = "0.36", default-features = false }
+egui_kittest = "0.36"
+rfd = "0.17"
+muda = { version = "0.21", default-features = false } # native menu bar (macOS: objc2/AppKit, pure Rust; no GTK)
+# macOS: the profile of the screen showing the window (safe AppKit bindings; muda and wgpu use the same)
+objc2 = { version = "0.6", default-features = false, features = ["std"] }
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSApplication", "NSColorSpace", "NSResponder", "NSScreen", "NSWindow"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSData"] }
+# Linux: the desktop's dark/light setting from the XDG settings portal (Settings ▸ Interface ▸
+# Appearance Mode ▸ Auto). Pure Rust; the version accesskit already brings in, pinned to it.
+zbus = "=5.19.0"
+web-time = "1"
+
+# web (apps/pupster-light-web)
+wasm-bindgen = "0.2.129"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = "0.3"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+too_many_arguments = "allow"
+needless_range_loop = "allow"
+type_complexity = "allow"
+excessive_precision = "allow"
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.dev]
+opt-level = 1
+
+[profile.release]
+debug = "line-tables-only"
+
+[profile.dist]
+inherits = "release"
+lto = "thin"
+codegen-units = 1
+debug = false
+
+# `cargo xtask web`: the browser build. Size matters more than build time: fat LTO, one codegen
+# unit, no symbols, abort on panic (wasm32 can't unwind anyway), size-optimized code — except the
+# crates that do per-pixel work, which stay at opt-level 3 (opt-level "s"/"z" there costs ~50 %/
+# ~130 % render time; measured in docs/web.md → Bundle size).
+[profile.web]
+inherits = "release"
+debug = false
+lto = "fat"
+codegen-units = 1
+strip = true
+panic = "abort"
+opt-level = "s"
+
+[profile.web.package]
+pupster-light-pipeline = { opt-level = 3 }
+pupster-light-raster = { opt-level = 3 }
+pupster-light-color = { opt-level = 3 }
+pupster-light-develop = { opt-level = 3 }
+pupster-light-geom = { opt-level = 3 }
+pupster-light-raw = { opt-level = 3 }
+pupster-light-codecs = { opt-level = 3 }
+pupster-light-scenes = { opt-level = 3 }
+pupster-light-preview = { opt-level = 3 }
+zune-jpeg = { opt-level = 3 }
+zune-core = { opt-level = 3 }
+jpeg-decoder = { opt-level = 3 }
+jpeg-encoder = { opt-level = 3 }
+png = { opt-level = 3 }
+miniz_oxide = { opt-level = 3 }

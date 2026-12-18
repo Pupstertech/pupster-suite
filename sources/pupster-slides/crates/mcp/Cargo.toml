@@ -1,0 +1,15 @@
+[package]
+name = "pupster-slides-mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Slides MCP server: JSON-RPC 2.0 over stdio, driving a running app or a headless session"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-slides-engine = { workspace = true }
+pupster-slides-render = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }

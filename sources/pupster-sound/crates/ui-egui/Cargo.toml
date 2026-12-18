@@ -1,0 +1,40 @@
+[package]
+name = "pupster-sound-ui-egui"
+description = "Pupster Sound's egui user interface: Edit and Mix windows, transport, dialogs, control channel"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version = "1.95"
+repository.workspace = true
+
+[dependencies]
+pupster-compat = { path = "../../../../compatibility" }
+
+pupster-ui.workspace = true
+pupster-sound-time.workspace = true
+pupster-sound-audio-io.workspace = true
+pupster-sound-midi.workspace = true
+pupster-sound-dsp.workspace = true
+pupster-sound-clap-host.workspace = true
+pupster-sound-vst3-host.workspace = true
+pupster-sound-au-host.workspace = true
+pupster-sound-model.workspace = true
+pupster-sound-mix.workspace = true
+pupster-sound-engine.workspace = true
+pupster-sound-playback.workspace = true
+pupster-sound-video.workspace = true
+egui.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+log.workspace = true
+image.workspace = true
+
+[dev-dependencies]
+egui_kittest = { workspace = true, features = ["wgpu", "snapshot"] }
+
+[lints]
+workspace = true
+
+[build-dependencies]
+serde_json = { workspace = true }
+toml = "1"

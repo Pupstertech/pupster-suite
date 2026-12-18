@@ -1,0 +1,465 @@
+{
+  "status": "proposed; content only; no executable actions",
+  "flows": [
+    {
+      "id": "cannot-open",
+      "title": "An app will not open",
+      "start": "scope",
+      "nodes": [
+        {
+          "id": "scope",
+          "prompt": "Which app will not open?",
+          "choices": [
+            {
+              "label": "One app",
+              "next": "blank"
+            },
+            {
+              "label": "Launcher or every app",
+              "next": "launcher"
+            }
+          ]
+        },
+        {
+          "id": "blank",
+          "prompt": "Does the affected app open with no existing file?",
+          "choices": [
+            {
+              "label": "Yes",
+              "next": "file"
+            },
+            {
+              "label": "No",
+              "next": "warning"
+            },
+            {
+              "label": "Not sure",
+              "next": "warning"
+            }
+          ]
+        },
+        {
+          "id": "file",
+          "prompt": "Keep the original file. Record its extension and exact opening error.",
+          "outcome": "Use the app-specific import answer or give Senior Admin a safe sample and error."
+        },
+        {
+          "id": "warning",
+          "prompt": "Is there an installation or security warning?",
+          "choices": [
+            {
+              "label": "Yes",
+              "next": "verify"
+            },
+            {
+              "label": "No",
+              "next": "details"
+            }
+          ]
+        },
+        {
+          "id": "verify",
+          "prompt": "Record the exact warning and package source. Ask Senior Admin to verify the package.",
+          "outcome": "Do not delete app data or disable system security."
+        },
+        {
+          "id": "details",
+          "prompt": "Check for a hidden window or dialogue. Record app/version and time.",
+          "outcome": "Escalate once to Senior Admin if still blocked; carry completed checks into the report."
+        },
+        {
+          "id": "launcher",
+          "prompt": "Use your existing company contact method to report the launcher failure.",
+          "outcome": "Do not depend on an in-app reporting button when the launcher cannot open."
+        }
+      ]
+    },
+    {
+      "id": "cannot-save",
+      "title": "Work cannot be saved",
+      "start": "error",
+      "nodes": [
+        {
+          "id": "error",
+          "prompt": "What does the saving error mention?",
+          "choices": [
+            {
+              "label": "Permissions",
+              "next": "permission"
+            },
+            {
+              "label": "Space",
+              "next": "space"
+            },
+            {
+              "label": "Missing drive",
+              "next": "drive"
+            },
+            {
+              "label": "Unknown",
+              "next": "copy"
+            }
+          ]
+        },
+        {
+          "id": "permission",
+          "prompt": "Try saving a copy to an approved writable folder.",
+          "outcome": "If blocked, give Senior Admin the location and error; do not change shared permissions."
+        },
+        {
+          "id": "space",
+          "prompt": "Try another approved location with sufficient space.",
+          "outcome": "Do not delete databases, originals or project media as a quick fix."
+        },
+        {
+          "id": "drive",
+          "prompt": "Keep the app open if possible; reconnect the approved original drive or choose another approved location.",
+          "outcome": "Do not unplug media during saving."
+        },
+        {
+          "id": "copy",
+          "prompt": "Keep the work open if possible and try a new filename in an approved local folder.",
+          "outcome": "Record the exact error and app/version for Senior Admin. Recovery is not guaranteed."
+        }
+      ]
+    },
+    {
+      "id": "file-looks-wrong",
+      "title": "An imported document looks wrong",
+      "start": "source",
+      "nodes": [
+        {
+          "id": "source",
+          "prompt": "Keep the original. Which detail changed?",
+          "choices": [
+            {
+              "label": "Fonts or text",
+              "next": "text"
+            },
+            {
+              "label": "Images or linked media",
+              "next": "media"
+            },
+            {
+              "label": "Layout or unsupported features",
+              "next": "features"
+            }
+          ]
+        },
+        {
+          "id": "text",
+          "prompt": "Compare installed fonts, wrapping and the source app’s original view.",
+          "outcome": "Use app-specific supported text/font guidance. Do not overwrite the original."
+        },
+        {
+          "id": "media",
+          "prompt": "Check whether the original linked files moved, were renamed, or are on an unavailable drive.",
+          "outcome": "Use app-specific relinking only if the installed version supports it."
+        },
+        {
+          "id": "features",
+          "prompt": "Compare a copy with the original and record the changed feature.",
+          "outcome": "Choose a supported exchange format only after checking the app-specific answer. Do not promise a perfect conversion."
+        }
+      ]
+    },
+    {
+      "id": "export-fails",
+      "title": "An export is wrong or fails",
+      "start": "kind",
+      "nodes": [
+        {
+          "id": "kind",
+          "prompt": "What happens during export?",
+          "choices": [
+            {
+              "label": "Cannot save output",
+              "next": "save"
+            },
+            {
+              "label": "Output has missing content",
+              "next": "content"
+            },
+            {
+              "label": "Fails or stops part way",
+              "next": "failure"
+            }
+          ]
+        },
+        {
+          "id": "save",
+          "prompt": "Check the target location, permissions and available storage.",
+          "outcome": "Use cannot-save flow; keep the editable project."
+        },
+        {
+          "id": "content",
+          "prompt": "Check the selected page, sheet, timeline range, layers or tracks for that app.",
+          "outcome": "Use only the verified export controls for the current app. Test a small output."
+        },
+        {
+          "id": "failure",
+          "prompt": "Record the exact error and settings. Try a small safe copy if the app can save it.",
+          "outcome": "Give Senior Admin app/version, source format, target format and the failing point."
+        }
+      ]
+    },
+    {
+      "id": "hq-missing-change",
+      "title": "HQ change has not appeared",
+      "start": "local",
+      "nodes": [
+        {
+          "id": "local",
+          "prompt": "Are you viewing the same computer and local workspace?",
+          "choices": [
+            {
+              "label": "No",
+              "next": "other"
+            },
+            {
+              "label": "Yes",
+              "next": "role"
+            }
+          ]
+        },
+        {
+          "id": "other",
+          "prompt": "The current HQ package keeps separate local workspaces on each computer.",
+          "outcome": "Do not promise syncing or overwrite one workspace with another."
+        },
+        {
+          "id": "role",
+          "prompt": "Was the change submitted by Staff or Regional Admin?",
+          "choices": [
+            {
+              "label": "Yes",
+              "next": "approval"
+            },
+            {
+              "label": "Senior Admin",
+              "next": "direct"
+            },
+            {
+              "label": "Not sure",
+              "next": "ask"
+            }
+          ]
+        },
+        {
+          "id": "approval",
+          "prompt": "The proposal may be awaiting review by another admin.",
+          "outcome": "Check the request status and actual comparison in Approvals using an authorised account."
+        },
+        {
+          "id": "direct",
+          "prompt": "Senior Admin edits save directly under the supplied approval rules.",
+          "outcome": "Record the exact action and error rather than assuming the change was submitted for approval."
+        },
+        {
+          "id": "ask",
+          "prompt": "Ask which account role submitted the change and what confirmation appeared.",
+          "outcome": "Continue only after the relevant role and result are known."
+        }
+      ]
+    },
+    {
+      "id": "pos-card-uncertain",
+      "title": "A POS card payment has an uncertain result",
+      "start": "stop",
+      "nodes": [
+        {
+          "id": "stop",
+          "prompt": "Check the separate payment terminal or provider record before taking another payment.",
+          "choices": [
+            {
+              "label": "Confirmed approved",
+              "next": "approved"
+            },
+            {
+              "label": "Confirmed declined",
+              "next": "declined"
+            },
+            {
+              "label": "Result unclear",
+              "next": "unclear"
+            }
+          ]
+        },
+        {
+          "id": "approved",
+          "prompt": "The current POS records External card manually; it does not itself confirm the bank transaction.",
+          "outcome": "Ask the authorised manager to reconcile the sale and payment record. Do not take payment twice."
+        },
+        {
+          "id": "declined",
+          "prompt": "A recorded POS entry does not prove a separate terminal payment succeeded.",
+          "outcome": "Follow the company’s approved payment/reconciliation process."
+        },
+        {
+          "id": "unclear",
+          "prompt": "Ask the authorised manager to check the payment provider or terminal transaction record.",
+          "outcome": "Do not assume either success or failure and do not repeatedly charge the customer."
+        }
+      ]
+    },
+    {
+      "id": "report-or-support",
+      "title": "Report internally or request paid support",
+      "feature_status": "planned",
+      "start": "who",
+      "nodes": [
+        {
+          "id": "who",
+          "prompt": "Are you the company’s verified Senior Admin?",
+          "choices": [
+            {
+              "label": "Staff",
+              "next": "report"
+            },
+            {
+              "label": "Verified Senior Admin",
+              "next": "need"
+            }
+          ]
+        },
+        {
+          "id": "report",
+          "prompt": "Use Report a Problem for an internal issue once that feature is implemented.",
+          "outcome": "No paid work or remote access is started. Senior Admin decides what happens next."
+        },
+        {
+          "id": "need",
+          "prompt": "Do you want internal assistance or Pupster paid support?",
+          "choices": [
+            {
+              "label": "Internal report",
+              "next": "report"
+            },
+            {
+              "label": "Pupster paid support",
+              "next": "terms"
+            }
+          ]
+        },
+        {
+          "id": "terms",
+          "prompt": "Pupster support is NZ$200/hour. Review the written billing terms and scope.",
+          "choices": [
+            {
+              "label": "Terms and scope accepted through actual approval controls",
+              "next": "request"
+            },
+            {
+              "label": "Not accepted or unclear",
+              "next": "stop"
+            }
+          ]
+        },
+        {
+          "id": "request",
+          "prompt": "Submit through the implemented support workflow; a chat answer does not send a request or grant access.",
+          "outcome": "Pupster must accept the request before the proposed support session. Use actual access and timer controls."
+        },
+        {
+          "id": "stop",
+          "prompt": "Keep the request unapproved and clarify terms with Pupster.",
+          "outcome": "No paid work or network access authorised."
+        }
+      ]
+    },
+    {
+      "id": "network-outage",
+      "title": "Shared network or server problem",
+      "start": "spread",
+      "nodes": [
+        {
+          "id": "spread",
+          "prompt": "Does the same problem affect one device or several?",
+          "choices": [
+            {
+              "label": "One device",
+              "next": "single"
+            },
+            {
+              "label": "Several devices",
+              "next": "many"
+            },
+            {
+              "label": "Not known",
+              "next": "many"
+            }
+          ]
+        },
+        {
+          "id": "single",
+          "prompt": "Check the normal network connection and record the exact resource and error.",
+          "outcome": "Give Senior Admin the device, user and whether other resources work."
+        },
+        {
+          "id": "many",
+          "prompt": "Ask Senior Admin to coordinate and record affected systems and start time.",
+          "outcome": "Do not change shared routing/permissions or restart company equipment without authorisation. Only Senior Admin can request paid Pupster network support."
+        }
+      ]
+    },
+    {
+      "id": "no-known-answer",
+      "title": "Unknown question, unclear match or repeated failure",
+      "start": "context",
+      "nodes": [
+        {
+          "id": "context",
+          "prompt": "Do we know the app and intended task?",
+          "choices": [
+            {
+              "label": "No",
+              "next": "ask"
+            },
+            {
+              "label": "Yes",
+              "next": "match"
+            }
+          ]
+        },
+        {
+          "id": "ask",
+          "prompt": "Ask which app is open and what the person wants to achieve.",
+          "outcome": "Return to matching only after context is supplied."
+        },
+        {
+          "id": "match",
+          "prompt": "Is there one confirmed published answer for this exact app/version and intent?",
+          "choices": [
+            {
+              "label": "Yes",
+              "next": "answer"
+            },
+            {
+              "label": "Several possible answers",
+              "next": "choices"
+            },
+            {
+              "label": "No confirmed answer",
+              "next": "fallback"
+            }
+          ]
+        },
+        {
+          "id": "answer",
+          "prompt": "Return the prepared answer and at most one next question.",
+          "outcome": "If it fails, record the outcome and choose a different approved branch; do not repeat completed steps."
+        },
+        {
+          "id": "choices",
+          "prompt": "Show a small choice of matching topics.",
+          "outcome": "Do not choose a repair from fuzzy similarity alone."
+        },
+        {
+          "id": "fallback",
+          "prompt": "Explain the limitation and prepare a useful internal problem summary.",
+          "outcome": "Offer the implemented reporting route; do not invent a solution or initiate paid work."
+        }
+      ]
+    }
+  ]
+}

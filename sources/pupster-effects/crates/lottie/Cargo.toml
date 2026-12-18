@@ -1,0 +1,25 @@
+[package]
+name = "pupster-effects-lottie"
+description = "Lottie JSON import and export: compositions, precomps, shape/solid/null/image/text layers, keyframes with temporal and spatial easing, masks, track mattes and a few effects"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-effects-time = { workspace = true }
+pupster-effects-color = { workspace = true }
+pupster-effects-keyframe = { workspace = true }
+pupster-effects-project = { workspace = true }
+pupster-effects-path = { workspace = true }
+pupster-effects-text = { workspace = true }
+pupster-effects-effects = { workspace = true }
+kurbo = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+pupster-effects-render = { workspace = true }

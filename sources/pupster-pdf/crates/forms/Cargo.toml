@@ -1,0 +1,19 @@
+[package]
+name = "pupster-pdf-forms"
+description = "Interactive forms (AcroForm): field model, filling, appearances, reset (ISO 32000-2 §12.7)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-pdf-cos = { workspace = true }
+pupster-pdf-fonts = { workspace = true }
+pupster-pdf-content = { workspace = true }
+pupster-pdf-model = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+hayro-syntax = { workspace = true }

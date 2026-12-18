@@ -1,0 +1,7 @@
+asset:        text_animators.json
+title:        Pupster Effects text animator presets (Typewriter, Fade Up Characters, Bounce In Words, Tracking In, Scramble, Blur In, Jitter, Drop In Lines)
+author:       Pupster Effects contributors
+source:       original work
+license:      MIT OR Apache-2.0
+added:        2026-10-02 by Pupster Effects agent (M9.6)
+notes:        Animator/selector settings written from scratch for Pupster Effects; not derived from any Adobe preset (.ffx).

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "pupster-ocr",
+    "name": "Pupster OCR",
+    "distribution": "required bundled Mac application",
+    "source": "real application referenced by shortcut in supplied OCR archive",
+    "installed_path": "Apps/Pupster OCR.app",
+    "color": "#00897B"
+  },
+  {
+    "id": "pupster-pos",
+    "name": "Pupster POS",
+    "purpose": "Products, tickets and sales",
+    "color": "#2563EB",
+    "distribution": "bundled local macOS app, compiled from sources/pupster-pos by pos_bundle.py",
+    "version": "0.1.0",
+    "suite_path": "Apps/Pupster POS.app"
+  },
+  {
+    "id": "pupster-hq",
+    "name": "Pupster HQ",
+    "purpose": "Teams, projects, approvals and accounting",
+    "color": "#F5C424",
+    "distribution": "bundled local Mac app with accounts and records stored on this computer",
+    "version": "1.3.0",
+    "suite_path": "Apps/Pupster HQ.app"
+  },
+  {
+    "id": "pupster-assistant",
+    "name": "Pupster Assistant",
+    "purpose": "Sprocket, your local help companion",
+    "color": "#F5AE24",
+    "distribution": "bundled local native Mac chat app with prepared answers and chats stored on this computer",
+    "version": "0.2.0",
+    "suite_path": "Apps/Pupster Assistant.app"
+  },
+  {
+    "id": "pupster-stream",
+    "name": "Pupster Stream",
+    "purpose": "Screen recording and live streaming",
+    "color": "#FFD52A",
+    "version": "1.0.0",
+    "suite_path": "Apps/Pupster Stream.app",
+    "distribution": "Pupster launcher shortcut to the unchanged official OBS application"
+  }
+]

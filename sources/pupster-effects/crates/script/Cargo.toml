@@ -1,0 +1,29 @@
+[package]
+name = "pupster-effects-script"
+description = "Pupster Effects scripting: JavaScript (boa) with an After Effects-style object model (app, project, CompItem, Layer, Property…) over the engine's undoable commands"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-effects-engine = { workspace = true }
+pupster-effects-project = { workspace = true }
+pupster-effects-keyframe = { workspace = true }
+pupster-effects-time = { workspace = true }
+pupster-effects-render = { workspace = true }
+pupster-effects-path = { workspace = true }
+serde_json = { workspace = true }
+boa_engine = { workspace = true }
+web-time = { workspace = true }
+
+# On the web, boa's clock and Math.random need the browser (getrandom `wasm_js`, web-time).
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+boa_engine = { workspace = true, features = ["js"] }
+
+[dev-dependencies]
+pupster-effects-expr = { workspace = true }
+pupster-effects-psd = { workspace = true }

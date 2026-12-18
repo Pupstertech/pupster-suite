@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Pupster PDF
+GenericName=PDF Editor
+Comment=Read, organize, combine, split and secure PDFs
+Exec=pupster-pdf %U
+TryExec=pupster-pdf
+Icon=co.nz.pupster.pdf
+Terminal=false
+StartupNotify=true
+StartupWMClass=co.nz.pupster.pdf
+Categories=Office;Viewer;
+Keywords=pdf;viewer;editor;annotate;sign;forms;merge;split;
+MimeType=application/pdf;

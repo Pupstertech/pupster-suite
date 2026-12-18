@@ -1,0 +1,25 @@
+[package]
+name = "pupster-design-compose"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Design text composition: paragraph composer (Knuth–Plass), hyphenation, justification, columns, threading, wrap"
+
+[lints]
+workspace = true
+
+[dependencies]
+unicode-bidi = { workspace = true }
+unicode-bidi-mirroring = { workspace = true }
+pupster-design-geom = { workspace = true }
+pupster-design-color = { workspace = true }
+pupster-design-doc = { workspace = true }
+pupster-design-fonts = { workspace = true }
+log = { workspace = true }
+regex = { workspace = true }
+miniz_oxide = "0.8"
+hypher = { version = "0.1.8", default-features = false, features = ["alloc", "portuguese", "spanish"] }
+
+[dev-dependencies]
+pupster-design-fonts = { workspace = true, features = ["testing"] }
+proptest = { workspace = true }

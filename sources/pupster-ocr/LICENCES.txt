@@ -1,0 +1,29 @@
+COMPONENT LICENCES AND DISTRIBUTION NOTES
+=========================================
+
+Pupster OCR Studio source code is released under AGPL-3.0-or-later.
+
+Major dependencies include:
+- Docling: MIT
+- RapidOCR: Apache-2.0
+- ONNX Runtime: MIT
+- PyTorch: BSD-style
+- Transformers: Apache-2.0
+- pypdfium2: Apache-2.0 / BSD-3-Clause components
+- Pillow: HPND
+- pandas: BSD-3-Clause
+- Python and Tcl/Tk: their respective open-source licences
+
+PyMuPDF / MuPDF
+---------------
+Version 1.0.4 uses PyMuPDF for selected-page preparation, scan-page assembly and
+searchable-PDF generation. PyMuPDF and MuPDF are available under GNU AGPL v3 or
+a commercial licence from Artifex.
+
+Because Pupster OCR Studio is being released with its source code under the AGPL,
+the AGPL route is the intended distribution path. Redistributors must preserve
+applicable copyright notices, provide corresponding source code and comply with
+the licences of all included dependencies and models.
+
+This file is informational and is not legal advice. Distributors should verify
+all dependency and model licence terms for the exact versions they package.

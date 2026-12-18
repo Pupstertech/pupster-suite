@@ -1,0 +1,16 @@
+[package]
+name = "pupster-design-format"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pupster Design native file format: zip with document.json and embedded assets; versioned"
+
+[lints]
+workspace = true
+
+[dependencies]
+pupster-design-doc = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+zip = { workspace = true }
+thiserror = { workspace = true }

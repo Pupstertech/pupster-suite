@@ -1,0 +1,11 @@
+*~
+/target
+/plan/
+/plans/
+/dist/
+/log/
+/temp/
+.DS_Store
+*.swp
+/apps/pupster-cad-web/dist/
+/.claude/worktrees/

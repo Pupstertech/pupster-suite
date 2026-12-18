@@ -1,0 +1,124 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "apps/*", "xtask"]
+default-members = ["crates/*", "apps/*", "xtask"]
+
+[workspace.package]
+version = "0.1.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+repository = "https://pupster.co.nz"
+
+[workspace.dependencies]
+# internal
+pupster-film-time = { path = "crates/time" }
+pupster-film-geom = { path = "crates/geom" }
+pupster-film-color = { path = "crates/color" }
+pupster-film-bitstream = { path = "crates/bitstream" }
+pupster-film-isobmff = { path = "crates/isobmff" }
+pupster-film-matroska = { path = "crates/matroska" }
+pupster-film-mxf = { path = "crates/mxf" }
+pupster-film-cfb = { path = "crates/cfb" }
+pupster-film-mpegts = { path = "crates/mpegts" }
+pupster-film-mpeg2v = { path = "crates/mpeg2v" }
+pupster-film-ac3 = { path = "crates/ac3" }
+pupster-film-ogg = { path = "crates/ogg" }
+pupster-film-h264 = { path = "crates/h264" }
+pupster-film-hevc = { path = "crates/hevc" }
+pupster-film-vp9 = { path = "crates/vp9" }
+pupster-film-prores = { path = "crates/prores" }
+pupster-film-dnx = { path = "crates/dnx" }
+pupster-film-av1 = { path = "crates/av1" }
+pupster-film-aac = { path = "crates/aac" }
+pupster-film-opus = { path = "crates/opus" }
+pupster-film-h264enc = { path = "crates/h264enc" }
+pupster-film-audio-dsp = { path = "crates/audio-dsp" }
+pupster-film-frame = { path = "crates/frame" }
+pupster-film-media = { path = "crates/media" }
+pupster-film-codecs = { path = "crates/codecs" }
+pupster-film-project = { path = "crates/project" }
+pupster-film-edit = { path = "crates/edit" }
+pupster-film-interchange = { path = "crates/interchange" }
+pupster-film-text = { path = "crates/text" }
+pupster-film-captions = { path = "crates/captions" }
+pupster-film-speech = { path = "crates/speech" }
+pupster-film-render = { path = "crates/render" }
+pupster-film-gpu = { path = "crates/gpu" }
+pupster-film-scopes = { path = "crates/scopes" }
+pupster-film-export = { path = "crates/export" }
+pupster-film-format = { path = "crates/format" }
+pupster-film-engine = { path = "crates/engine" }
+pupster-film-ui-egui = { path = "crates/ui-egui" }
+pupster-film-automation = { path = "crates/automation" }
+pupster-film-testkit = { path = "crates/testkit" }
+
+# foundation
+thiserror = "2"
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = "1"
+log = "0.4"
+rayon = "1"
+proptest = "1"
+roxmltree = "0.21"
+
+# ui
+egui = "0.36"
+eframe = { version = "0.36", default-features = false }
+egui_kittest = "0.36"
+rfd = "0.17"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+too_many_arguments = "allow"
+needless_range_loop = "allow"
+type_complexity = "allow"
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.dev]
+opt-level = 1
+
+# Codec hot loops: debug-build tests (RFC/oracle vectors) are minutes slower below opt-level 3.
+[profile.dev.package.pupster-film-h264]
+opt-level = 3
+
+[profile.dev.package.pupster-film-h264enc]
+opt-level = 3
+
+[profile.dev.package.pupster-film-hevc]
+opt-level = 3
+
+[profile.dev.package.pupster-film-prores]
+opt-level = 3
+
+[profile.dev.package.pupster-film-dnx]
+opt-level = 3
+
+[profile.dev.package.pupster-film-av1]
+opt-level = 3
+
+[profile.dev.package.pupster-film-aac]
+opt-level = 3
+
+# Audio effects: realtime-factor tests and long convolution / spectral runs.
+[profile.dev.package.pupster-film-audio-dsp]
+opt-level = 3
+
+[profile.dev.package.pupster-film-mxf]
+opt-level = 3
+
+[profile.dev.package.pupster-film-opus]
+opt-level = 3
+
+[profile.dev.package.pupster-film-vp9]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
