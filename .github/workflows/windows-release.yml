@@ -120,8 +120,8 @@ jobs:
           New-Item -ItemType Directory -Force -Path "signed-output" | Out-Null
           Compress-Archive -Path "unsigned-artifacts/*" -DestinationPath "pupster-windows-unsigned-bundle.zip" -Force
 
-      - name: Submit to SignPath Foundation (runs automatically once SIGNPATH_API_TOKEN secret is set)
-        if: ${{ secrets.SIGNPATH_API_TOKEN != '' }}
+      - name: Submit to SignPath Foundation (runs automatically once SIGNPATH_ENABLED=true and SIGNPATH_API_TOKEN secret are set)
+        if: ${{ vars.SIGNPATH_ENABLED == 'true' }}
         uses: signpath/github-action-submit-signing-request@v1
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
