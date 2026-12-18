@@ -184,7 +184,7 @@ jobs:
           if ($ver -notmatch '^[1-9][0-9]*\.[0-9]+\.[0-9]+\.0$') {
             throw "Invalid Microsoft Store MSIX version '$ver'. Must match Major.Minor.Build.0 with Major >= 1."
           }
-          $manifestText = (Get-Content "packaging/msix/AppxManifest.xml" -Raw) -replace 'Version="[^"]+"', "Version=`"$ver`""
+          $manifestText = (Get-Content "packaging/msix/AppxManifest.xml" -Raw) -creplace 'Version="[^"]+"', "Version=`"$ver`""
           [System.IO.File]::WriteAllText((Join-Path $stage "AppxManifest.xml"), $manifestText, (New-Object System.Text.UTF8Encoding($false)))
           Copy-Item -Path "packaging/msix/Assets" -Destination (Join-Path $stage "Assets") -Recurse -Force
 
@@ -224,6 +224,10 @@ jobs:
 
           & $makePri createconfig /cf "$PWD\priconfig.xml" /dq en-US /o
           if ($LASTEXITCODE -ne 0) { throw "makepri createconfig failed with exit code $LASTEXITCODE" }
+          
+          $priCfg = (Get-Content "$PWD\priconfig.xml" -Raw) -replace '(?s)<packaging>.*?</packaging>', ''
+          [System.IO.File]::WriteAllText("$PWD\priconfig.xml", $priCfg, (New-Object System.Text.UTF8Encoding($false)))
+
 
           & $makePri new /pr $priStage /cf "$PWD\priconfig.xml" /mn "$priStage\AppxManifest.xml" /in "Pupster.PupsterSuite" /of "$PWD\msix-stage\resources.pri" /o
           if ($LASTEXITCODE -ne 0) { throw "makepri new failed with exit code $LASTEXITCODE" }
