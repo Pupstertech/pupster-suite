@@ -225,7 +225,7 @@ jobs:
           & $makePri createconfig /cf "$PWD\priconfig.xml" /dq en-US /o
           if ($LASTEXITCODE -ne 0) { throw "makepri createconfig failed with exit code $LASTEXITCODE" }
 
-          & $makePri new /pr $priStage /cf "$PWD\priconfig.xml" /mn "$priStage\AppxManifest.xml" /of "$PWD\msix-stage\resources.pri" /o
+          & $makePri new /pr $priStage /cf "$PWD\priconfig.xml" /mn "$priStage\AppxManifest.xml" /in "Pupster.PupsterSuite" /of "$PWD\msix-stage\resources.pri" /o
           if ($LASTEXITCODE -ne 0) { throw "makepri new failed with exit code $LASTEXITCODE" }
 
           New-Item -ItemType Directory -Force -Path "msix-output" | Out-Null
