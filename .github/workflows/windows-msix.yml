@@ -21,7 +21,7 @@ on:
         default: "https://downloads.pupster.co.nz/windows/Pupster-Suite-0.7.0-windows-x86_64.zip"
 
 permissions:
-  contents: read
+    contents: write
 
 jobs:
   prepare-matrix:
@@ -250,3 +250,13 @@ jobs:
           name: pupster-suite-msix
           path: msix-output/*
           retention-days: 30
+
+      - name: Publish MSIX to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $ver = "${{ github.event.inputs.msix_version }}".Trim()
+          $tag = "v$ver-msix"
+          gh release delete $tag --yes --cleanup-tag 2>$null
+          gh release create $tag "msix-output/Pupster-Suite-$ver-x64.msix" "msix-output/SHA256SUMS.txt" --title "Pupster Suite $ver (Microsoft Store MSIX)" --notes "Microsoft Store MSIX package built from Pupster Suite v0.7.0 (GNU GPL-3.0) for Microsoft Store certification." --prerelease
